@@ -10,12 +10,13 @@ export default function LoginPage() {
   const { user, loading } = useAuth();
   const navigate = useNavigate();
 
-  useEffect(() => {
-    if (!loading && user) navigate('/servers');
-  }, [user, loading, navigate]);
-
   const urlParams = new URLSearchParams(window.location.search);
   const error = urlParams.get('error');
+
+  useEffect(() => {
+    // Do NOT bounce back to /servers if redirected here with an error (prevents /login <-> /servers loop)
+    if (!loading && user && !error) navigate('/servers');
+  }, [user, loading, error, navigate]);
 
   return (
     <div className="min-h-screen bg-dark flex items-center justify-center relative overflow-hidden bg-mesh">
@@ -54,6 +55,8 @@ export default function LoginPage() {
                 </>
               ) : error === 'invalid_state' ? (
                 'Authentication failed: invalid state. Please try again.'
+              ) : error === 'session_expired' ? (
+                'Your Discord session expired. Please click Continue with Discord again.'
               ) : (
                 'Authentication failed. Please try again.'
               )}

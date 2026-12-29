@@ -24,12 +24,16 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// Redirect to login on 401
+// Redirect to login on 401 — include error param so LoginPage never bounces back to /servers in a loop
 api.interceptors.response.use(
   (res) => res,
   (err) => {
-    if (err.response?.status === 401 && window.location.pathname !== '/login' && window.location.pathname !== '/') {
-      window.location.href = '/login';
+    if (
+      err.response?.status === 401 &&
+      window.location.pathname !== '/login' &&
+      window.location.pathname !== '/'
+    ) {
+      window.location.href = '/login?error=session_expired';
     }
     return Promise.reject(err);
   }
