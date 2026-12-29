@@ -6,6 +6,7 @@ import { COLORS, GAMES } from '../../../shared/constants/index.js';
 import { recordGameResult } from '../../services/playerService.js';
 import { awardCoins } from '../../services/economyService.js';
 import { getGuildSettings } from '../../services/guildService.js';
+import { sendError } from '../../utils/response.js';
 import GameHistory from '../../../database/models/GameHistory.js';
 import GameSession from '../../../database/models/GameSession.js';
 
@@ -56,8 +57,16 @@ export default {
     const opponent = interaction.options.getUser('opponent');
     const { user, guild, channel } = interaction;
 
-    if (opponent.id === user.id) return interaction.reply({ content: "❌ You can't challenge yourself!", ephemeral: true });
-    if (opponent.bot) return interaction.reply({ content: "❌ Bots can't play TicTacToe!", ephemeral: true });
+    if (!opponent) {
+      return sendError(
+        interaction,
+        'Missing Opponent',
+        'Please mention a player to challenge!\nExample: `/tictactoe opponent:@friend` or `!!!tictactoe @friend`',
+        { ephemeral: true }
+      );
+    }
+    if (opponent.id === user.id) return sendError(interaction, 'Invalid Opponent', "You can't challenge yourself!", { ephemeral: true });
+    if (opponent.bot) return sendError(interaction, 'Invalid Opponent', "Bots can't play TicTacToe!", { ephemeral: true });
 
     const session = await GameSession.create({
       guildId: guild.id,
