@@ -4,9 +4,16 @@
 
 import { SlashCommandBuilder } from 'discord.js';
 import { getBotStatus } from '../../core/client.js';
-import { baseEmbed } from '../../utils/embeds.js';
+import { baseEmbed, BRAND_DIVIDER, withBrandAuthor } from '../../utils/embeds.js';
 import { COLORS } from '../../../shared/constants/colors.js';
 import { safeReply } from '../../utils/response.js';
+
+function getPingBadge(ms) {
+  if (ms === null || ms === undefined) return { label: 'Unavailable', color: COLORS.WARNING, dot: '⚪' };
+  if (ms <= 150) return { label: 'Optimal', color: COLORS.SUCCESS, dot: '🟢' };
+  if (ms <= 300) return { label: 'Moderate', color: COLORS.WARNING, dot: '🟡' };
+  return { label: 'High', color: COLORS.ERROR, dot: '🔴' };
+}
 
 export default {
   cooldown: 5,
@@ -19,34 +26,36 @@ export default {
   async execute(interaction, client) {
     const start = Date.now();
     await safeReply(interaction, {
-      embeds: [baseEmbed(COLORS.INFO).setTitle('🏓 Pinging...')],
+      embeds: [
+        withBrandAuthor(baseEmbed(COLORS.INFO), 'RAVIX • NETWORK')
+          .setTitle('🏓 Pinging...')
+          .setDescription('Measuring gateway and API round-trip latency...'),
+      ],
     });
     const apiLatency = Date.now() - start;
 
     const status = getBotStatus(client);
     const wsPing = status.bot.pingMs;
+    const badge = getPingBadge(wsPing);
     const wsDisplay = wsPing !== null ? `${wsPing}ms` : 'Unavailable';
 
-    const color =
-      wsPing === null || wsPing > 300
-        ? COLORS.ERROR
-        : wsPing > 150
-          ? COLORS.WARNING
-          : COLORS.SUCCESS;
-
-    const embed = baseEmbed(color)
+    const embed = withBrandAuthor(
+      baseEmbed(badge.color),
+      'RAVIX • NETWORK STATUS',
+      client?.user?.displayAvatarURL?.({ size: 64 }) ?? null
+    )
       .setTitle('🏓 Pong!')
+      .setDescription(`${badge.dot} Connection quality: **${badge.label}**\n${BRAND_DIVIDER}`)
       .addFields(
-        { name: '📡 WebSocket Latency', value: `\`${wsDisplay}\``, inline: true },
-        { name: '⚡ API Response Latency', value: `\`${apiLatency}ms\``, inline: true },
+        { name: '📡 Gateway Ping', value: `\`${wsDisplay}\``, inline: true },
+        { name: '⚡ API Round-Trip', value: `\`${apiLatency}ms\``, inline: true },
         {
-          name: '💚 Bot Status',
+          name: '💚 Status',
           value: status.bot.connected ? '`Online`' : `\`${status.bot.gatewayState}\``,
           inline: true,
         }
       );
 
-    // Edit the initial message in place instead of posting a duplicate follow-up
     if (typeof interaction.editReply === 'function') {
       await interaction.editReply({ embeds: [embed] });
     } else {

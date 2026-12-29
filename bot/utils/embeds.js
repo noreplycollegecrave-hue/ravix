@@ -1,5 +1,5 @@
 // ============================================================
-// RAVIX — Reusable Embed Design System
+// RAVIX — Reusable Cyber Fox Embed Design System
 // ============================================================
 
 import { EmbedBuilder } from 'discord.js';
@@ -8,9 +8,18 @@ import { formatDuration } from './formatters.js';
 
 export const BRAND_FOOTER = 'RAVIX • Play Together. Level Up Together.';
 export const BRAND_AUTHOR = 'RAVIX';
+export const BRAND_DIVIDER = '━━━━━━━━━━━━━━━━━━━━━━━━━━━━';
 
 /**
- * Creates a standardized base RAVIX embed.
+ * Helper to add a clean Cyber Fox author header when a client user is available.
+ */
+export function withBrandAuthor(embed, label = BRAND_AUTHOR, iconURL = null) {
+  const payload = iconURL ? { name: label, iconURL } : { name: label };
+  return embed.setAuthor(payload);
+}
+
+/**
+ * Creates a standardized base RAVIX embed with unified branding.
  */
 export function baseEmbed(color = COLORS.INFO) {
   return new EmbedBuilder()
@@ -23,7 +32,8 @@ export function baseEmbed(color = COLORS.INFO) {
  * Success embed (Electric Cyan #22D3EE).
  */
 export function successEmbed(title, description) {
-  const embed = baseEmbed(COLORS.SUCCESS).setTitle(`✅ ${title}`);
+  const embed = withBrandAuthor(baseEmbed(COLORS.SUCCESS), 'RAVIX • SUCCESS')
+    .setTitle(`✦ ${title}`);
   if (description) embed.setDescription(description);
   return embed;
 }
@@ -32,7 +42,8 @@ export function successEmbed(title, description) {
  * Informational embed (Primary Purple #8B5CF6).
  */
 export function infoEmbed(title, description) {
-  const embed = baseEmbed(COLORS.INFO).setTitle(`🦊 ${title}`);
+  const embed = withBrandAuthor(baseEmbed(COLORS.INFO), 'RAVIX • INFO')
+    .setTitle(`🦊 ${title}`);
   if (description) embed.setDescription(description);
   return embed;
 }
@@ -41,7 +52,8 @@ export function infoEmbed(title, description) {
  * Warning embed (Cute Pink #F472B6).
  */
 export function warnEmbed(title, description) {
-  const embed = baseEmbed(COLORS.WARNING).setTitle(`⚠️ ${title}`);
+  const embed = withBrandAuthor(baseEmbed(COLORS.WARNING), 'RAVIX • NOTICE')
+    .setTitle(`⚠ ${title}`);
   if (description) embed.setDescription(description);
   return embed;
 }
@@ -50,7 +62,8 @@ export function warnEmbed(title, description) {
  * Error embed (Red #EF4444).
  */
 export function errorEmbed(title, description) {
-  const embed = baseEmbed(COLORS.ERROR).setTitle(`❌ ${title}`);
+  const embed = withBrandAuthor(baseEmbed(COLORS.ERROR), 'RAVIX • ERROR')
+    .setTitle(`✖ ${title}`);
   if (description) embed.setDescription(description);
   return embed;
 }
@@ -59,7 +72,8 @@ export function errorEmbed(title, description) {
  * Gaming embed (Primary Purple #8B5CF6).
  */
 export function gameEmbed(title, description) {
-  const embed = baseEmbed(COLORS.PRIMARY).setTitle(`🎮 ${title}`);
+  const embed = withBrandAuthor(baseEmbed(COLORS.PRIMARY), 'RAVIX • GAMING')
+    .setTitle(`🎮 ${title}`);
   if (description) embed.setDescription(description);
   return embed;
 }
@@ -68,25 +82,27 @@ export function gameEmbed(title, description) {
  * Economy embed (Cute Pink #F472B6).
  */
 export function economyEmbed(title, description) {
-  const embed = baseEmbed(COLORS.PINK).setTitle(`💰 ${title}`);
+  const embed = withBrandAuthor(baseEmbed(COLORS.PINK), 'RAVIX • ECONOMY')
+    .setTitle(`💎 ${title}`);
   if (description) embed.setDescription(description);
   return embed;
 }
 
 /**
- * Moderation embed (for future moderation modules).
+ * Moderation embed (clean audit-ready card).
  */
 export function modEmbed(action, target, moderator, reason, duration = null) {
-  const embed = baseEmbed(COLORS.WARNING)
-    .setTitle(`🔨 Moderation Action: ${action}`)
+  const embed = withBrandAuthor(baseEmbed(COLORS.WARNING), 'RAVIX • MODERATION')
+    .setTitle(`🛡️ ${action}`)
+    .setDescription(`**Case logged** in server moderation history.\n${BRAND_DIVIDER}`)
     .addFields(
-      { name: 'Target', value: `<@${target.id}> (${target.tag})`, inline: true },
+      { name: 'Member', value: `<@${target.id}>\n\`${target.tag ?? target.id}\``, inline: true },
       { name: 'Moderator', value: `<@${moderator.id}>`, inline: true },
-      { name: 'Reason', value: reason || 'No reason provided', inline: false }
+      { name: 'Reason', value: `> ${reason || 'No reason provided'}`, inline: false }
     );
 
   if (duration) {
-    embed.addFields({ name: 'Duration', value: formatDuration(duration), inline: true });
+    embed.addFields({ name: 'Duration', value: `\`${formatDuration(duration)}\``, inline: true });
   }
 
   return embed;
@@ -96,12 +112,14 @@ export function modEmbed(action, target, moderator, reason, duration = null) {
  * Level-up embed (Neon Lavender #C4B5FD).
  */
 export function levelUpEmbed(user, newLevel, xp) {
-  return baseEmbed(COLORS.LAVENDER)
-    .setTitle('⬆️ Level Up!')
-    .setDescription(`Congratulations ${user}! You've reached **Level ${newLevel}**! 🎉`)
+  return withBrandAuthor(baseEmbed(COLORS.LAVENDER), 'RAVIX • LEVEL UP')
+    .setTitle('✨ Level Up!')
+    .setDescription(
+      `GG ${user}! You just reached **Level ${newLevel}**!\n${BRAND_DIVIDER}`
+    )
     .addFields(
-      { name: 'Total XP', value: xp.toLocaleString(), inline: true },
-      { name: 'New Level', value: `${newLevel}`, inline: true }
+      { name: 'New Level', value: `\`LVL ${newLevel}\``, inline: true },
+      { name: 'Total XP', value: `\`${xp.toLocaleString()} XP\``, inline: true }
     )
     .setThumbnail(user.displayAvatarURL({ size: 256 }));
 }

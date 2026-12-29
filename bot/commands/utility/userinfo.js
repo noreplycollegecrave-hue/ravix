@@ -3,7 +3,7 @@
 // ============================================================
 
 import { SlashCommandBuilder } from 'discord.js';
-import { baseEmbed } from '../../utils/embeds.js';
+import { baseEmbed, BRAND_DIVIDER, withBrandAuthor } from '../../utils/embeds.js';
 import { discordTimestamp, formatRoleList } from '../../utils/formatters.js';
 import { safeReply } from '../../utils/response.js';
 import { COLORS } from '../../../shared/constants/colors.js';
@@ -28,11 +28,14 @@ export default {
           : interaction.guild.members?.cache?.get(targetUser.id) ?? null)
       : null;
 
-    const embed = baseEmbed(COLORS.LAVENDER)
-      .setTitle(`👤 ${targetUser.username}`)
-      .setThumbnail(targetUser.displayAvatarURL?.({ size: 256 }) ?? null)
+    const avatarUrl = targetUser.displayAvatarURL?.({ size: 256 }) ?? null;
+    const tagLine = targetUser.bot ? '🤖 Bot Account' : '👤 Member Profile';
+
+    const embed = withBrandAuthor(baseEmbed(COLORS.LAVENDER), 'RAVIX • MEMBER CARD', avatarUrl)
+      .setTitle(`${targetUser.username}`)
+      .setDescription(`${tagLine} • \`${targetUser.tag ?? targetUser.username}\`\n${BRAND_DIVIDER}`)
+      .setThumbnail(avatarUrl)
       .addFields(
-        { name: '🏷️ Username', value: targetUser.tag ?? targetUser.username, inline: true },
         { name: '🆔 User ID', value: `\`${targetUser.id}\``, inline: true },
         { name: '📅 Account Created', value: discordTimestamp(targetUser.createdTimestamp, 'R'), inline: true }
       );

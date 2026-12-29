@@ -3,17 +3,19 @@
 // ============================================================
 
 import { SlashCommandBuilder, ActionRowBuilder, StringSelectMenuBuilder } from 'discord.js';
-import { baseEmbed, errorEmbed } from '../../utils/embeds.js';
+import { baseEmbed, BRAND_DIVIDER, errorEmbed, withBrandAuthor } from '../../utils/embeds.js';
 import { COLORS } from '../../../shared/constants/colors.js';
 import { formatPermissionName } from '../../../shared/constants/permissions.js';
 import { safeReply } from '../../utils/response.js';
 
 const CATEGORIES = {
-  utility: { emoji: '⚙️', label: 'Utility', description: 'Bot info, latency, server & user info', color: COLORS.LAVENDER },
-  gaming: { emoji: '🎮', label: 'Gaming', description: 'Games, XP, levels, leaderboards', color: COLORS.PRIMARY },
-  economy: { emoji: '💰', label: 'Economy', description: 'Coins, daily rewards, shop', color: COLORS.PINK },
-  moderation: { emoji: '🛡️', label: 'Moderation', description: 'Ban, kick, warn, timeout', color: COLORS.WARNING },
-  community: { emoji: '🌐', label: 'Community', description: 'Tickets, giveaways, polls', color: COLORS.CYAN },
+  utility: { emoji: '⚙️', label: 'Utility', description: 'Bot info, ping, prefix, server & user info', color: COLORS.LAVENDER },
+  gaming: { emoji: '🎮', label: 'Gaming', description: 'Mini-games, XP, levels & leaderboards', color: COLORS.PRIMARY },
+  arena: { emoji: '🏆', label: 'Arena', description: 'Tournaments, ranked Elo, clans & battle pass', color: COLORS.CYAN },
+  economy: { emoji: '💎', label: 'Economy', description: 'Coins, daily/weekly rewards, shop & trading', color: COLORS.PINK },
+  moderation: { emoji: '🛡️', label: 'Moderation', description: 'Ban, kick, warn, timeout, automod & lockdown', color: COLORS.WARNING },
+  community: { emoji: '🌐', label: 'Community', description: 'Tickets, giveaways, polls, events & voice', color: COLORS.CYAN },
+  ai: { emoji: '✨', label: 'AI Companion', description: 'Smart assistant, chat, settings & knowledge', color: COLORS.LAVENDER },
   owner: { emoji: '🔐', label: 'Owner', description: 'Bot administration commands', color: COLORS.INFO },
 };
 
@@ -21,48 +23,63 @@ const COMMAND_DETAILS = {
   utility: [
     '`/help` — Explore available commands',
     '`/ping` — Check WebSocket and API latency',
+    '`/prefix` — View or customize server prefix *(Admin/Owner)*',
     '`/botinfo` — View bot statistics and versions',
-    '`/serverinfo` — View current server information *(Server only)*',
+    '`/serverinfo` — View current server card *(Server only)*',
     '`/userinfo [user]` — View user and member details',
     '`/setup` — Configure channels & features *(Manage Server)*',
   ],
   gaming: [
-    '`/rps` — Rock Paper Scissors',
-    '`/tictactoe` — Play TicTacToe',
-    '`/quiz` — Start a quiz battle',
-    '`/guess` — Number guessing game',
-    '`/dice` — Roll dice',
-    '`/coinflip` — Flip a coin',
-    '`/profile` — View player profile',
-    '`/leaderboard` — Server leaderboard',
+    '`/games` — Browse all available games',
+    '`/rps` — Rock Paper Scissors (PvE / PvP)',
+    '`/tictactoe` — Interactive 3×3 TicTacToe',
+    '`/quiz` — Quiz battle with categories',
+    '`/guess` — Number guessing challenge',
+    '`/dice` / `/coinflip` — Quick dice & coin games',
+    '`/challenge` — Daily challenges & duels',
+    '`/profile` / `/stats` — Player profile & stats',
+    '`/achievements` / `/leaderboard` — Badges & top players',
+  ],
+  arena: [
+    '`/tournament` — Create, join & manage tournaments',
+    '`/ranked` — Competitive Elo tier & rankings',
+    '`/clan` — Create and manage your clan',
+    '`/battlepass` — Track seasonal battle pass rewards',
   ],
   economy: [
-    '`/balance` — Check your balance',
-    '`/daily` — Claim daily coins',
-    '`/weekly` — Claim weekly coins',
+    '`/balance` — Check your wallet balance',
+    '`/daily` / `/weekly` — Claim streak rewards',
     '`/work` — Earn coins by working',
-    '`/transfer` — Send coins to a player',
-    '`/shop` — Browse & buy items',
-    '`/inventory` — View your items',
-    '`/richest` — Economy leaderboard',
+    '`/pay` / `/transfer` — Send coins safely',
+    '`/transactions` — View transaction history',
+    '`/shop` / `/inventory` — Browse & manage items',
+    '`/richest` — Server wealth leaderboard',
   ],
   moderation: [
-    '`/ban` — Ban a member *(Ban Members)*',
+    '`/ban` / `/unban` — Ban or unban members *(Ban Members)*',
     '`/kick` — Kick a member *(Kick Members)*',
-    '`/timeout` — Timeout a member *(Moderate Members)*',
-    '`/untimeout` — Remove timeout *(Moderate Members)*',
-    '`/warn` — Warn a member *(Moderate Members)*',
-    '`/warnings` — View warnings *(Moderate Members)*',
-    '`/clear` — Bulk delete messages *(Manage Messages)*',
+    '`/timeout` / `/untimeout` — Manage timeouts *(Moderate Members)*',
+    '`/warn` / `/warnings` — Persistent warnings *(Moderate Members)*',
+    '`/clear` / `/purge` — Bulk clean messages *(Manage Messages)*',
     '`/lock` / `/unlock` — Lock channels *(Manage Channels)*',
-    '`/slowmode` — Set slowmode *(Manage Channels)*',
-    '`/unban` — Unban a user *(Ban Members)*',
+    '`/slowmode` — Configure channel slowmode *(Manage Channels)*',
+    '`/automod` / `/filters` / `/lockdown` — Automated protection',
   ],
   community: [
     '`/ticket` — Support ticket system',
     '`/giveaway` — Start & manage giveaways *(Manage Server)*',
-    '`/poll` — Create a poll',
-    '`/suggest` — Submit a suggestion',
+    '`/poll` / `/suggest` — Polls & community suggestions',
+    '`/event` — Schedule server events',
+    '`/welcome` / `/goodbye` — Member greetings',
+    '`/role` / `/serverlog` — Auto-roles & audit logs',
+    '`/voiceconfig` / `/voiceinfo` — Temp voice rooms',
+  ],
+  ai: [
+    '`/ai ask` — Ask RAVIX AI a question',
+    '`/ai chat` — Conversational AI chat',
+    '`/ai reset` — Clear your conversation memory',
+    '`/ai settings` — Configure AI per server *(Admin)*',
+    '`/ai help` — View AI usage & safety info',
   ],
   owner: [
     '`/reload <command>` — Reload a registered slash command *(Bot Owner)*',
@@ -74,9 +91,9 @@ export function buildCategoryEmbed(category) {
   const commands = COMMAND_DETAILS[category];
   if (!cat || !commands) return null;
 
-  return baseEmbed(cat.color)
+  return withBrandAuthor(baseEmbed(cat.color), `RAVIX • ${cat.label.toUpperCase()}`)
     .setTitle(`${cat.emoji} ${cat.label} Commands`)
-    .setDescription(commands.join('\n'));
+    .setDescription(`${cat.description}\n${BRAND_DIVIDER}\n${commands.join('\n')}`);
 }
 
 export function buildDynamicCommandSummary(client) {
@@ -112,9 +129,11 @@ export default {
         .addChoices(
           { name: '⚙️ Utility', value: 'utility' },
           { name: '🎮 Gaming', value: 'gaming' },
-          { name: '💰 Economy', value: 'economy' },
+          { name: '🏆 Arena', value: 'arena' },
+          { name: '💎 Economy', value: 'economy' },
           { name: '🛡️ Moderation', value: 'moderation' },
           { name: '🌐 Community', value: 'community' },
+          { name: '✨ AI Companion', value: 'ai' },
           { name: '🔐 Owner', value: 'owner' }
         )
     ),
@@ -137,12 +156,14 @@ export default {
     }
 
     const totalCommands = client?.commands?.size ?? 0;
-    const mainEmbed = baseEmbed(COLORS.INFO)
-      .setTitle('🦊 RAVIX Help Center')
+    const avatarUrl = client?.user?.displayAvatarURL?.({ size: 256 }) ?? null;
+    const mainEmbed = withBrandAuthor(baseEmbed(COLORS.INFO), 'RAVIX • HELP CENTER', avatarUrl)
+      .setTitle('🦊 Welcome to RAVIX')
+      .setThumbnail(avatarUrl)
       .setDescription(
-        `Welcome to **RAVIX** — your futuristic gaming & server management bot!\n\n` +
-          `Use the menu below to browse categories, or run \`/help category:<name>\` directly.\n\n` +
-          `📊 **${totalCommands} command(s) loaded**`
+        `Your cute, futuristic **gaming & server management companion**.\n` +
+          `Select a category below or run \`/help category:<name>\`.\n${BRAND_DIVIDER}\n` +
+          `✦ **${totalCommands} slash commands** active`
       )
       .addFields(
         Object.values(CATEGORIES).map((cat) => ({
@@ -154,7 +175,7 @@ export default {
 
     const selectMenu = new StringSelectMenuBuilder()
       .setCustomId('help_category_select')
-      .setPlaceholder('Browse a command category...')
+      .setPlaceholder('Select a category to explore commands...')
       .addOptions(
         Object.entries(CATEGORIES).map(([key, cat]) => ({
           label: cat.label,
