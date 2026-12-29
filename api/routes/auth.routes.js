@@ -60,7 +60,9 @@ router.get('/discord/callback', (req, res, next) => {
           req.session.discordAccessToken = info.accessToken;
         }
         ensureCsrfToken(req);
-        return res.redirect(`${dashboardUrl}/servers`);
+        req.session.save(() => {
+          return res.redirect(`${dashboardUrl}/servers`);
+        });
       });
     });
   })(req, res, next);

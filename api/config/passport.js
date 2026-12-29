@@ -23,7 +23,7 @@ export function setupPassport(passport, env = process.env) {
         callbackURL: env.DISCORD_CALLBACK_URL,
         scope: [...DISCORD_OAUTH_SCOPES],
       },
-      async (_accessToken, _refreshToken, profile, done) => {
+      async (accessToken, _refreshToken, profile, done) => {
         try {
           const now = new Date();
           const user = await User.findOneAndUpdate(
@@ -40,7 +40,7 @@ export function setupPassport(passport, env = process.env) {
             },
             { upsert: true, new: true }
           );
-          return done(null, user);
+          return done(null, user, { accessToken });
         } catch (err) {
           logger.error({ err: err.message }, 'Discord OAuth2 strategy error');
           return done(err, null);
