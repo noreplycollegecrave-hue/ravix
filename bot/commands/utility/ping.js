@@ -28,9 +28,11 @@ export default {
     const wsDisplay = wsPing !== null ? `${wsPing}ms` : 'Unavailable';
 
     const color =
-      wsPing === null || wsPing > 250
-        ? COLORS.WARNING
-        : COLORS.SUCCESS;
+      wsPing === null || wsPing > 300
+        ? COLORS.ERROR
+        : wsPing > 150
+          ? COLORS.WARNING
+          : COLORS.SUCCESS;
 
     const embed = baseEmbed(color)
       .setTitle('🏓 Pong!')
@@ -44,6 +46,11 @@ export default {
         }
       );
 
-    await safeReply(interaction, { embeds: [embed] });
+    // Edit the initial message in place instead of posting a duplicate follow-up
+    if (typeof interaction.editReply === 'function') {
+      await interaction.editReply({ embeds: [embed] });
+    } else {
+      await safeReply(interaction, { embeds: [embed] });
+    }
   },
 };

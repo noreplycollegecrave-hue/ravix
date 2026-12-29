@@ -14,7 +14,7 @@ describe('Utility Commands', () => {
     await pingCommand.execute(interaction, client);
 
     expect(interaction.reply).toHaveBeenCalledTimes(1);
-    expect(interaction.followUp).toHaveBeenCalledTimes(1);
+    expect(interaction.editReply).toHaveBeenCalledTimes(1);
   });
 
   it('/help executes with category select menu', async () => {
