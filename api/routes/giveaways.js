@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { requireAuth, requireGuildAccess } from '../middleware/auth.js';
+import { csrfProtection } from '../middleware/csrf.js';
 import Giveaway from '../../database/models/Giveaway.js';
 import { giveawayCreateSchema, validate } from '../../shared/validators/index.js';
 import { PAGINATION } from '../../shared/constants/index.js';
@@ -28,7 +29,7 @@ router.get('/:guildId/giveaways', requireAuth, requireGuildAccess, async (req, r
   }
 });
 
-router.patch('/:guildId/giveaways/:giveawayId', requireAuth, requireGuildAccess, async (req, res) => {
+router.patch('/:guildId/giveaways/:giveawayId', requireAuth, csrfProtection, requireGuildAccess, async (req, res) => {
   try {
     const { guildId, giveawayId } = req.params;
     const { action } = req.body;

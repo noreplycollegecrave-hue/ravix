@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { requireAuth, requireGuildAccess } from '../middleware/auth.js';
+import { csrfProtection } from '../middleware/csrf.js';
 import Ticket from '../../database/models/Ticket.js';
 import GuildSettings from '../../database/models/GuildSettings.js';
 import { ticketCategorySchema, validate } from '../../shared/validators/index.js';
@@ -43,7 +44,7 @@ router.get('/:guildId/tickets/settings', requireAuth, requireGuildAccess, async 
   }
 });
 
-router.patch('/:guildId/tickets/settings', requireAuth, requireGuildAccess, async (req, res) => {
+router.patch('/:guildId/tickets/settings', requireAuth, csrfProtection, requireGuildAccess, async (req, res) => {
   try {
     const { guildId } = req.params;
     const { enabled, transcriptChannel, maxOpenPerUser } = req.body;
@@ -65,7 +66,7 @@ router.patch('/:guildId/tickets/settings', requireAuth, requireGuildAccess, asyn
   }
 });
 
-router.post('/:guildId/tickets/categories', requireAuth, requireGuildAccess, async (req, res) => {
+router.post('/:guildId/tickets/categories', requireAuth, csrfProtection, requireGuildAccess, async (req, res) => {
   try {
     const { guildId } = req.params;
     const validated = validate(ticketCategorySchema, req.body);
@@ -83,7 +84,7 @@ router.post('/:guildId/tickets/categories', requireAuth, requireGuildAccess, asy
   }
 });
 
-router.patch('/:guildId/tickets/:ticketId', requireAuth, requireGuildAccess, async (req, res) => {
+router.patch('/:guildId/tickets/:ticketId', requireAuth, csrfProtection, requireGuildAccess, async (req, res) => {
   try {
     const { guildId, ticketId } = req.params;
     const { status, closedReason } = req.body;

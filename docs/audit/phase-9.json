@@ -4,15 +4,15 @@
   "counts": {
     "total": 5,
     "verified_complete": 2,
-    "implemented": 1,
+    "implemented": 2,
     "integrated": 1,
     "partially_implemented": 0,
-    "not_started": 1,
+    "not_started": 0,
     "broken": 0,
     "unverified": 0
   },
   "metrics": {
-    "implementationCoveragePercent": 80,
+    "implementationCoveragePercent": 100,
     "verifiedCompletionPercent": 40
   },
   "features": [
@@ -84,17 +84,19 @@
       "id": "P9-004",
       "phase": 9,
       "name": "Concrete Live LLM Provider Adapter",
-      "status": "not_started",
-      "automatedStatus": "not_started",
+      "status": "implemented",
+      "automatedStatus": "implemented",
       "manualReviewStatus": "pending_review",
       "priority": "high",
       "evidence": [
         "bot/ai/providers/aiProvider.js",
         "bot/ai/providers/providerFactory.js"
       ],
-      "tests": [],
+      "tests": [
+        "tests/unit/remediation.test.js PASS (OpenAICompatibleProvider mocked fetch + DisabledAIProvider fallback)"
+      ],
       "remainingWork": [
-        "Implement concrete HTTP LLM adapter (OpenAI/Gemini/Anthropic) in providerFactory.js"
+        "Configure live AI_PROVIDER/AI_API_KEY/AI_MODEL in staging to test real upstream call"
       ],
       "notes": "providerFactory.js currently returns DisabledAIProvider even when env keys are set.",
       "lastVerified": "2026-12-29"

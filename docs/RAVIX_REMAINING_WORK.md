@@ -32,10 +32,8 @@
 
 | ID | Phase | Priority | Status | Feature | Remaining Work |
 |---|---|---|---|---|---|
-| P4-004 | Phase 4 | CRITICAL | PARTIALLY IMPLEMENTED | CSRF Protection Across All Mutating Routes | Add csrfProtection to legacy mutating routes: guilds.js, gaming.js, moderation.js, economy.js, tickets.js, giveaways.js |
 | P7-001 | Phase 7 | CRITICAL | VERIFIED COMPLETE | Secret Management & .gitignore Protection | Rotate MongoDB Atlas password shared in earlier chat session |
 | P7-005 | Phase 7 | CRITICAL | BROKEN | Dependency Vulnerability Remediation | Plan breaking upgrade path to mongoose@9, connect-mongo@6, react-router-dom@7 |
-| P10-003 | Phase 10 | CRITICAL | PARTIALLY IMPLEMENTED | Webhook Signature Verification & Event Idempotency | Add webhook event handlers to transition Subscription status (active/past_due/canceled) on verified events |
 | P10-004 | Phase 10 | CRITICAL | NOT STARTED | Live Payment Provider Integration (Stripe Checkout/Portal/Refunds) | Implement concrete StripeProvider adapter, checkout/portal/cancel/refund endpoints, and sandbox verification |
 | P1-012 | Phase 1 | HIGH | VERIFIED COMPLETE | Dynamic Per-Server Prefix System | Requires ENABLE_PREFIX_COMMANDS + MessageContent intent enabled in Discord Developer Portal |
 | P2-002 | Phase 2 | HIGH | IMPLEMENTED | Multiplayer Session & Turn Manager | Add end-to-end Discord multiplayer restart recovery test |
@@ -56,7 +54,7 @@
 | P7-003 | Phase 7 | HIGH | VERIFIED COMPLETE | Automated Unit & Integration Tests (Vitest) | Remove unused jest devDependency from package.json |
 | P8-003 | Phase 8 | HIGH | IMPLEMENTED | Core Arena Commands (/tournament, /ranked, /clan, /battlepass) | Add end-to-end tournament dispute & match-result workflow tests |
 | P9-003 | Phase 9 | HIGH | IMPLEMENTED | AI Services (Assistant, Knowledge Base, Moderation Advisory, Memory) | Add embedding/vector search backend for large knowledge bases |
-| P9-004 | Phase 9 | HIGH | NOT STARTED | Concrete Live LLM Provider Adapter | Implement concrete HTTP LLM adapter (OpenAI/Gemini/Anthropic) in providerFactory.js |
+| P9-004 | Phase 9 | HIGH | IMPLEMENTED | Concrete Live LLM Provider Adapter | Configure live AI_PROVIDER/AI_API_KEY/AI_MODEL in staging to test real upstream call |
 | P1-010 | Phase 1 | MEDIUM | VERIFIED COMPLETE | Graceful Shutdown & Health Endpoint | Add automated shutdown integration test |
 | P2-005 | Phase 2 | MEDIUM | IMPLEMENTED | Shop & Inventory Commands | Add dedicated unit tests for purchase atomicity |
 | P3-004 | Phase 3 | MEDIUM | IMPLEMENTED | Welcome, Goodbye & Auto-Roles | Add live guildMemberAdd/Remove integration tests |
@@ -66,10 +64,7 @@
 | P4-006 | Phase 4 | MEDIUM | IMPLEMENTED | OpenAPI Specification & Pagination Utilities | Update OpenAPI spec with Phases 6, 8, 9, and 10 endpoints |
 | P7-004 | Phase 7 | MEDIUM | NOT STARTED | E2E (Playwright) & Load Testing | Add Playwright E2E suite and k6/autocannon load tests |
 | P8-004 | Phase 8 | MEDIUM | NOT STARTED | Extended Arena Commands (/team, /room, /season, /missions, /cosmetics, /trade) | Create bot/commands/arena/{team,room,season,missions,cosmetics,trade}.js and backing models (Mission, Cosmetic) |
-| P8-005 | Phase 8 | MEDIUM | PARTIALLY IMPLEMENTED | Arena API Routes (Read-Only vs Mutations) | Add POST/PATCH/DELETE mutations with CSRF + Zod validation for tournaments, clans, trades |
 | P8-006 | Phase 8 | MEDIUM | INTEGRATED | Arena Dashboard Page | Add tournament creation/management UI once API mutations exist |
 | P9-005 | Phase 9 | MEDIUM | INTEGRATED | AI Bot Command (/ai) & Dashboard AI Page | Verify live chat UX once live LLM provider adapter is wired |
-| P10-005 | Phase 10 | MEDIUM | NOT STARTED | Missing Billing Models (Payment, Invoice, Refund, UsageRecord, PlatformAdmin) | Create database/models/{Payment,Invoice,Refund,UsageRecord,PlatformAdmin}.js |
 | P10-006 | Phase 10 | MEDIUM | IMPLEMENTED | Platform Admin API & Pricing Page UI | Build dedicated SaaS Admin Dashboard & Revenue Analytics UI pages |
-| P1-013 | Phase 1 | LOW | PARTIALLY IMPLEMENTED | Legacy Bot File Cleanup | Remove or deprecate duplicate legacy files |
 | P6-005 | Phase 6 | LOW | NOT STARTED | Multi-Instance Redis Adapter | Add @socket.io/redis-adapter if scaling beyond single API instance |

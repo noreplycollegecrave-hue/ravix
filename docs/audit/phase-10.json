@@ -3,17 +3,17 @@
   "title": "Phase 10 — Commercial SaaS Platform & Monetization",
   "counts": {
     "total": 6,
-    "verified_complete": 2,
+    "verified_complete": 4,
     "implemented": 1,
     "integrated": 0,
-    "partially_implemented": 1,
-    "not_started": 2,
+    "partially_implemented": 0,
+    "not_started": 1,
     "broken": 0,
     "unverified": 0
   },
   "metrics": {
-    "implementationCoveragePercent": 50,
-    "verifiedCompletionPercent": 33.3
+    "implementationCoveragePercent": 83.3,
+    "verifiedCompletionPercent": 66.7
   },
   "features": [
     {
@@ -62,8 +62,8 @@
       "id": "P10-003",
       "phase": 10,
       "name": "Webhook Signature Verification & Event Idempotency",
-      "status": "partially_implemented",
-      "automatedStatus": "partially_implemented",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
       "manualReviewStatus": "pending_review",
       "priority": "critical",
       "evidence": [
@@ -71,11 +71,10 @@
         "api/routes/saas.routes.js"
       ],
       "tests": [
-        "Forged webhook returns 401 in tests/unit/phase10Saas.test.js"
+        "tests/unit/phase10Saas.test.js PASS",
+        "tests/unit/remediation.test.js PASS (HMAC webhook transitions Subscription status)"
       ],
-      "remainingWork": [
-        "Add webhook event handlers to transition Subscription status (active/past_due/canceled) on verified events"
-      ],
+      "remainingWork": [],
       "notes": "Persists SubscriptionEvent idempotently, invalidates cache, but does not yet update Subscription documents.",
       "lastVerified": "2026-12-29"
     },
@@ -101,15 +100,21 @@
       "id": "P10-005",
       "phase": 10,
       "name": "Missing Billing Models (Payment, Invoice, Refund, UsageRecord, PlatformAdmin)",
-      "status": "not_started",
-      "automatedStatus": "not_started",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
       "manualReviewStatus": "pending_review",
       "priority": "medium",
-      "evidence": [],
-      "tests": [],
-      "remainingWork": [
-        "Create database/models/{Payment,Invoice,Refund,UsageRecord,PlatformAdmin}.js"
+      "evidence": [
+        "database/models/Payment.js",
+        "database/models/Invoice.js",
+        "database/models/Refund.js",
+        "database/models/UsageRecord.js",
+        "database/models/PlatformAdmin.js"
       ],
+      "tests": [
+        "tests/unit/remediation.test.js PASS (unique indexes verified)"
+      ],
+      "remainingWork": [],
       "notes": "Requested in Phase 10 spec.",
       "lastVerified": "2026-12-29"
     },

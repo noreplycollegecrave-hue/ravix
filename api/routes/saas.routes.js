@@ -62,6 +62,15 @@ router.get('/guilds/:guildId/entitlements', authenticate, requireGuildAccess, as
   return sendApiSuccess(res, entitlements);
 });
 
+const EVENT_TO_STATUS = {
+  'subscription.activated': 'active',
+  'subscription.trialing': 'trialing',
+  'subscription.past_due': 'past_due',
+  'subscription.canceled': 'canceled',
+  'invoice.paid': 'active',
+  'invoice.payment_failed': 'past_due',
+};
+
 // Verified & idempotent payment webhook endpoint
 router.post('/payments/webhook', async (req, res) => {
   const secret = process.env.PAYMENT_WEBHOOK_SECRET || '';
@@ -72,7 +81,7 @@ router.post('/payments/webhook', async (req, res) => {
     return sendApiError(res, 401, 'INVALID_WEBHOOK_SIGNATURE', check.reason);
   }
 
-  const { eventId, provider = 'custom', eventType, guildId = null } = req.body || {};
+  const { eventId, provider = 'custom', eventType, guildId = null, planId = null, currentPeriodEnd = null } = req.body || {};
   if (!eventId || !eventType) {
     return sendApiError(res, 400, 'INVALID_WEBHOOK_PAYLOAD', 'eventId and eventType are required.');
   }
@@ -93,11 +102,24 @@ router.post('/payments/webhook', async (req, res) => {
     return sendApiError(res, 500, 'WEBHOOK_ERROR', 'Failed to persist webhook event.');
   }
 
-  if (guildId) {
+  let subscriptionUpdated = false;
+  const nextStatus = EVENT_TO_STATUS[eventType];
+  if (guildId && nextStatus) {
+    const update = { status: nextStatus };
+    if (planId) update.planId = planId;
+    if (currentPeriodEnd) update.currentPeriodEnd = new Date(currentPeriodEnd);
+    await Subscription.findOneAndUpdate(
+      { guildId },
+      { $set: update, $setOnInsert: { guildId, provider, planId: planId || 'free' } },
+      { upsert: true, new: true }
+    );
+    invalidateGuildEntitlements(guildId);
+    subscriptionUpdated = true;
+  } else if (guildId) {
     invalidateGuildEntitlements(guildId);
   }
 
-  return sendApiSuccess(res, { processed: true, eventId });
+  return sendApiSuccess(res, { processed: true, eventId, subscriptionUpdated });
 });
 
 // Operator-only SaaS Admin Overview

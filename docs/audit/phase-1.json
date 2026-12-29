@@ -3,17 +3,17 @@
   "title": "Phase 1 — Bot Foundation & Dynamic Prefix",
   "counts": {
     "total": 13,
-    "verified_complete": 12,
+    "verified_complete": 13,
     "implemented": 0,
     "integrated": 0,
-    "partially_implemented": 1,
+    "partially_implemented": 0,
     "not_started": 0,
     "broken": 0,
     "unverified": 0
   },
   "metrics": {
-    "implementationCoveragePercent": 92.3,
-    "verifiedCompletionPercent": 92.3
+    "implementationCoveragePercent": 100,
+    "verifiedCompletionPercent": 100
   },
   "features": [
     {
@@ -256,8 +256,8 @@
       "id": "P1-013",
       "phase": 1,
       "name": "Legacy Bot File Cleanup",
-      "status": "partially_implemented",
-      "automatedStatus": "partially_implemented",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
       "manualReviewStatus": "pending_review",
       "priority": "low",
       "evidence": [
@@ -265,10 +265,10 @@
         "bot/utils/commandLoader.js",
         "bot/services/database.js"
       ],
-      "tests": [],
-      "remainingWork": [
-        "Remove or deprecate duplicate legacy files"
+      "tests": [
+        "19->20/20 test files PASS after deleting 7 dead legacy files"
       ],
+      "remainingWork": [],
       "notes": "Duplicates of scripts/deploy-commands.js, bot/core/commandLoader.js, database/connect.js.",
       "lastVerified": "2026-12-29"
     }

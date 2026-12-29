@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { requireAuth, requireGuildAccess } from '../middleware/auth.js';
+import { csrfProtection } from '../middleware/csrf.js';
 import ModerationAction from '../../database/models/ModerationAction.js';
 import Warning from '../../database/models/Warning.js';
 import GuildSettings from '../../database/models/GuildSettings.js';
@@ -32,7 +33,7 @@ function flattenToDot(prefix, obj) {
   return result;
 }
 
-router.patch('/:guildId/moderation', requireAuth, requireGuildAccess, async (req, res) => {
+router.patch('/:guildId/moderation', requireAuth, csrfProtection, requireGuildAccess, async (req, res) => {
   try {
     const validated = validate(moderationSettingsSchema, req.body);
     const update = flattenToDot('moderation', validated);
@@ -48,7 +49,7 @@ router.patch('/:guildId/moderation', requireAuth, requireGuildAccess, async (req
   }
 });
 
-router.patch('/:guildId/automod', requireAuth, requireGuildAccess, async (req, res) => {
+router.patch('/:guildId/automod', requireAuth, csrfProtection, requireGuildAccess, async (req, res) => {
   try {
     const validated = validate(automodSettingsSchema, req.body);
     const update = flattenToDot('automod', validated);

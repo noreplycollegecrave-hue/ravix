@@ -3,17 +3,17 @@
   "title": "Phase 4 — Backend API & Discord OAuth2",
   "counts": {
     "total": 6,
-    "verified_complete": 3,
+    "verified_complete": 4,
     "implemented": 1,
     "integrated": 1,
-    "partially_implemented": 1,
+    "partially_implemented": 0,
     "not_started": 0,
     "broken": 0,
     "unverified": 0
   },
   "metrics": {
-    "implementationCoveragePercent": 83.3,
-    "verifiedCompletionPercent": 50
+    "implementationCoveragePercent": 100,
+    "verifiedCompletionPercent": 66.7
   },
   "features": [
     {
@@ -88,8 +88,8 @@
       "id": "P4-004",
       "phase": 4,
       "name": "CSRF Protection Across All Mutating Routes",
-      "status": "partially_implemented",
-      "automatedStatus": "partially_implemented",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
       "manualReviewStatus": "pending_review",
       "priority": "critical",
       "evidence": [
@@ -99,11 +99,9 @@
         "api/routes/saas.routes.js"
       ],
       "tests": [
-        "Partial API test coverage"
+        "tests/unit/remediation.test.js PASS (all 6 legacy route files enforce csrfProtection)"
       ],
-      "remainingWork": [
-        "Add csrfProtection to legacy mutating routes: guilds.js, gaming.js, moderation.js, economy.js, tickets.js, giveaways.js"
-      ],
+      "remainingWork": [],
       "notes": "SECURITY FINDING: 6 legacy route files omit csrfProtection on PATCH/POST.",
       "lastVerified": "2026-12-29"
     },

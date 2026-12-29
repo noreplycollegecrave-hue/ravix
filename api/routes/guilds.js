@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import axios from 'axios';
 import { requireAuth, requireGuildAccess } from '../middleware/auth.js';
+import { csrfProtection } from '../middleware/csrf.js';
 import Guild from '../../database/models/Guild.js';
 import GuildSettings from '../../database/models/GuildSettings.js';
 import Player from '../../database/models/Player.js';
@@ -128,7 +129,7 @@ router.get('/:guildId/stats', requireAuth, requireGuildAccess, async (req, res) 
  * PATCH /api/guilds/:guildId/settings
  * Updates guild settings.
  */
-router.patch('/:guildId/settings', requireAuth, requireGuildAccess, async (req, res) => {
+router.patch('/:guildId/settings', requireAuth, csrfProtection, requireGuildAccess, async (req, res) => {
   try {
     const { guildId } = req.params;
     const { guildSettingsSchema, validate } = await import('../../shared/validators/index.js');

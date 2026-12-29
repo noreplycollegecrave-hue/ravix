@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { requireAuth, requireGuildAccess } from '../middleware/auth.js';
+import { csrfProtection } from '../middleware/csrf.js';
 import Economy from '../../database/models/Economy.js';
 import Transaction from '../../database/models/Transaction.js';
 import GuildSettings from '../../database/models/GuildSettings.js';
@@ -20,7 +21,7 @@ router.get('/:guildId/economy', requireAuth, requireGuildAccess, async (req, res
   }
 });
 
-router.patch('/:guildId/economy', requireAuth, requireGuildAccess, async (req, res) => {
+router.patch('/:guildId/economy', requireAuth, csrfProtection, requireGuildAccess, async (req, res) => {
   try {
     const validated = validate(economySettingsSchema, req.body);
     const update = Object.fromEntries(
@@ -83,7 +84,7 @@ router.get('/:guildId/economy/wallets', requireAuth, requireGuildAccess, async (
 /**
  * Admin: adjust a user's balance
  */
-router.patch('/:guildId/economy/wallets/:userId', requireAuth, requireGuildAccess, async (req, res) => {
+router.patch('/:guildId/economy/wallets/:userId', requireAuth, csrfProtection, requireGuildAccess, async (req, res) => {
   try {
     const { guildId, userId } = req.params;
     const { amount, reason } = req.body;

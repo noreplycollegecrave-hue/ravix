@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { requireAuth, requireGuildAccess } from '../middleware/auth.js';
+import { csrfProtection } from '../middleware/csrf.js';
 import Player from '../../database/models/Player.js';
 import GameHistory from '../../database/models/GameHistory.js';
 import GuildSettings from '../../database/models/GuildSettings.js';
@@ -25,7 +26,7 @@ router.get('/:guildId/gaming', requireAuth, requireGuildAccess, async (req, res)
 /**
  * PATCH /api/guilds/:guildId/gaming
  */
-router.patch('/:guildId/gaming', requireAuth, requireGuildAccess, async (req, res) => {
+router.patch('/:guildId/gaming', requireAuth, csrfProtection, requireGuildAccess, async (req, res) => {
   try {
     const validated = validate(gamingSettingsSchema, req.body);
     const settings = await GuildSettings.findOneAndUpdate(
