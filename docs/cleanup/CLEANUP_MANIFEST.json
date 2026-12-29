@@ -1,0 +1,82 @@
+[
+  {
+    "path": "dashboard/dist",
+    "category": "build_artifact",
+    "reason": "Generated Vite production bundle; regenerable via npm run build",
+    "sizeBytes": 1572864,
+    "risk": "low",
+    "referenced": false,
+    "approved": false,
+    "action": "proposed_removal"
+  },
+  {
+    "path": "node_modules/.vite",
+    "category": "cache",
+    "reason": "Vite cache directory; automatically regenerated",
+    "sizeBytes": 8192,
+    "risk": "low",
+    "referenced": false,
+    "approved": false,
+    "action": "proposed_removal"
+  },
+  {
+    "path": "package.json#winston",
+    "category": "unused_dependency",
+    "reason": "Zero imports found; replaced by pino",
+    "sizeBytes": 0,
+    "risk": "low",
+    "referenced": false,
+    "approved": false,
+    "action": "proposed_uninstall"
+  },
+  {
+    "path": "package.json#jest",
+    "category": "unused_dependency",
+    "reason": "Zero imports found; replaced by vitest",
+    "sizeBytes": 0,
+    "risk": "low",
+    "referenced": false,
+    "approved": false,
+    "action": "proposed_uninstall"
+  },
+  {
+    "path": "package.json#bcryptjs",
+    "category": "unused_dependency",
+    "reason": "Zero imports found; authentication uses Discord OAuth2",
+    "sizeBytes": 0,
+    "risk": "low",
+    "referenced": false,
+    "approved": false,
+    "action": "proposed_uninstall"
+  },
+  {
+    "path": "package.json#cron",
+    "category": "unused_dependency",
+    "reason": "Zero imports found; scheduling uses ScheduledJob + setInterval",
+    "sizeBytes": 0,
+    "risk": "low",
+    "referenced": false,
+    "approved": false,
+    "action": "proposed_uninstall"
+  },
+  {
+    "path": "package.json#@discordjs/rest",
+    "category": "potentially_unused_dependency",
+    "reason": "Zero direct imports found; bundled transitively by discord.js",
+    "sizeBytes": 0,
+    "risk": "medium",
+    "referenced": false,
+    "approved": false,
+    "action": "proposed_review"
+  },
+  {
+    "path": "package.json#discord-api-types",
+    "category": "potentially_unused_dependency",
+    "reason": "Zero direct imports found; bundled transitively by discord.js",
+    "sizeBytes": 0,
+    "risk": "medium",
+    "referenced": false,
+    "approved": false,
+    "action": "proposed_review"
+  }
+]
