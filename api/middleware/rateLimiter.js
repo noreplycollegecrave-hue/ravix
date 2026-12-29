@@ -17,7 +17,8 @@ export const apiRateLimiter = rateLimit({
 
 export const authRateLimiter = rateLimit({
   windowMs: 15 * 60_000,
-  max: 25,
+  max: 60,
+  skip: (req) => req.path === '/me',
   standardHeaders: true,
   legacyHeaders: false,
   message: {
