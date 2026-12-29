@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { guildsApi } from '../services/api.js';
+import { guildsApi, unwrapData } from '../services/api.js';
 
 export function useGuild(guildId) {
   const [guild, setGuild] = useState(null);
@@ -14,10 +14,16 @@ export function useGuild(guildId) {
 
     Promise.all([guildsApi.get(guildId), guildsApi.stats(guildId)])
       .then(([guildRes, statsRes]) => {
-        setGuild(guildRes.data);
-        setStats(statsRes.data);
+        const g = unwrapData(guildRes);
+        const s = unwrapData(statsRes);
+        if (!g) {
+          setError('Backend API is not connected.');
+          return;
+        }
+        setGuild(g);
+        setStats(s);
       })
-      .catch((err) => setError(err.response?.data?.error || 'Failed to load guild'))
+      .catch((err) => setError(err.response?.data?.error?.message || err.response?.data?.error || 'Failed to load guild'))
       .finally(() => setLoading(false));
   }, [guildId]);
 
@@ -31,8 +37,16 @@ export function useGuilds() {
 
   useEffect(() => {
     guildsApi.list()
-      .then((res) => setGuilds(res.data))
-      .catch((err) => setError(err.response?.data?.error || 'Failed to load servers'))
+      .then((res) => {
+        const data = unwrapData(res);
+        if (Array.isArray(data)) {
+          setGuilds(data);
+        } else {
+          setGuilds([]);
+          setError('Backend API is not connected. Set VITE_API_URL in Vercel and deploy the RAVIX API server.');
+        }
+      })
+      .catch((err) => setError(err.response?.data?.error?.message || err.response?.data?.error || 'Failed to load servers'))
       .finally(() => setLoading(false));
   }, []);
 

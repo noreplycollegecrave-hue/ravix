@@ -12,7 +12,13 @@ export function AuthProvider({ children }) {
       .me()
       .then((res) => {
         const data = unwrapData(res);
-        if (data?.csrfToken) {
+        const isValidUser = data && typeof data === 'object' && Boolean(data.discordId || data.id || data.username);
+        if (!isValidUser) {
+          setCsrfToken(null);
+          setUser(null);
+          return;
+        }
+        if (data.csrfToken) {
           setCsrfToken(data.csrfToken);
         }
         setUser(data);

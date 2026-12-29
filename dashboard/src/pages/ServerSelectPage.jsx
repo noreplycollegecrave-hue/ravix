@@ -14,8 +14,9 @@ export default function ServerSelectPage() {
 
   if (loading) return <LoadingScreen message="Loading your servers..." />;
 
-  const botGuilds = guilds.filter((g) => g.hasBot);
-  const otherGuilds = guilds.filter((g) => !g.hasBot);
+  const safeGuilds = Array.isArray(guilds) ? guilds : [];
+  const botGuilds = safeGuilds.filter((g) => g.hasBot);
+  const otherGuilds = safeGuilds.filter((g) => !g.hasBot);
 
   return (
     <div className="min-h-screen bg-dark bg-mesh flex flex-col">

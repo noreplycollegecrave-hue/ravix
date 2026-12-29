@@ -37,10 +37,12 @@ api.interceptors.response.use(
 
 export function unwrapData(response) {
   const body = response?.data;
+  // Guard against SPA HTML fallbacks (e.g., Vercel returning index.html with 200 OK when VITE_API_URL is unset)
+  if (typeof body === 'string') return null;
   if (body && typeof body === 'object' && body.success === true && 'data' in body) {
     return body.data;
   }
-  return body;
+  return body && typeof body === 'object' ? body : null;
 }
 
 const authBase = import.meta.env.VITE_API_URL || '';
