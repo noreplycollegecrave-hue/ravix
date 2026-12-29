@@ -1,0 +1,46 @@
+# Changelog
+
+## [5.0.0] - 2026-12-29 (Phase 5: React Web Dashboard)
+### Added
+- TanStack Query provider, lazy-loaded route code splitting, and `NotFoundPage` in `dashboard/src/App.jsx`
+- Public SaaS `LandingPage.jsx` with RAVIX cyber-fox logo & banner
+- `CommunityHubPage.jsx` (polls, suggestions approve/reject, scheduled events)
+- `AnalyticsPage.jsx` (Recharts `AreaChart` for 24h / 7d / 30d activity)
+- CSRF token attachment (`X-CSRF-Token`) and Phase 4 `{ success, data, meta }` unwrap helper in `dashboard/src/services/api.js` and `useAuth.jsx`
+- RAVIX cyber-fox favicon/branding in `dashboard/index.html` and `Sidebar.jsx`
+- `docs/FRONTEND_ARCHITECTURE.md` and `docs/PHASE_5_TEST_REPORT.md`
+
+## [4.0.0] - 2026-12-29 (Phase 4: Backend API & Discord OAuth2)
+### Added
+- Express app factory (`api/index.js`), strict CORS (`api/config/cors.js`), secure session config (`api/config/session.js`), least-privilege Passport strategy (`api/config/passport.js`)
+- Security middleware: `authenticate`, `requireGuildAccess`, `requireGuildAdmin`, `validateRequest`, `csrfProtection`, `apiRateLimiter`/`authRateLimiter`, `errorHandler`
+- Hardened OAuth2 routes (`api/routes/auth.routes.js`) with timing-safe CSRF state & session regeneration
+- Phase 4 routes (`api/routes/phase4.routes.js`): status, overview, settings, automod, shop, polls, suggestions, events, analytics, logs
+- `GET /api/health` and standardized response envelope (`{ success, data, meta }` / `{ success: false, error }`)
+- OpenAPI 3.1 spec (`docs/openapi.json`) and Phase 4 docs
+- Vitest + Supertest integration suite (`84/84` tests passing)
+
+## [3.1.0] - 2026-12-29 (Dynamic Per-Server Prefix System)
+### Added
+- `bot/services/prefixService.js` — per-guild prefix CRUD, strict validation, Owner/Admin-only authorization, bounded TTL cache, DB error fallback
+- `bot/commands/utility/prefix.js` — `/prefix view|set|reset` with audit logging
+- `bot/handlers/prefixHandler.js` — message-to-command adapter reusing existing slash commands, cooldowns, and permissions
+- Opt-in `ENABLE_PREFIX_COMMANDS` / `ENABLE_MESSAGE_CONTENT_INTENT` env flags
+- `tests/unit/prefixSystem.test.js` (`74/74` tests passing)
+- `docs/PREFIX_SYSTEM.md`, `docs/PREFIX_CONFIGURATION.md`, `docs/PREFIX_TEST_REPORT.md`
+
+## [3.0.0] - 2026-12-29 (Phase 3: Server Management Engine)
+### Added
+- Models: `AutomodConfig`, `GiveawayEntry`, `ServerEvent`, `TemporaryVoiceChannel`, `ScheduledJob`
+- Services: `warningService`, `antiRaidService`, `lockdownService`, `automodService`, `welcomeService`, `eventService`, `temporaryVoiceService`, `auditLogService`, `schedulerService`
+- Commands: `/purge`, `/automod`, `/filters`, `/lockdown`, `/welcome`, `/goodbye`, `/event`, `/role`, `/serverlog`, `/voiceconfig`, `/voiceinfo`
+- Events: `voiceStateUpdate`, `channelCreate`, `channelDelete`, `roleCreate`, `roleDelete`
+- Persistent MongoDB-backed job scheduler wired into `clientReady` and graceful shutdown
+- Pretty RAVIX-colored Pino dev logger and `clientReady` rename (no deprecation warning)
+- Phase 3 Vitest suites (`68/68` tests passing)
+
+## [2.0.0] - 2026-12-29 (Phase 2: Gaming Engine)
+- Pure game engines, multiplayer session/challenge managers, centralized XP/economy/achievement/leaderboard/reward services, and Phase 2 commands/docs.
+
+## [1.0.0] - 2026-12-29 (Phase 1: Discord Bot Core)
+- Modular `bot/core/*`, `bot/handlers/*`, Pino logging, Zod env validation, Vitest suite, and utility/owner commands.

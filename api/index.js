@@ -1,0 +1,77 @@
+// ============================================================
+// RAVIX — Express App Factory (Phase 4 API)
+// ============================================================
+
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import passport from 'passport';
+import { createCorsOptions } from './config/cors.js';
+import { createSessionMiddleware } from './config/session.js';
+import { setupPassport } from './config/passport.js';
+import { apiRateLimiter, authRateLimiter } from './middleware/rateLimiter.js';
+import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
+import { getConnectionStatus } from '../database/connect.js';
+import { sendApiSuccess } from './utils/apiResponse.js';
+
+import authRoutes from './routes/auth.routes.js';
+import phase4Routes from './routes/phase4.routes.js';
+import guildRoutes from './routes/guilds.js';
+import gamingRoutes from './routes/gaming.js';
+import moderationRoutes from './routes/moderation.js';
+import economyRoutes from './routes/economy.js';
+import ticketRoutes from './routes/tickets.js';
+import giveawayRoutes from './routes/giveaways.js';
+
+export function createApiApp({ env = process.env, useMemoryStore = false } = {}) {
+  const app = express();
+
+  app.use(
+    helmet({
+      crossOriginEmbedderPolicy: false,
+      contentSecurityPolicy: false,
+    })
+  );
+  app.use(cors(createCorsOptions(env)));
+  app.use(express.json({ limit: '1mb' }));
+  app.use(express.urlencoded({ extended: true, limit: '1mb' }));
+
+  app.use('/api/', apiRateLimiter);
+  app.use('/auth/', authRateLimiter);
+
+  app.use(createSessionMiddleware(env, { useMemoryStore }));
+
+  setupPassport(passport, env);
+  app.use(passport.initialize());
+  app.use(passport.session());
+
+  // Health endpoint (never exposes secrets/credentials)
+  const healthHandler = (_req, res) => {
+    const db = getConnectionStatus();
+    return sendApiSuccess(res, {
+      status: 'ok',
+      service: 'RAVIX API',
+      version: '1.0.0',
+      database: { connected: db.isConnected, state: db.state },
+      uptime: Math.floor(process.uptime()),
+      timestamp: new Date().toISOString(),
+    });
+  };
+  app.get('/health', healthHandler);
+  app.get('/api/health', healthHandler);
+
+  // Routes
+  app.use('/auth', authRoutes);
+  app.use('/api/guilds', phase4Routes);
+  app.use('/api/guilds', guildRoutes);
+  app.use('/api/guilds', gamingRoutes);
+  app.use('/api/guilds', moderationRoutes);
+  app.use('/api/guilds', economyRoutes);
+  app.use('/api/guilds', ticketRoutes);
+  app.use('/api/guilds', giveawayRoutes);
+
+  app.use(notFoundHandler);
+  app.use(errorHandler);
+
+  return app;
+}

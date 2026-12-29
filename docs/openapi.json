@@ -1,0 +1,26 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "RAVIX API",
+    "version": "1.0.0",
+    "description": "All-in-One Discord Gaming & Server Management Platform API"
+  },
+  "paths": {
+    "/api/health": { "get": { "summary": "API and database health status", "responses": { "200": { "description": "OK" } } } },
+    "/auth/discord": { "get": { "summary": "Initiate Discord OAuth2 login (identify, guilds)" } },
+    "/auth/discord/callback": { "get": { "summary": "Handle OAuth2 callback with CSRF state and session regeneration" } },
+    "/auth/me": { "get": { "summary": "Get authenticated user profile and CSRF token" } },
+    "/auth/logout": { "post": { "summary": "Destroy session and clear cookie (CSRF protected)" } },
+    "/api/guilds/{guildId}/status": { "get": { "summary": "Check guild access and bot installation status" } },
+    "/api/guilds/{guildId}/overview": { "get": { "summary": "Aggregated guild overview metrics" } },
+    "/api/guilds/{guildId}/settings": { "get": { "summary": "Get guild settings" }, "patch": { "summary": "Update partial guild settings (Zod validated, CSRF protected)" } },
+    "/api/guilds/{guildId}/automod": { "get": { "summary": "Get AutoMod config" }, "patch": { "summary": "Update AutoMod config (CSRF protected)" } },
+    "/api/guilds/{guildId}/shop": { "get": { "summary": "Get shop catalog" } },
+    "/api/guilds/{guildId}/polls": { "get": { "summary": "List polls" }, "post": { "summary": "Create poll (CSRF protected)" } },
+    "/api/guilds/{guildId}/suggestions": { "get": { "summary": "List suggestions" } },
+    "/api/guilds/{guildId}/suggestions/{suggestionId}": { "patch": { "summary": "Approve/deny/implement suggestion (CSRF protected)" } },
+    "/api/guilds/{guildId}/events": { "get": { "summary": "List events" }, "post": { "summary": "Create scheduled event (CSRF protected)" } },
+    "/api/guilds/{guildId}/analytics": { "get": { "summary": "Aggregated activity analytics (24h, 7d, 30d)" } },
+    "/api/guilds/{guildId}/logs": { "get": { "summary": "Paginated server audit logs" } }
+  }
+}

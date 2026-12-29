@@ -1,0 +1,12 @@
+node_modules/
+.env
+*.log
+logs/
+dist/
+.DS_Store
+*.pem
+*.key
+*.cert
+coverage/
+.nyc_output/
+dashboard/dist/
