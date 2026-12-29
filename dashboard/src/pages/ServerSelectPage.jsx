@@ -4,7 +4,8 @@ import { useGuilds } from '../hooks/useGuild.js';
 import { useAuth } from '../hooks/useAuth.jsx';
 import LoadingScreen from '../components/ui/LoadingScreen.jsx';
 
-const BOT_INVITE_URL = `https://discord.com/api/oauth2/authorize?client_id=${import.meta.env.VITE_DISCORD_CLIENT_ID || 'YOUR_CLIENT_ID'}&permissions=8&scope=bot%20applications.commands`;
+const CLIENT_ID = import.meta.env.VITE_DISCORD_CLIENT_ID || '1587481707974758575';
+const BOT_INVITE_URL = `https://discord.com/api/oauth2/authorize?client_id=${CLIENT_ID}&permissions=8&scope=bot%20applications.commands`;
 
 export default function ServerSelectPage() {
   const { guilds, loading, error } = useGuilds();
@@ -25,7 +26,7 @@ export default function ServerSelectPage() {
       {/* Header */}
       <header className="relative z-10 flex items-center justify-between px-6 py-4 border-b border-border bg-card/30 backdrop-blur-sm">
         <div className="flex items-center gap-3">
-          <span className="text-2xl">🦊</span>
+          <img src="/ravix-logo.jpg" alt="RAVIX" className="w-8 h-8 rounded-lg object-cover ring-1 ring-primary/50" />
           <span className="font-brand text-xl text-text-primary">RAVIX</span>
         </div>
         {user && (

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.jsx';
+import { authApi } from '../services/api.js';
 
 export default function LoginPage() {
   const { user, loading } = useAuth();
@@ -25,8 +26,11 @@ export default function LoginPage() {
         <div className="card p-8 text-center shadow-glow-purple">
           {/* Mascot */}
           <div className="relative inline-block mb-6">
-            <div className="text-8xl animate-float select-none">🦊</div>
-            <div className="absolute inset-0 rounded-full bg-primary/15 blur-2xl" />
+            <img
+              src="/ravix-logo.jpg"
+              alt="RAVIX Cyber Fox Logo"
+              className="w-24 h-24 rounded-2xl object-cover ring-2 ring-primary/60 shadow-glow-purple animate-float"
+            />
           </div>
 
           {/* Brand */}
@@ -43,7 +47,7 @@ export default function LoginPage() {
 
           {/* Login button */}
           <a
-            href="/auth/discord"
+            href={authApi.loginUrl}
             className="flex items-center justify-center gap-3 w-full bg-[#5865F2] hover:bg-[#4752C4] text-white font-semibold py-3.5 px-6 rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl hover:-translate-y-0.5"
           >
             <svg width="22" height="22" viewBox="0 0 71 55" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -68,7 +72,8 @@ export default function LoginPage() {
         </div>
 
         <p className="text-center text-xs text-text-muted mt-6">
-          By signing in you agree to manage only servers you own or administer.
+          By signing in you agree to manage only servers you own or administer.{' '}
+          <Link to="/" className="text-primary hover:underline">Back to home</Link>
         </p>
       </div>
     </div>

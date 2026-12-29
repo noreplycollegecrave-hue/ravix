@@ -5,6 +5,9 @@ import {
 } from 'lucide-react';
 import { authApi } from '../services/api.js';
 
+const CLIENT_ID = import.meta.env.VITE_DISCORD_CLIENT_ID || '1587481707974758575';
+const BOT_INVITE_URL = `https://discord.com/api/oauth2/authorize?client_id=${CLIENT_ID}&permissions=8&scope=bot%20applications.commands`;
+
 const FEATURES = [
   { icon: Gamepad2, title: 'Multiplayer Gaming', desc: 'RPS, Tic-Tac-Toe, Quiz Battles, Number Guessing, Dice & Coin Flip with persistent sessions.' },
   { icon: Shield, title: 'Smart Moderation', desc: 'Warnings with escalation, AutoMod filters, anti-raid protection, and reversible lockdowns.' },
@@ -49,12 +52,12 @@ export default function LandingPage() {
             >
               Dashboard
             </Link>
-            <a
-              href={authApi.loginUrl}
+            <Link
+              to="/login"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-sm font-semibold transition-colors"
             >
               Login with Discord
-            </a>
+            </Link>
           </div>
         </div>
       </header>
@@ -79,17 +82,19 @@ export default function LandingPage() {
 
         <div className="flex flex-wrap items-center justify-center gap-4 mb-12">
           <a
-            href={authApi.loginUrl}
+            href={BOT_INVITE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-semibold transition-colors shadow-lg shadow-[#8B5CF6]/25"
           >
-            Open Dashboard <ArrowRight size={18} />
+            Add RAVIX to Discord <ArrowRight size={18} />
           </a>
-          <a
-            href="#features"
+          <Link
+            to="/login"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#1C1B2B] border border-[#302C43] hover:border-[#8B5CF6] text-[#F8FAFC] font-semibold transition-colors"
           >
-            Explore Features
-          </a>
+            Open Dashboard
+          </Link>
         </div>
 
         <div className="max-w-4xl mx-auto rounded-2xl overflow-hidden border border-[#302C43] shadow-2xl shadow-[#8B5CF6]/10">
@@ -149,10 +154,12 @@ export default function LandingPage() {
           Reward every match with XP, coins, and collectible badges. Compare server and global rankings with full guild isolation.
         </p>
         <a
-          href={authApi.loginUrl}
+          href={BOT_INVITE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#22D3EE] text-[#11111B] font-bold hover:opacity-90 transition-opacity"
         >
-          Launch RAVIX <ArrowRight size={18} />
+          Add RAVIX to Discord <ArrowRight size={18} />
         </a>
       </section>
 
