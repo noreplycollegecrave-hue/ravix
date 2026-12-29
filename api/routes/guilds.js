@@ -8,6 +8,8 @@ import Player from '../../database/models/Player.js';
 import ActivityLog from '../../database/models/ActivityLog.js';
 
 const router = Router();
+const userGuildsCache = new Map();
+const GUILDS_CACHE_TTL_MS = 60_000;
 
 /**
  * GET /api/guilds
@@ -20,10 +22,20 @@ router.get('/', requireAuth, async (req, res) => {
       return res.status(401).json({ error: 'Discord session expired' });
     }
 
-    // Fetch user guilds from Discord
-    const { data: userGuilds } = await axios.get('https://discord.com/api/users/@me/guilds', {
-      headers: { Authorization: `Bearer ${accessToken}` },
-    });
+    // Short 60s cache prevents Discord API 429 rate limits when navigating dashboard
+    const cacheKey = req.user?.discordId || accessToken.slice(-16);
+    const cached = userGuildsCache.get(cacheKey);
+    let userGuilds;
+    if (cached && Date.now() < cached.expiresAt) {
+      userGuilds = cached.data;
+    } else {
+      const resp = await axios.get('https://discord.com/api/users/@me/guilds', {
+        headers: { Authorization: `Bearer ${accessToken}` },
+        timeout: 10_000,
+      });
+      userGuilds = resp.data;
+      userGuildsCache.set(cacheKey, { data: userGuilds, expiresAt: Date.now() + GUILDS_CACHE_TTL_MS });
+    }
 
     // Filter to guilds where user has ManageGuild or is Admin
     const manageableGuilds = userGuilds.filter((g) => {

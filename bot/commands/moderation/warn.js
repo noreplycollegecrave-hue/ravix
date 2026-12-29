@@ -21,6 +21,13 @@ export default {
     const reason = interaction.options.getString('reason');
     const { member: moderator, guild } = interaction;
 
+    if (!target || !reason) {
+      return interaction.reply({
+        embeds: [errorEmbed('Missing Arguments', 'Usage: `/warn user:@member reason:<text>`')],
+        ephemeral: true,
+      });
+    }
+
     await interaction.deferReply({ ephemeral: true });
 
     const targetMember = guild.members.cache.get(target.id);

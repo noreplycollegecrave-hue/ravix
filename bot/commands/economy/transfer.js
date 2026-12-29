@@ -2,6 +2,7 @@ import { SlashCommandBuilder, EmbedBuilder } from 'discord.js';
 import { COLORS, ECONOMY } from '../../../shared/constants/index.js';
 import { transferCoins } from '../../services/economyService.js';
 import { getGuildSettings } from '../../services/guildService.js';
+import { sendError } from '../../utils/response.js';
 
 export default {
   cooldown: 10,
@@ -24,11 +25,19 @@ export default {
     const amount = interaction.options.getInteger('amount');
     const { user, guild } = interaction;
 
+    if (!recipient || !amount) {
+      return sendError(
+        interaction,
+        'Missing Arguments',
+        'Usage: `/transfer user:@friend amount:100`',
+        { ephemeral: true }
+      );
+    }
     if (recipient.id === user.id) {
-      return interaction.reply({ content: "❌ You can't transfer coins to yourself!", ephemeral: true });
+      return sendError(interaction, 'Invalid Transfer', "You can't transfer coins to yourself!", { ephemeral: true });
     }
     if (recipient.bot) {
-      return interaction.reply({ content: "❌ Bots can't hold coins!", ephemeral: true });
+      return sendError(interaction, 'Invalid Transfer', "Bots can't hold coins!", { ephemeral: true });
     }
 
     await interaction.deferReply();
