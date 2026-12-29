@@ -1,6 +1,6 @@
 import { SlashCommandBuilder, EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } from 'discord.js';
 import { COLORS } from '../../../shared/constants/index.js';
-import { errorEmbed } from '../../utils/embeds.js';
+import { baseEmbed, BRAND_DIVIDER, withBrandAuthor } from '../../utils/embeds.js';
 import Suggestion from '../../../database/models/Suggestion.js';
 
 export default {
@@ -28,23 +28,21 @@ export default {
       content,
     });
 
-    const embed = new EmbedBuilder()
-      .setColor(COLORS.CYAN)
-      .setTitle('💡 New Suggestion')
-      .setDescription(content)
+    const avatarUrl = user.displayAvatarURL({ size: 256 });
+    const embed = withBrandAuthor(baseEmbed(COLORS.CYAN), 'RAVIX • SUGGESTION', avatarUrl)
+      .setTitle('💡 Community Suggestion')
+      .setDescription(`> ${content}\n${BRAND_DIVIDER}`)
       .addFields(
-        { name: 'Submitted by', value: `<@${user.id}>`, inline: true },
-        { name: 'Status', value: '⏳ Pending', inline: true },
-        { name: '👍 Upvotes', value: '0', inline: true },
-        { name: '👎 Downvotes', value: '0', inline: true }
+        { name: 'Author', value: `<@${user.id}>`, inline: true },
+        { name: 'Status', value: '`⏳ Pending`', inline: true },
+        { name: 'Votes', value: '👍 `0`  •  👎 `0`', inline: true }
       )
-      .setThumbnail(user.displayAvatarURL({ dynamic: true }))
-      .setFooter({ text: `ID: ${suggestion._id}` })
-      .setTimestamp();
+      .setThumbnail(avatarUrl)
+      .setFooter({ text: `RAVIX • Suggestion ID: ${suggestion._id}` });
 
     const row = new ActionRowBuilder().addComponents(
-      new ButtonBuilder().setCustomId(`suggest_up_${suggestion._id}`).setLabel('👍 Upvote').setStyle(ButtonStyle.Success),
-      new ButtonBuilder().setCustomId(`suggest_down_${suggestion._id}`).setLabel('👎 Downvote').setStyle(ButtonStyle.Danger)
+      new ButtonBuilder().setCustomId(`suggest_up_${suggestion._id}`).setLabel('Upvote').setEmoji('👍').setStyle(ButtonStyle.Success),
+      new ButtonBuilder().setCustomId(`suggest_down_${suggestion._id}`).setLabel('Downvote').setEmoji('👎').setStyle(ButtonStyle.Danger)
     );
 
     const msg = await channel.send({ embeds: [embed], components: [row] });
@@ -53,9 +51,8 @@ export default {
     suggestion.messageId = msg.id;
     await suggestion.save();
 
-    await interaction.editReply({ content: '✅ Your suggestion has been submitted!' });
+    await interaction.editReply({ content: '✦ Your suggestion has been posted!' });
 
-    // Set up vote collector
     const collector = msg.createMessageComponentCollector({ time: 7 * 24 * 60 * 60 * 1000 });
 
     collector.on('collect', async (i) => {
@@ -87,10 +84,9 @@ export default {
 
       const updatedEmbed = EmbedBuilder.from(msg.embeds[0])
         .setFields(
-          { name: 'Submitted by', value: `<@${freshSuggestion.userId}>`, inline: true },
-          { name: 'Status', value: freshSuggestion.status === 'pending' ? '⏳ Pending' : freshSuggestion.status, inline: true },
-          { name: '👍 Upvotes', value: freshSuggestion.upvotes.length.toString(), inline: true },
-          { name: '👎 Downvotes', value: freshSuggestion.downvotes.length.toString(), inline: true }
+          { name: 'Author', value: `<@${freshSuggestion.userId}>`, inline: true },
+          { name: 'Status', value: freshSuggestion.status === 'pending' ? '`⏳ Pending`' : `\`${freshSuggestion.status}\``, inline: true },
+          { name: 'Votes', value: `👍 \`${freshSuggestion.upvotes.length}\`  •  👎 \`${freshSuggestion.downvotes.length}\``, inline: true }
         );
 
       await i.update({ embeds: [updatedEmbed], components: [row] });

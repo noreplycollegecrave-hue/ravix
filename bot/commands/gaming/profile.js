@@ -1,5 +1,6 @@
-import { SlashCommandBuilder, EmbedBuilder } from 'discord.js';
+import { SlashCommandBuilder } from 'discord.js';
 import { COLORS } from '../../../shared/constants/index.js';
+import { baseEmbed, BRAND_DIVIDER, withBrandAuthor } from '../../utils/embeds.js';
 import { getOrCreatePlayer, getPlayerRank } from '../../services/playerService.js';
 import { getOrCreateWallet } from '../../services/economyService.js';
 import { getGuildSettings } from '../../services/guildService.js';
@@ -9,7 +10,7 @@ export default {
   cooldown: 5,
   data: new SlashCommandBuilder()
     .setName('profile')
-    .setDescription('View a player\'s gaming profile')
+    .setDescription("View a player's gaming profile")
     .addUserOption((opt) =>
       opt.setName('user').setDescription('Player to view (defaults to you)').setRequired(false)
     ),
@@ -35,44 +36,42 @@ export default {
       : '0.0';
 
     const currencyName = settings.economy?.currencyName ?? 'Coins';
-    const currencySymbol = settings.economy?.currencySymbol ?? '🪙';
+    const currencySymbol = settings.economy?.currencySymbol ?? '💎';
+    const avatarUrl = target.displayAvatarURL({ size: 256 });
 
-    const embed = new EmbedBuilder()
-      .setColor(COLORS.PRIMARY)
-      .setTitle(`🦊 ${target.username}'s Profile`)
-      .setThumbnail(target.displayAvatarURL({ dynamic: true, size: 256 }))
+    const embed = withBrandAuthor(baseEmbed(COLORS.PRIMARY), 'RAVIX • PLAYER PROFILE', avatarUrl)
+      .setTitle(`🦊 ${target.username}`)
+      .setDescription(`Member since **${new Date(player.createdAt).toLocaleDateString()}**\n${BRAND_DIVIDER}`)
+      .setThumbnail(avatarUrl)
       .addFields(
-        { name: '⭐ Level', value: level.toString(), inline: true },
-        { name: '✨ Total XP', value: player.totalXp.toLocaleString(), inline: true },
-        { name: '🏆 Server Rank', value: `#${rankData?.rank ?? '?'}`, inline: true },
+        { name: '⭐ Level', value: `\`LVL ${level}\``, inline: true },
+        { name: '✨ Total XP', value: `\`${player.totalXp.toLocaleString()}\``, inline: true },
+        { name: '🏆 Rank', value: `\`#${rankData?.rank ?? '?'}\``, inline: true },
         {
-          name: `📊 Level Progress (${progressPercent}%)`,
-          value: `${progressBar}\n${xpIntoLevel.toLocaleString()} / ${xpForNextLevel.toLocaleString()} XP`,
+          name: `📊 XP Progress • ${progressPercent}%`,
+          value: `\`${progressBar}\` **${xpIntoLevel.toLocaleString()}** / ${xpForNextLevel.toLocaleString()} XP`,
           inline: false,
         },
-        { name: '🎮 Games Played', value: player.gamesPlayed.toLocaleString(), inline: true },
-        { name: '🥇 Wins', value: player.gamesWon.toLocaleString(), inline: true },
-        { name: '📈 Win Rate', value: `${winRate}%`, inline: true },
-        { name: '🔥 Win Streak', value: player.winStreak.toString(), inline: true },
-        { name: '🏆 Best Streak', value: player.bestWinStreak.toString(), inline: true },
-        { name: `${currencySymbol} ${currencyName}`, value: wallet.balance.toLocaleString(), inline: true },
+        { name: '🎮 Played', value: `\`${player.gamesPlayed.toLocaleString()}\``, inline: true },
+        { name: '🥇 Wins', value: `\`${player.gamesWon.toLocaleString()}\``, inline: true },
+        { name: '📈 Win Rate', value: `\`${winRate}%\``, inline: true },
+        { name: '🔥 Streak', value: `\`${player.winStreak}\``, inline: true },
+        { name: '🏅 Best Streak', value: `\`${player.bestWinStreak}\``, inline: true },
+        { name: `${currencySymbol} ${currencyName}`, value: `\`${wallet.balance.toLocaleString()}\``, inline: true },
         {
-          name: '🏅 Achievements',
+          name: `🏆 Achievements (${player.achievements.length})`,
           value: player.achievements.length > 0
-            ? player.achievements.slice(0, 5).map((a) => `${a.name}`).join(', ')
-            : 'None yet',
+            ? player.achievements.slice(0, 6).map((a) => `\`${a.name}\``).join('  ')
+            : '*None unlocked yet — play games to earn badges!*',
           inline: false,
-        },
-      )
-      .setFooter({ text: `Member since ${new Date(player.createdAt).toLocaleDateString()}` })
-      .setTimestamp();
+        }
+      );
 
     await interaction.editReply({ embeds: [embed] });
   },
 };
 
-function buildProgressBar(current, max, length = 10) {
-  const filled = Math.floor((current / max) * length);
-  const empty = length - filled;
-  return '█'.repeat(filled) + '░'.repeat(empty);
+function buildProgressBar(current, max, length = 12) {
+  const filled = Math.max(0, Math.min(length, Math.floor((current / max) * length)));
+  return '▓'.repeat(filled) + '░'.repeat(length - filled);
 }

@@ -1,12 +1,12 @@
-import { EmbedBuilder } from 'discord.js';
 import { getGuildSettings } from '../services/guildService.js';
 import { COLORS } from '../../shared/constants/index.js';
+import { baseEmbed, BRAND_DIVIDER, withBrandAuthor } from '../utils/embeds.js';
 import ActivityLog from '../../database/models/ActivityLog.js';
 import logger from '../utils/logger.js';
 
 export default {
   name: 'guildMemberRemove',
-  async execute(member, client) {
+  async execute(member) {
     const { guild, user } = member;
 
     try {
@@ -25,23 +25,19 @@ export default {
         if (!channel?.isTextBased()) return;
 
         const memberCount = guild.memberCount;
-        const message = (settings.goodbyeMessage || '{user} has left the server. We now have {count} members.')
+        const message = (settings.goodbyeMessage || '**{user}** has left **{server}**. We now have **{count}** members.')
           .replace('{user}', user.username)
           .replace('{username}', user.username)
           .replace('{server}', guild.name)
           .replace('{count}', memberCount.toLocaleString());
 
-        const embed = new EmbedBuilder()
-          .setColor(COLORS.WARNING)
-          .setTitle('👋 Goodbye!')
-          .setDescription(message)
-          .setThumbnail(user.displayAvatarURL({ dynamic: true }))
+        const embed = withBrandAuthor(baseEmbed(COLORS.WARNING), `GOODBYE • ${guild.name.toUpperCase()}`, guild.iconURL?.({ size: 64 }) ?? null)
+          .setTitle(`👋 Farewell, ${user.username}`)
+          .setDescription(`${message}\n${BRAND_DIVIDER}`)
+          .setThumbnail(user.displayAvatarURL({ size: 256 }))
           .addFields(
-            { name: 'Member', value: user.username, inline: true },
-            { name: 'Remaining Members', value: memberCount.toLocaleString(), inline: true }
-          )
-          .setTimestamp()
-          .setFooter({ text: 'RAVIX • Play Together. Level Up Together.' });
+            { name: 'Remaining Members', value: `\`${memberCount.toLocaleString()}\``, inline: true }
+          );
 
         await channel.send({ embeds: [embed] });
       }

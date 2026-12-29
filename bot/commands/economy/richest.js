@@ -1,5 +1,6 @@
-import { SlashCommandBuilder, EmbedBuilder } from 'discord.js';
+import { SlashCommandBuilder } from 'discord.js';
 import { COLORS } from '../../../shared/constants/index.js';
+import { baseEmbed, BRAND_DIVIDER, withBrandAuthor } from '../../utils/embeds.js';
 import { getEconomyLeaderboard } from '../../services/economyService.js';
 import { getGuildSettings } from '../../services/guildService.js';
 
@@ -20,34 +21,31 @@ export default {
       getGuildSettings(guild.id),
     ]);
 
-    const { currencyName = 'Coins', currencySymbol = '🪙' } = settings.economy || {};
+    const { currencyName = 'Coins', currencySymbol = '💎' } = settings.economy || {};
+    const iconUrl = guild.iconURL?.({ size: 256 }) ?? null;
 
     if (entries.length === 0) {
       return interaction.editReply({
         embeds: [
-          new EmbedBuilder()
-            .setColor(COLORS.WARNING)
-            .setTitle(`💰 Richest Players — ${guild.name}`)
-            .setDescription(`No wallets found yet. Use \`/daily\` or \`/work\` to earn ${currencyName}!`)
-            .setFooter({ text: `RAVIX ${currencyName} System` }),
+          withBrandAuthor(baseEmbed(COLORS.WARNING), 'RAVIX • ECONOMY', iconUrl)
+            .setTitle(`💎 Richest Players — ${guild.name}`)
+            .setDescription(`No wallets found yet. Use \`/daily\` or \`/work\` to earn ${currencyName}!`),
         ],
       });
     }
 
     const description = entries
       .map((entry, i) => {
-        const medal = MEDALS[i] ?? `**${i + 1}.**`;
+        const medal = MEDALS[i] ?? `\`#${String(i + 1).padStart(2, '0')}\``;
         const total = (entry.balance || 0) + (entry.bank || 0);
-        return `${medal} **${entry.username}** — ${currencySymbol} ${total.toLocaleString()} *(wallet: ${entry.balance.toLocaleString()})*`;
+        return `${medal} **${entry.username}** — ${currencySymbol} \`${total.toLocaleString()}\` *(wallet: ${entry.balance.toLocaleString()})*`;
       })
       .join('\n');
 
-    const embed = new EmbedBuilder()
-      .setColor(COLORS.PINK)
-      .setTitle(`💰 Richest Players — ${guild.name}`)
-      .setDescription(description)
-      .setFooter({ text: `RAVIX ${currencyName} Leaderboard` })
-      .setTimestamp();
+    const embed = withBrandAuthor(baseEmbed(COLORS.PINK), 'RAVIX • WEALTH LEADERBOARD', iconUrl)
+      .setTitle(`💎 Richest Players — ${guild.name}`)
+      .setThumbnail(iconUrl)
+      .setDescription(`${BRAND_DIVIDER}\n${description}`);
 
     await interaction.editReply({ embeds: [embed] });
   },
