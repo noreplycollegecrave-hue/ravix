@@ -45,7 +45,11 @@ export function unwrapData(response) {
   return body && typeof body === 'object' ? body : null;
 }
 
-const authBase = import.meta.env.VITE_API_URL || '';
+const rawApiUrl = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+const isLocalhost = typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname);
+export const isApiConfigured = Boolean(rawApiUrl) || isLocalhost;
+
+const authBase = rawApiUrl;
 
 // Auth
 export const authApi = {

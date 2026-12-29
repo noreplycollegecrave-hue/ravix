@@ -94,6 +94,7 @@ export default function App() {
               <Route path="/dashboard/:guildId/logs" element={<GuildRoute><ServerLogsPage /></GuildRoute>} />
               <Route path="/dashboard/:guildId/settings" element={<GuildRoute><SettingsPage /></GuildRoute>} />
               <Route path="/dashboard" element={<Navigate to="/servers" replace />} />
+              <Route path="/auth/*" element={<Navigate to="/login?error=api_not_configured" replace />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
             <ToastContainer />
