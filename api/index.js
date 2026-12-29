@@ -61,6 +61,22 @@ export function createApiApp({ env = process.env, useMemoryStore = false } = {})
   app.get('/health', healthHandler);
   app.get('/api/health', healthHandler);
 
+  // Readiness probe (503 when database is not connected)
+  app.get('/api/ready', (_req, res) => {
+    const db = getConnectionStatus();
+    if (!db.isConnected) {
+      return res.status(503).json({
+        success: false,
+        error: { code: 'NOT_READY', message: 'Database connection unavailable.' },
+      });
+    }
+    return sendApiSuccess(res, {
+      ready: true,
+      database: { connected: true, state: db.state },
+      timestamp: new Date().toISOString(),
+    });
+  });
+
   // Routes
   app.use('/auth', authRoutes);
   app.use('/api', phase6Routes);

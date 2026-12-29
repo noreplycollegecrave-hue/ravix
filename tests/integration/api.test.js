@@ -16,6 +16,13 @@ describe('Phase 4 Backend API & Security', () => {
   };
   const app = createApiApp({ env: testEnv, useMemoryStore: true });
 
+  it('GET /api/ready returns 503 when database is disconnected', async () => {
+    const res = await request(app).get('/api/ready');
+    expect(res.status).toBe(503);
+    expect(res.body.success).toBe(false);
+    expect(res.body.error.code).toBe('NOT_READY');
+  });
+
   it('GET /api/health returns standardized success response without secrets', async () => {
     const res = await request(app).get('/api/health');
     expect(res.status).toBe(200);

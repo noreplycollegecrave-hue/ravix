@@ -1,5 +1,16 @@
 # Changelog
 
+## [7.0.0] - 2026-12-29 (Phase 7: Security Audit, QA & Production Infrastructure)
+### Added
+- `GET /api/ready` database readiness probe (`503 NOT_READY` when disconnected) + Supertest coverage (`90/90` passing)
+- `deploy/nginx/ravix.conf` (HTTPS, HSTS, security headers, SPA fallback, API & Socket.IO WebSocket upgrade)
+- `.github/workflows/ci.yml` (Node 22 CI: install, Vitest, audit report, dashboard build)
+- `scripts/backup/backup-mongo.sh`, `scripts/restore/restore-mongo.sh`, `scripts/health/check-health.sh`
+- `docs/SECURITY_AUDIT.md`, `docs/PRODUCTION_DEPLOYMENT.md`, `docs/DISASTER_RECOVERY.md`, `docs/PHASE_7_TEST_REPORT.md`
+
+### Changed
+- Hardened `ecosystem.config.cjs` (removed unnecessary `--experimental-vm-modules`, added `kill_timeout: 10000`, `LOG_LEVEL: 'info'`)
+
 ## [6.0.0] - 2026-12-29 (Phase 6: Real-Time Systems, Socket.IO & Live Analytics)
 ### Added
 - Models: `Notification`, `AnalyticsSnapshot`, `OutboxEvent`
