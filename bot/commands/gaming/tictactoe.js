@@ -144,41 +144,8 @@ export default {
     await session.save();
 
     const finishGame = async (sess, board, winnerMark, btnInteraction) => {
-      sess.status = 'finished';
-      sess.endedAt = new Date();
-      sess.winner = winnerMark === 'draw' ? null : winnerMark === 'X' ? user.id : opponent.id;
-      sess.gameData.board = board;
-      sess.markModified('gameData');
-      await sess.save();
-
-      const settings = await getGuildSettings(guild.id);
+      const settings = await getGuildSettings(guild.id).catch(() => ({}));
       const { win: coinWin = 25, draw: coinDraw = 10 } = settings.gaming?.coinRewards || {};
-
-      const p1Result = winnerMark === 'draw' ? 'draw' : winnerMark === 'X' ? 'win' : 'loss';
-      const p2Result = winnerMark === 'draw' ? 'draw' : winnerMark === 'O' ? 'win' : 'loss';
-
-      const tasks = [recordGameResult(user.id, guild.id, user.username, 'tictactoe', p1Result)];
-      if (!vsBot) tasks.push(recordGameResult(opponent.id, guild.id, opponent.username, 'tictactoe', p2Result));
-      await Promise.all(tasks);
-
-      if (p1Result === 'win') await awardCoins(user.id, guild.id, user.username, coinWin, 'game_win', 'TicTacToe win');
-      if (p1Result === 'draw') await awardCoins(user.id, guild.id, user.username, coinDraw, 'game_win', 'TicTacToe draw');
-      if (!vsBot && p2Result === 'win') await awardCoins(opponent.id, guild.id, opponent.username, coinWin, 'game_win', 'TicTacToe win');
-      if (!vsBot && p2Result === 'draw') await awardCoins(opponent.id, guild.id, opponent.username, coinDraw, 'game_win', 'TicTacToe draw');
-
-      const historyPlayers = [
-        { userId: user.id, username: user.username, result: p1Result, coinsEarned: p1Result === 'win' ? coinWin : p1Result === 'draw' ? coinDraw : 0 },
-      ];
-      if (!vsBot) {
-        historyPlayers.push({ userId: opponent.id, username: opponent.username, result: p2Result, coinsEarned: p2Result === 'win' ? coinWin : p2Result === 'draw' ? coinDraw : 0 });
-      }
-      await GameHistory.create({
-        guildId: guild.id,
-        gameType: 'tictactoe',
-        players: historyPlayers,
-        winner: winnerMark === 'draw' ? null : winnerMark === 'X' ? user.id : opponent.id,
-        gameData: { board, moves: board.filter(Boolean).length, vsBot },
-      });
 
       const statusText = winnerMark === 'draw'
         ? "🤝 **It's a Draw!**"
@@ -188,12 +155,48 @@ export default {
             ? `🤖 **RAVIX Bot** (${MARKS.O}) **wins!** GG!`
             : `🎉 <@${opponent.id}> (${MARKS.O}) **wins!** (+${coinWin} coins)`;
 
+      // Update Discord UI IMMEDIATELY so we never exceed Discord's 3-second interaction timeout
       await btnInteraction.update({
         embeds: [getEmbed(null, statusText)],
         components: buildBoardWithId(board, true),
       });
 
       client.activeGames?.delete(sessionId);
+
+      // Persist session, stats, rewards & history safely
+      sess.status = 'finished';
+      sess.endedAt = new Date();
+      sess.winner = winnerMark === 'draw' ? null : winnerMark === 'X' ? user.id : opponent.id;
+      sess.gameData.board = board;
+      sess.markModified('gameData');
+      await sess.save().catch(() => {});
+
+      const p1Result = winnerMark === 'draw' ? 'draw' : winnerMark === 'X' ? 'win' : 'loss';
+      const p2Result = winnerMark === 'draw' ? 'draw' : winnerMark === 'O' ? 'win' : 'loss';
+
+      const tasks = [recordGameResult(user.id, guild.id, user.username, 'tictactoe', p1Result).catch(() => {})];
+      if (!vsBot) tasks.push(recordGameResult(opponent.id, guild.id, opponent.username, 'tictactoe', p2Result).catch(() => {}));
+      await Promise.all(tasks);
+
+      if (p1Result === 'win') await awardCoins(user.id, guild.id, user.username, coinWin, 'game_win', 'TicTacToe win').catch(() => {});
+      if (p1Result === 'draw') await awardCoins(user.id, guild.id, user.username, coinDraw, 'game_win', 'TicTacToe draw').catch(() => {});
+      if (!vsBot && p2Result === 'win') await awardCoins(opponent.id, guild.id, opponent.username, coinWin, 'game_win', 'TicTacToe win').catch(() => {});
+      if (!vsBot && p2Result === 'draw') await awardCoins(opponent.id, guild.id, opponent.username, coinDraw, 'game_win', 'TicTacToe draw').catch(() => {});
+
+      const historyPlayers = [
+        { userId: user.id, username: user.username, result: p1Result, coinsEarned: p1Result === 'win' ? coinWin : p1Result === 'draw' ? coinDraw : 0 },
+      ];
+      if (!vsBot) {
+        historyPlayers.push({ userId: opponent.id, username: opponent.username, result: p2Result, coinsEarned: p2Result === 'win' ? coinWin : p2Result === 'draw' ? coinDraw : 0 });
+      }
+      await GameHistory.create({
+        guildId: guild.id,
+        sessionId,
+        gameType: 'tictactoe',
+        players: historyPlayers,
+        winner: winnerMark === 'draw' ? null : winnerMark === 'X' ? user.id : opponent.id,
+        gameData: { board, moves: board.filter(Boolean).length, vsBot },
+      }).catch(() => {});
     };
 
     client.activeGames.set(sessionId, {
