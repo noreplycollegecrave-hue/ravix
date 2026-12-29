@@ -27,6 +27,7 @@ const NAV_ITEMS = [
   { divider: true, label: 'Server' },
   { label: 'Analytics', icon: BarChart3, path: '/analytics' },
   { label: 'RAVIX AI', icon: Bot, path: '/ai' },
+  { label: 'Plans & Billing', icon: Coins, path: '/pricing' },
   { label: 'Server Logs', icon: ScrollText, path: '/logs' },
   { label: 'Bot Settings', icon: Settings, path: '/settings' },
 ];

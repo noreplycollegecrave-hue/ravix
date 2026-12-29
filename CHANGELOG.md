@@ -1,5 +1,14 @@
 # Changelog
 
+## [10.0.0] - 2026-12-29 (Phase 10: Commercial SaaS Platform & Monetization)
+### Added
+- Models: `Tenant`, `SubscriptionPlan`, `Subscription`, `SubscriptionEvent`, `Coupon`, `FeatureFlag`
+- Payments: `api/payments/paymentProvider.js`, `api/payments/webhookValidator.js` (HMAC-SHA256 constant-time verification)
+- SaaS services & middleware: `entitlementService.js`, `couponService.js`, `requirePlatformAdmin.js`
+- Routes: `api/routes/saas.routes.js` (`/api/plans`, `/api/guilds/:guildId/subscription`, `/api/guilds/:guildId/entitlements`, `/api/payments/webhook`, `/api/saas-admin/*`)
+- Dashboard `PricingPage.jsx` (`/pricing`, `/dashboard/:guildId/pricing`)
+- `tests/unit/phase10Saas.test.js`, `docs/SAAS_ARCHITECTURE.md`, `docs/PHASE_10_TEST_REPORT.md`
+
 ## [9.0.0] - 2026-12-29 (Phase 9: RAVIX AI)
 ### Added
 - Models: `AIConfiguration`, `AIKnowledgeDocument`, `AIConversation`, `AIUsage`
