@@ -15,6 +15,7 @@ export function createSessionMiddleware(env = process.env, { useMemoryStore = fa
   const options = {
     name: 'ravix.sid',
     secret,
+    proxy: isProd || env.TRUST_PROXY === '1' || env.TRUST_PROXY === 'true',
     resave: false,
     saveUninitialized: false,
     rolling: true,

@@ -30,6 +30,11 @@ import giveawayRoutes from './routes/giveaways.js';
 export function createApiApp({ env = process.env, useMemoryStore = false } = {}) {
   const app = express();
 
+  // Required behind Nginx / reverse proxy so secure HTTPS session cookies are issued
+  if (env.NODE_ENV === 'production' || env.TRUST_PROXY === '1' || env.TRUST_PROXY === 'true') {
+    app.set('trust proxy', 1);
+  }
+
   app.use(
     helmet({
       crossOriginEmbedderPolicy: false,

@@ -17,7 +17,10 @@ const router = Router();
 router.get('/discord', (req, res, next) => {
   const state = crypto.randomBytes(32).toString('hex');
   req.session.oauthState = state;
-  passport.authenticate('discord', { state })(req, res, next);
+  req.session.save((err) => {
+    if (err) return next(err);
+    passport.authenticate('discord', { state })(req, res, next);
+  });
 });
 
 /**
