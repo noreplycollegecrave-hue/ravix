@@ -27,9 +27,13 @@ export async function requireGuildAccess(req, res, next) {
   }
 
   try {
+    const accessToken = req.session?.discordAccessToken || req.session?.accessToken;
+    if (!accessToken) {
+      return res.status(401).json({ error: 'Discord session expired, please log in again' });
+    }
     // Fetch the user's guilds from Discord to verify server-side
     const response = await axios.get('https://discord.com/api/users/@me/guilds', {
-      headers: { Authorization: `Bearer ${req.session?.accessToken}` },
+      headers: { Authorization: `Bearer ${accessToken}` },
     });
 
     const guilds = response.data;

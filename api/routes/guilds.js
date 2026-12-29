@@ -15,13 +15,14 @@ const router = Router();
  */
 router.get('/', requireAuth, async (req, res) => {
   try {
-    if (!req.session?.accessToken) {
+    const accessToken = req.session?.discordAccessToken || req.session?.accessToken;
+    if (!accessToken) {
       return res.status(401).json({ error: 'Discord session expired' });
     }
 
     // Fetch user guilds from Discord
     const { data: userGuilds } = await axios.get('https://discord.com/api/users/@me/guilds', {
-      headers: { Authorization: `Bearer ${req.session.accessToken}` },
+      headers: { Authorization: `Bearer ${accessToken}` },
     });
 
     // Filter to guilds where user has ManageGuild or is Admin
