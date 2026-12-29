@@ -49,6 +49,17 @@ router.patch('/:guildId/moderation', requireAuth, csrfProtection, requireGuildAc
   }
 });
 
+router.get('/:guildId/automod', requireAuth, requireGuildAccess, async (req, res) => {
+  try {
+    const settings = await GuildSettings.findOne({ guildId: req.params.guildId })
+      .select('automod')
+      .lean();
+    res.json({ automod: settings?.automod || {} });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to fetch automod settings' });
+  }
+});
+
 router.patch('/:guildId/automod', requireAuth, csrfProtection, requireGuildAccess, async (req, res) => {
   try {
     const validated = validate(automodSettingsSchema, req.body);
