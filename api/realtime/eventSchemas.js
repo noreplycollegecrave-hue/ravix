@@ -58,6 +58,22 @@ export const SOCKET_EVENTS = Object.freeze({
   SYSTEM_NOTIFICATION: 'system:notification',
   SYSTEM_HEALTH_UPDATED: 'system:health_updated',
   SYSTEM_MAINTENANCE: 'system:maintenance',
+
+  // Arena (Phase 8)
+  ARENA_TOURNAMENT_CREATED: 'arena:tournament_created',
+  ARENA_TOURNAMENT_UPDATED: 'arena:tournament_updated',
+  ARENA_MATCH_STARTED: 'arena:match_started',
+  ARENA_MATCH_COMPLETED: 'arena:match_completed',
+  ARENA_MATCH_DISPUTED: 'arena:match_disputed',
+  ARENA_RANKING_UPDATED: 'arena:ranking_updated',
+  ARENA_CLAN_CREATED: 'arena:clan_created',
+  ARENA_CLAN_UPDATED: 'arena:clan_updated',
+  ARENA_TEAM_BATTLE_UPDATED: 'arena:team_battle_updated',
+  ARENA_SEASON_STARTED: 'arena:season_started',
+  ARENA_SEASON_ENDED: 'arena:season_ended',
+  ARENA_MISSION_COMPLETED: 'arena:mission_completed',
+  ARENA_REWARD_CLAIMED: 'arena:reward_claimed',
+  ARENA_TRADE_COMPLETED: 'arena:trade_completed',
 });
 
 export const VALID_EVENT_NAMES = new Set(Object.values(SOCKET_EVENTS));

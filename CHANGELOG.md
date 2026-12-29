@@ -1,5 +1,14 @@
 # Changelog
 
+## [8.0.0] - 2026-12-29 (Phase 8: RAVIX Arena)
+### Added
+- Competitive engines (`bot/games/competitive/`): `ratingEngine`, `bracketEngine`, `matchmakingEngine`, `tradeEngine`
+- Models: `PlayerRating`, `Clan`, `Season`, `BattlePassProgress`, `Trade`; evolved `Tournament`
+- Arena commands (`bot/commands/arena/`): `/tournament`, `/ranked`, `/clan`, `/battlepass`
+- API routes (`api/routes/arena.routes.js`), 14 `arena:*` Socket.IO events in `eventSchemas.js`
+- Dashboard `ArenaPage.jsx` (`/arena`) wired into `App.jsx` and `Sidebar.jsx`
+- `tests/unit/phase8Arena.test.js` (`95/95` tests passing), `docs/ARENA_SYSTEM.md`, `docs/PHASE_8_TEST_REPORT.md`
+
 ## [7.0.0] - 2026-12-29 (Phase 7: Security Audit, QA & Production Infrastructure)
 ### Added
 - `GET /api/ready` database readiness probe (`503 NOT_READY` when disconnected) + Supertest coverage (`90/90` passing)

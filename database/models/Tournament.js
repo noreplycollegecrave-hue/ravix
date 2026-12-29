@@ -3,8 +3,14 @@ import mongoose from 'mongoose';
 const tournamentSchema = new mongoose.Schema(
   {
     guildId: { type: String, required: true, index: true },
-    name: { type: String, required: true },
+    name: { type: String, required: true, maxlength: 120 },
+    description: { type: String, default: '', maxlength: 1000 },
     gameType: { type: String, required: true },
+    format: {
+      type: String,
+      default: 'single_elimination',
+      enum: ['single_elimination', 'double_elimination', 'round_robin'],
+    },
     hostId: { type: String, required: true },
     channelId: { type: String, required: true },
     messageId: { type: String, default: null },
@@ -21,8 +27,8 @@ const tournamentSchema = new mongoose.Schema(
         eliminated: { type: Boolean, default: false },
       },
     ],
-    maxParticipants: { type: Number, default: 8 },
-    minParticipants: { type: Number, default: 4 },
+    maxParticipants: { type: Number, default: 8, min: 2, max: 64 },
+    minParticipants: { type: Number, default: 4, min: 2, max: 32 },
     bracket: { type: mongoose.Schema.Types.Mixed, default: [] },
     currentRound: { type: Number, default: 0 },
     winner: { type: String, default: null },
@@ -40,4 +46,4 @@ const tournamentSchema = new mongoose.Schema(
 
 tournamentSchema.index({ guildId: 1, status: 1 });
 
-export default mongoose.model('Tournament', tournamentSchema);
+export default mongoose.models.Tournament || mongoose.model('Tournament', tournamentSchema);

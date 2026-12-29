@@ -17,6 +17,7 @@ import { sendApiSuccess } from './utils/apiResponse.js';
 import authRoutes from './routes/auth.routes.js';
 import phase4Routes from './routes/phase4.routes.js';
 import phase6Routes from './routes/phase6.routes.js';
+import arenaRoutes from './routes/arena.routes.js';
 import guildRoutes from './routes/guilds.js';
 import gamingRoutes from './routes/gaming.js';
 import moderationRoutes from './routes/moderation.js';
@@ -81,6 +82,7 @@ export function createApiApp({ env = process.env, useMemoryStore = false } = {})
   app.use('/auth', authRoutes);
   app.use('/api', phase6Routes);
   app.use('/api/guilds', phase4Routes);
+  app.use('/api/guilds', arenaRoutes);
   app.use('/api/guilds', guildRoutes);
   app.use('/api/guilds', gamingRoutes);
   app.use('/api/guilds', moderationRoutes);

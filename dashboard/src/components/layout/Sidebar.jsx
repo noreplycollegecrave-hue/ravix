@@ -11,6 +11,7 @@ const NAV_ITEMS = [
   { label: 'Overview', icon: LayoutDashboard, path: '' },
   { divider: true, label: 'Gaming' },
   { label: 'Gaming Center', icon: Gamepad2, path: '/gaming' },
+  { label: 'RAVIX Arena', icon: Trophy, path: '/arena' },
   { label: 'Player Management', icon: Users, path: '/players' },
   { label: 'Leaderboards', icon: Trophy, path: '/leaderboard' },
   { label: 'Achievements', icon: Trophy, path: '/achievements' },
