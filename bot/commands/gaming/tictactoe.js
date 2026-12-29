@@ -148,7 +148,7 @@ export default {
       const { win: coinWin = 25, draw: coinDraw = 10 } = settings.gaming?.coinRewards || {};
 
       const statusText = winnerMark === 'draw'
-        ? "🤝 **It's a Draw!**"
+        ? `🤝 **It's a Draw!** (+${coinDraw} coins)`
         : winnerMark === 'X'
           ? `🎉 <@${user.id}> (${MARKS.X}) **wins!** (+${coinWin} coins)`
           : vsBot
