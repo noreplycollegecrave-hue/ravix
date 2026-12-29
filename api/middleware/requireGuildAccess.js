@@ -9,6 +9,8 @@ import logger from '../utils/logger.js';
 
 const MANAGE_GUILD = BigInt(0x20);
 const ADMINISTRATOR = BigInt(0x8);
+const guildsCache = new Map();
+const CACHE_TTL_MS = 60_000;
 
 /**
  * Validates guild ID format, verifies user authorization server-side against
@@ -30,12 +32,21 @@ export async function requireGuildAccess(req, res, next) {
   }
 
   try {
-    const response = await axios.get('https://discord.com/api/users/@me/guilds', {
-      headers: { Authorization: `Bearer ${accessToken}` },
-      timeout: 10_000,
-    });
+    const cacheKey = req.user.discordId;
+    const cached = guildsCache.get(cacheKey);
+    let userGuilds;
+    if (cached && Date.now() < cached.expiresAt) {
+      userGuilds = cached.data;
+    } else {
+      const response = await axios.get('https://discord.com/api/users/@me/guilds', {
+        headers: { Authorization: `Bearer ${accessToken}` },
+        timeout: 10_000,
+      });
+      userGuilds = response.data || [];
+      guildsCache.set(cacheKey, { data: userGuilds, expiresAt: Date.now() + CACHE_TTL_MS });
+    }
 
-    const userGuild = (response.data || []).find((g) => g.id === guildId);
+    const userGuild = userGuilds.find((g) => g.id === guildId);
     if (!userGuild) {
       return sendApiError(res, 403, 'NOT_GUILD_MEMBER', 'You do not have access to this server.');
     }

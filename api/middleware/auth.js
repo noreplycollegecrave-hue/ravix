@@ -1,6 +1,20 @@
 import axios from 'axios';
 import logger from '../../bot/utils/logger.js';
 
+const guildsCache = new Map();
+const CACHE_TTL_MS = 60_000;
+
+async function fetchUserGuildsCached(cacheKey, accessToken) {
+  const cached = guildsCache.get(cacheKey);
+  if (cached && Date.now() < cached.expiresAt) return cached.data;
+  const response = await axios.get('https://discord.com/api/users/@me/guilds', {
+    headers: { Authorization: `Bearer ${accessToken}` },
+    timeout: 10_000,
+  });
+  guildsCache.set(cacheKey, { data: response.data, expiresAt: Date.now() + CACHE_TTL_MS });
+  return response.data;
+}
+
 /**
  * Requires the user to be authenticated.
  */
@@ -31,12 +45,9 @@ export async function requireGuildAccess(req, res, next) {
     if (!accessToken) {
       return res.status(401).json({ error: 'Discord session expired, please log in again' });
     }
-    // Fetch the user's guilds from Discord to verify server-side
-    const response = await axios.get('https://discord.com/api/users/@me/guilds', {
-      headers: { Authorization: `Bearer ${accessToken}` },
-    });
-
-    const guilds = response.data;
+    // Fetch the user's guilds from Discord (cached 60s to avoid 429 rate limits)
+    const cacheKey = req.user?.discordId || accessToken.slice(-16);
+    const guilds = await fetchUserGuildsCached(cacheKey, accessToken);
     const guild = guilds.find((g) => g.id === guildId);
 
     if (!guild) {
