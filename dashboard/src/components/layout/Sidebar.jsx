@@ -13,6 +13,7 @@ const NAV_ITEMS = [
   { label: 'Gaming Center', icon: Gamepad2, path: '/gaming' },
   { label: 'Player Management', icon: Users, path: '/players' },
   { label: 'Leaderboards', icon: Trophy, path: '/leaderboard' },
+  { label: 'Achievements', icon: Trophy, path: '/achievements' },
   { divider: true, label: 'Economy' },
   { label: 'Economy', icon: Coins, path: '/economy' },
   { divider: true, label: 'Moderation' },

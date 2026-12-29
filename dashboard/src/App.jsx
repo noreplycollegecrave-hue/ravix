@@ -14,6 +14,8 @@ import LoadingScreen from './components/ui/LoadingScreen.jsx';
 const OverviewPage = lazy(() => import('./pages/OverviewPage.jsx'));
 const GamingPage = lazy(() => import('./pages/GamingPage.jsx'));
 const LeaderboardPage = lazy(() => import('./pages/LeaderboardPage.jsx'));
+const AchievementsPage = lazy(() => import('./pages/AchievementsPage.jsx'));
+const UnauthorizedPage = lazy(() => import('./pages/UnauthorizedPage.jsx'));
 const EconomyPage = lazy(() => import('./pages/EconomyPage.jsx'));
 const ModerationPage = lazy(() => import('./pages/ModerationPage.jsx'));
 const AutoModPage = lazy(() => import('./pages/AutoModPage.jsx'));
@@ -73,6 +75,8 @@ export default function App() {
               <Route path="/dashboard/:guildId/gaming" element={<GuildRoute><GamingPage /></GuildRoute>} />
               <Route path="/dashboard/:guildId/players" element={<GuildRoute><PlayerManagementPage /></GuildRoute>} />
               <Route path="/dashboard/:guildId/leaderboard" element={<GuildRoute><LeaderboardPage /></GuildRoute>} />
+              <Route path="/dashboard/:guildId/achievements" element={<GuildRoute><AchievementsPage /></GuildRoute>} />
+              <Route path="/unauthorized" element={<UnauthorizedPage />} />
               <Route path="/dashboard/:guildId/economy" element={<GuildRoute><EconomyPage /></GuildRoute>} />
               <Route path="/dashboard/:guildId/moderation" element={<GuildRoute><ModerationPage /></GuildRoute>} />
               <Route path="/dashboard/:guildId/automod" element={<GuildRoute><AutoModPage /></GuildRoute>} />
