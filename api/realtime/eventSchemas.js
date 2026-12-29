@@ -74,6 +74,17 @@ export const SOCKET_EVENTS = Object.freeze({
   ARENA_MISSION_COMPLETED: 'arena:mission_completed',
   ARENA_REWARD_CLAIMED: 'arena:reward_claimed',
   ARENA_TRADE_COMPLETED: 'arena:trade_completed',
+
+  // AI (Phase 9)
+  AI_RESPONSE_STARTED: 'ai:response_started',
+  AI_RESPONSE_COMPLETED: 'ai:response_completed',
+  AI_REQUEST_FAILED: 'ai:request_failed',
+  AI_MODERATION_FLAGGED: 'ai:moderation_flagged',
+  AI_SUGGESTION_CREATED: 'ai:suggestion_created',
+  AI_AUTOMATION_COMPLETED: 'ai:automation_completed',
+  AI_AUTOMATION_FAILED: 'ai:automation_failed',
+  AI_REPORT_GENERATED: 'ai:report_generated',
+  AI_USAGE_UPDATED: 'ai:usage_updated',
 });
 
 export const VALID_EVENT_NAMES = new Set(Object.values(SOCKET_EVENTS));

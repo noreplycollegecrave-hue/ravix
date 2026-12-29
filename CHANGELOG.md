@@ -1,5 +1,14 @@
 # Changelog
 
+## [9.0.0] - 2026-12-29 (Phase 9: RAVIX AI)
+### Added
+- Models: `AIConfiguration`, `AIKnowledgeDocument`, `AIConversation`, `AIUsage`
+- AI core (`bot/ai/`): `aiProvider`, `providerFactory`, `promptInjectionProtection`, `aiGuardrails`, `costCalculator`, `conversationMemory`, `knowledgeService`, `moderationAssistant`, `assistantService`
+- Command: `/ai ask|reset|help|settings`
+- API routes (`api/routes/ai.routes.js`), 9 `ai:*` Socket.IO events
+- Dashboard `AIPage.jsx` (`/ai`) wired into `App.jsx` and `Sidebar.jsx`
+- `tests/unit/phase9AI.test.js`, `docs/AI_ARCHITECTURE.md`, `docs/PHASE_9_TEST_REPORT.md`
+
 ## [8.0.0] - 2026-12-29 (Phase 8: RAVIX Arena)
 ### Added
 - Competitive engines (`bot/games/competitive/`): `ratingEngine`, `bracketEngine`, `matchmakingEngine`, `tradeEngine`
