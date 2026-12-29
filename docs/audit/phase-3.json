@@ -1,0 +1,229 @@
+{
+  "phase": 3,
+  "title": "Phase 3 — Server Management & Community",
+  "counts": {
+    "total": 9,
+    "verified_complete": 4,
+    "implemented": 5,
+    "integrated": 0,
+    "partially_implemented": 0,
+    "not_started": 0,
+    "broken": 0,
+    "unverified": 0
+  },
+  "metrics": {
+    "implementationCoveragePercent": 100,
+    "verifiedCompletionPercent": 44.4
+  },
+  "features": [
+    {
+      "id": "P3-001",
+      "phase": 3,
+      "name": "Core Moderation Commands (ban, unban, kick, timeout, untimeout, clear, purge, lock, unlock, slowmode)",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "bot/commands/moderation/*.js"
+      ],
+      "tests": [
+        "tests/unit/phase3Moderation.test.js PASS (4/4)"
+      ],
+      "remainingWork": [],
+      "notes": "Role hierarchy and permission validation enforced.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P3-002",
+      "phase": 3,
+      "name": "Persistent Warning & Escalation System",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "bot/services/moderation/warningService.js",
+        "bot/commands/moderation/warn.js",
+        "bot/commands/moderation/warnings.js",
+        "database/models/Warning.js"
+      ],
+      "tests": [
+        "tests/unit/phase3Moderation.test.js PASS"
+      ],
+      "remainingWork": [],
+      "notes": "",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P3-003",
+      "phase": 3,
+      "name": "Automod, Filters, Anti-Raid & Lockdown",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "bot/services/moderation/automodService.js",
+        "bot/services/moderation/antiRaidService.js",
+        "bot/services/moderation/lockdownService.js",
+        "bot/commands/automod/*.js",
+        "database/models/AutomodConfig.js"
+      ],
+      "tests": [
+        "tests/unit/phase3Moderation.test.js PASS"
+      ],
+      "remainingWork": [
+        "Remove duplicate legacy bot/services/automodService.js"
+      ],
+      "notes": "",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P3-004",
+      "phase": 3,
+      "name": "Welcome, Goodbye & Auto-Roles",
+      "status": "implemented",
+      "automatedStatus": "implemented",
+      "manualReviewStatus": "pending_review",
+      "priority": "medium",
+      "evidence": [
+        "bot/services/community/welcomeService.js",
+        "bot/services/roleService.js",
+        "bot/events/guildMemberAdd.js",
+        "bot/events/guildMemberRemove.js",
+        "bot/commands/community/welcome.js",
+        "bot/commands/community/goodbye.js",
+        "bot/commands/community/role.js"
+      ],
+      "tests": [
+        "tests/unit/phase3Community.test.js PASS (3/3)"
+      ],
+      "remainingWork": [
+        "Add live guildMemberAdd/Remove integration tests"
+      ],
+      "notes": "",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P3-005",
+      "phase": 3,
+      "name": "Ticket System",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "bot/services/ticketService.js",
+        "bot/commands/community/ticket.js",
+        "database/models/Ticket.js"
+      ],
+      "tests": [
+        "tests/unit/phase3Community.test.js PASS"
+      ],
+      "remainingWork": [],
+      "notes": "Includes transcript & claim permission checks.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P3-006",
+      "phase": 3,
+      "name": "Giveaway System & Scheduler",
+      "status": "implemented",
+      "automatedStatus": "implemented",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "bot/services/giveawayService.js",
+        "bot/services/jobs/schedulerService.js",
+        "bot/commands/community/giveaway.js",
+        "database/models/Giveaway.js",
+        "database/models/GiveawayEntry.js",
+        "database/models/ScheduledJob.js"
+      ],
+      "tests": [
+        "tests/unit/phase3Community.test.js PASS"
+      ],
+      "remainingWork": [
+        "Add scheduled giveaway end recovery test"
+      ],
+      "notes": "",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P3-007",
+      "phase": 3,
+      "name": "Polls, Suggestions & Server Events",
+      "status": "implemented",
+      "automatedStatus": "implemented",
+      "manualReviewStatus": "pending_review",
+      "priority": "medium",
+      "evidence": [
+        "bot/commands/community/poll.js",
+        "bot/commands/community/suggest.js",
+        "bot/commands/community/event.js",
+        "bot/services/community/eventService.js",
+        "database/models/Poll.js",
+        "database/models/Suggestion.js",
+        "database/models/ServerEvent.js"
+      ],
+      "tests": [
+        "tests/unit/phase3Community.test.js PASS"
+      ],
+      "remainingWork": [
+        "Add interaction-level tests for poll voting & suggestion status"
+      ],
+      "notes": "",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P3-008",
+      "phase": 3,
+      "name": "Temporary Voice Channels & Voice Info",
+      "status": "implemented",
+      "automatedStatus": "implemented",
+      "manualReviewStatus": "pending_review",
+      "priority": "medium",
+      "evidence": [
+        "bot/services/voice/temporaryVoiceService.js",
+        "bot/events/voiceStateUpdate.js",
+        "bot/commands/voice/*.js",
+        "database/models/TemporaryVoiceChannel.js"
+      ],
+      "tests": [
+        "Command/event loader tests PASS"
+      ],
+      "remainingWork": [
+        "Add voiceStateUpdate unit tests"
+      ],
+      "notes": "",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P3-009",
+      "phase": 3,
+      "name": "Audit & Server Event Logging",
+      "status": "implemented",
+      "automatedStatus": "implemented",
+      "manualReviewStatus": "pending_review",
+      "priority": "medium",
+      "evidence": [
+        "bot/services/logging/auditLogService.js",
+        "bot/commands/community/serverlog.js",
+        "bot/events/channelCreate.js",
+        "bot/events/channelDelete.js",
+        "bot/events/roleCreate.js",
+        "bot/events/roleDelete.js",
+        "database/models/ActivityLog.js"
+      ],
+      "tests": [
+        "tests/unit/phase3Community.test.js PASS"
+      ],
+      "remainingWork": [
+        "Add messageDelete/messageUpdate/guildMemberUpdate event handlers if required"
+      ],
+      "notes": "",
+      "lastVerified": "2026-12-29"
+    }
+  ]
+}

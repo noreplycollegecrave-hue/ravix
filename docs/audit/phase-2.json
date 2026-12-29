@@ -1,0 +1,173 @@
+{
+  "phase": 2,
+  "title": "Phase 2 — Gaming Engine, XP & Economy",
+  "counts": {
+    "total": 7,
+    "verified_complete": 5,
+    "implemented": 2,
+    "integrated": 0,
+    "partially_implemented": 0,
+    "not_started": 0,
+    "broken": 0,
+    "unverified": 0
+  },
+  "metrics": {
+    "implementationCoveragePercent": 100,
+    "verifiedCompletionPercent": 71.4
+  },
+  "features": [
+    {
+      "id": "P2-001",
+      "phase": 2,
+      "name": "Mini-Games (RPS, Tic-Tac-Toe, Quiz, Guess, Dice, Coinflip)",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "bot/games/engines/*.js",
+        "bot/commands/gaming/*.js"
+      ],
+      "tests": [
+        "tests/unit/phase2Games.test.js PASS (5/5)",
+        "tests/unit/gameLogic.test.js PASS (20/20)"
+      ],
+      "remainingWork": [],
+      "notes": "Separate pure game engines from Discord commands.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P2-002",
+      "phase": 2,
+      "name": "Multiplayer Session & Turn Manager",
+      "status": "implemented",
+      "automatedStatus": "implemented",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "bot/games/managers/gameManager.js",
+        "bot/games/managers/sessionManager.js",
+        "bot/games/managers/turnManager.js",
+        "bot/games/managers/challengeManager.js",
+        "database/models/GameSession.js"
+      ],
+      "tests": [
+        "tests/unit/phase2Systems.test.js PASS (5/5)"
+      ],
+      "remainingWork": [
+        "Add end-to-end Discord multiplayer restart recovery test"
+      ],
+      "notes": "Persisted in MongoDB GameSession.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P2-003",
+      "phase": 2,
+      "name": "XP, Leveling & Reward Service",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "bot/games/services/xpService.js",
+        "bot/games/services/rewardService.js",
+        "database/models/Player.js"
+      ],
+      "tests": [
+        "tests/unit/phase2Systems.test.js PASS"
+      ],
+      "remainingWork": [],
+      "notes": "Deterministic level curves and duplicate reward guard.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P2-004",
+      "phase": 2,
+      "name": "Economy Engine (Balance, Daily, Weekly, Work, Pay, Transfer, Transactions)",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "bot/games/services/economyService.js",
+        "bot/commands/economy/*.js",
+        "database/models/Economy.js",
+        "database/models/Transaction.js"
+      ],
+      "tests": [
+        "tests/unit/phase2Systems.test.js PASS"
+      ],
+      "remainingWork": [
+        "Consolidate duplicate bot/services/economyService.js"
+      ],
+      "notes": "Full virtual currency command suite.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P2-005",
+      "phase": 2,
+      "name": "Shop & Inventory Commands",
+      "status": "implemented",
+      "automatedStatus": "implemented",
+      "manualReviewStatus": "pending_review",
+      "priority": "medium",
+      "evidence": [
+        "bot/commands/economy/shop.js",
+        "bot/commands/economy/inventory.js"
+      ],
+      "tests": [
+        "Command loader test PASS"
+      ],
+      "remainingWork": [
+        "Add dedicated unit tests for purchase atomicity"
+      ],
+      "notes": "",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P2-006",
+      "phase": 2,
+      "name": "Achievements & Daily Challenges",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "medium",
+      "evidence": [
+        "bot/games/services/achievementService.js",
+        "bot/commands/gaming/achievements.js",
+        "bot/commands/gaming/challenge.js",
+        "database/models/Achievement.js",
+        "database/models/PlayerAchievement.js",
+        "database/models/DailyChallenge.js"
+      ],
+      "tests": [
+        "tests/unit/phase2Systems.test.js PASS"
+      ],
+      "remainingWork": [],
+      "notes": "",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P2-007",
+      "phase": 2,
+      "name": "Leaderboards & Stats (/leaderboard, /profile, /stats, /richest, /games)",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "medium",
+      "evidence": [
+        "bot/games/services/leaderboardService.js",
+        "bot/commands/gaming/leaderboard.js",
+        "bot/commands/gaming/profile.js",
+        "bot/commands/gaming/stats.js",
+        "bot/commands/economy/richest.js"
+      ],
+      "tests": [
+        "tests/unit/phase2Systems.test.js PASS"
+      ],
+      "remainingWork": [],
+      "notes": "",
+      "lastVerified": "2026-12-29"
+    }
+  ]
+}

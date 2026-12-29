@@ -1,0 +1,143 @@
+{
+  "phase": 8,
+  "title": "Phase 8 — RAVIX Arena & Competitive Ecosystem",
+  "counts": {
+    "total": 6,
+    "verified_complete": 2,
+    "implemented": 1,
+    "integrated": 1,
+    "partially_implemented": 1,
+    "not_started": 1,
+    "broken": 0,
+    "unverified": 0
+  },
+  "metrics": {
+    "implementationCoveragePercent": 66.7,
+    "verifiedCompletionPercent": 33.3
+  },
+  "features": [
+    {
+      "id": "P8-001",
+      "phase": 8,
+      "name": "Competitive Engines (Elo Rating, Brackets, Matchmaking, Trade)",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "bot/games/competitive/ratingEngine.js",
+        "bot/games/competitive/bracketEngine.js",
+        "bot/games/competitive/matchmakingEngine.js",
+        "bot/games/competitive/tradeEngine.js"
+      ],
+      "tests": [
+        "tests/unit/phase8Arena.test.js PASS (5/5)"
+      ],
+      "remainingWork": [],
+      "notes": "Covers single/double elimination & round robin math.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P8-002",
+      "phase": 8,
+      "name": "Arena Models (Tournament, PlayerRating, Clan, Season, BattlePassProgress, Trade)",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "database/models/Tournament.js",
+        "database/models/PlayerRating.js",
+        "database/models/Clan.js",
+        "database/models/Season.js",
+        "database/models/BattlePassProgress.js",
+        "database/models/Trade.js"
+      ],
+      "tests": [
+        "tests/unit/phase8Arena.test.js PASS"
+      ],
+      "remainingWork": [],
+      "notes": "",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P8-003",
+      "phase": 8,
+      "name": "Core Arena Commands (/tournament, /ranked, /clan, /battlepass)",
+      "status": "implemented",
+      "automatedStatus": "implemented",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "bot/commands/arena/tournament.js",
+        "bot/commands/arena/ranked.js",
+        "bot/commands/arena/clan.js",
+        "bot/commands/arena/battlepass.js"
+      ],
+      "tests": [
+        "Command loader test PASS"
+      ],
+      "remainingWork": [
+        "Add end-to-end tournament dispute & match-result workflow tests"
+      ],
+      "notes": "",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P8-004",
+      "phase": 8,
+      "name": "Extended Arena Commands (/team, /room, /season, /missions, /cosmetics, /trade)",
+      "status": "not_started",
+      "automatedStatus": "not_started",
+      "manualReviewStatus": "pending_review",
+      "priority": "medium",
+      "evidence": [],
+      "tests": [],
+      "remainingWork": [
+        "Create bot/commands/arena/{team,room,season,missions,cosmetics,trade}.js and backing models (Mission, Cosmetic)"
+      ],
+      "notes": "Requested in Phase 8 spec; not yet created.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P8-005",
+      "phase": 8,
+      "name": "Arena API Routes (Read-Only vs Mutations)",
+      "status": "partially_implemented",
+      "automatedStatus": "partially_implemented",
+      "manualReviewStatus": "pending_review",
+      "priority": "medium",
+      "evidence": [
+        "api/routes/arena.routes.js"
+      ],
+      "tests": [
+        "GET routes mounted"
+      ],
+      "remainingWork": [
+        "Add POST/PATCH/DELETE mutations with CSRF + Zod validation for tournaments, clans, trades"
+      ],
+      "notes": "Currently exposes 5 read-only GET endpoints.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P8-006",
+      "phase": 8,
+      "name": "Arena Dashboard Page",
+      "status": "integrated",
+      "automatedStatus": "integrated",
+      "manualReviewStatus": "pending_review",
+      "priority": "medium",
+      "evidence": [
+        "dashboard/src/pages/ArenaPage.jsx"
+      ],
+      "tests": [
+        "dashboard vite build PASS"
+      ],
+      "remainingWork": [
+        "Add tournament creation/management UI once API mutations exist"
+      ],
+      "notes": "",
+      "lastVerified": "2026-12-29"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "phase": 6,
+  "title": "Phase 6 — Real-Time Systems & Live Analytics",
+  "counts": {
+    "total": 5,
+    "verified_complete": 3,
+    "implemented": 0,
+    "integrated": 1,
+    "partially_implemented": 0,
+    "not_started": 1,
+    "broken": 0,
+    "unverified": 0
+  },
+  "metrics": {
+    "implementationCoveragePercent": 80,
+    "verifiedCompletionPercent": 60
+  },
+  "features": [
+    {
+      "id": "P6-001",
+      "phase": 6,
+      "name": "Socket.IO Server, Auth & Guild Room Isolation",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "api/realtime/socketServer.js",
+        "api/realtime/socketAuth.js",
+        "api/realtime/roomManager.js",
+        "api/realtime/rateLimiter.js"
+      ],
+      "tests": [
+        "tests/unit/phase6Realtime.test.js PASS (5/5)"
+      ],
+      "remainingWork": [
+        "Remove legacy api/sockets/index.js"
+      ],
+      "notes": "Session-authenticated room joins with Zod validation.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P6-002",
+      "phase": 6,
+      "name": "Event Schemas & Transactional Outbox Publisher",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "api/realtime/eventSchemas.js",
+        "api/realtime/eventPublisher.js",
+        "database/models/OutboxEvent.js",
+        "api/server.js"
+      ],
+      "tests": [
+        "tests/unit/phase6Realtime.test.js PASS"
+      ],
+      "remainingWork": [],
+      "notes": "5-second outbox delivery loop in api/server.js.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P6-003",
+      "phase": 6,
+      "name": "Notifications, Analytics Snapshots & Operator Health API",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "api/routes/phase6.routes.js",
+        "database/models/Notification.js",
+        "database/models/AnalyticsSnapshot.js"
+      ],
+      "tests": [
+        "tests/unit/phase6Realtime.test.js PASS"
+      ],
+      "remainingWork": [],
+      "notes": "Operator-only /api/system/health.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P6-004",
+      "phase": 6,
+      "name": "React Socket.IO Client & Query Invalidation Hook",
+      "status": "integrated",
+      "automatedStatus": "integrated",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "dashboard/src/realtime/socketClient.js",
+        "dashboard/src/realtime/socketEvents.js",
+        "dashboard/src/realtime/useRealtimeGuild.js"
+      ],
+      "tests": [
+        "dashboard vite build PASS"
+      ],
+      "remainingWork": [
+        "Add multi-client Socket.IO E2E reconnection test"
+      ],
+      "notes": "",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P6-005",
+      "phase": 6,
+      "name": "Multi-Instance Redis Adapter",
+      "status": "not_started",
+      "automatedStatus": "not_started",
+      "manualReviewStatus": "pending_review",
+      "priority": "low",
+      "evidence": [],
+      "tests": [],
+      "remainingWork": [
+        "Add @socket.io/redis-adapter if scaling beyond single API instance"
+      ],
+      "notes": "Single-instance PM2 deployment currently configured.",
+      "lastVerified": "2026-12-29"
+    }
+  ]
+}

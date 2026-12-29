@@ -1,0 +1,126 @@
+{
+  "phase": 7,
+  "title": "Phase 7 — Security, QA & Production Deployment",
+  "counts": {
+    "total": 5,
+    "verified_complete": 2,
+    "implemented": 1,
+    "integrated": 0,
+    "partially_implemented": 0,
+    "not_started": 1,
+    "broken": 1,
+    "unverified": 0
+  },
+  "metrics": {
+    "implementationCoveragePercent": 60,
+    "verifiedCompletionPercent": 40
+  },
+  "features": [
+    {
+      "id": "P7-001",
+      "phase": 7,
+      "name": "Secret Management & .gitignore Protection",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "critical",
+      "evidence": [
+        ".gitignore",
+        ".env.example",
+        "shared/validators/environment.js"
+      ],
+      "tests": [
+        "Verified .env excluded from git commits"
+      ],
+      "remainingWork": [
+        "Rotate MongoDB Atlas password shared in earlier chat session"
+      ],
+      "notes": "",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P7-002",
+      "phase": 7,
+      "name": "PM2, Nginx, CI/CD & Backup/Restore/Health Scripts",
+      "status": "implemented",
+      "automatedStatus": "implemented",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "ecosystem.config.cjs",
+        "deploy/nginx/ravix.conf",
+        ".github/workflows/ci.yml",
+        "scripts/backup/backup-mongo.sh",
+        "scripts/restore/restore-mongo.sh",
+        "scripts/health/check-health.sh"
+      ],
+      "tests": [
+        "Scripts present & executable"
+      ],
+      "remainingWork": [
+        "Execute live staging deployment, TLS setup, and restore drill"
+      ],
+      "notes": "Configured in repo; not verified on a live VPS.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P7-003",
+      "phase": 7,
+      "name": "Automated Unit & Integration Tests (Vitest)",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "tests/unit/*.test.js",
+        "tests/integration/*.test.js"
+      ],
+      "tests": [
+        "19/19 test files, 105/105 tests PASS (1.54s)"
+      ],
+      "remainingWork": [
+        "Remove unused jest devDependency from package.json"
+      ],
+      "notes": "",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P7-004",
+      "phase": 7,
+      "name": "E2E (Playwright) & Load Testing",
+      "status": "not_started",
+      "automatedStatus": "not_started",
+      "manualReviewStatus": "pending_review",
+      "priority": "medium",
+      "evidence": [],
+      "tests": [],
+      "remainingWork": [
+        "Add Playwright E2E suite and k6/autocannon load tests"
+      ],
+      "notes": "",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P7-005",
+      "phase": 7,
+      "name": "Dependency Vulnerability Remediation",
+      "status": "broken",
+      "automatedStatus": "broken",
+      "manualReviewStatus": "pending_review",
+      "priority": "critical",
+      "evidence": [
+        "package.json",
+        "dashboard/package.json"
+      ],
+      "tests": [
+        "Root npm audit exit 1: 3 critical (mongoose, mongodb, connect-mongo)",
+        "Dashboard npm audit exit 1: 1 high (react-router), 1 moderate"
+      ],
+      "remainingWork": [
+        "Plan breaking upgrade path to mongoose@9, connect-mongo@6, react-router-dom@7"
+      ],
+      "notes": "Documented open advisories; not force-upgraded.",
+      "lastVerified": "2026-12-29"
+    }
+  ]
+}

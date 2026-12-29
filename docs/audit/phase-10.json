@@ -1,0 +1,140 @@
+{
+  "phase": 10,
+  "title": "Phase 10 — Commercial SaaS Platform & Monetization",
+  "counts": {
+    "total": 6,
+    "verified_complete": 2,
+    "implemented": 1,
+    "integrated": 0,
+    "partially_implemented": 1,
+    "not_started": 2,
+    "broken": 0,
+    "unverified": 0
+  },
+  "metrics": {
+    "implementationCoveragePercent": 50,
+    "verifiedCompletionPercent": 33.3
+  },
+  "features": [
+    {
+      "id": "P10-001",
+      "phase": 10,
+      "name": "Multi-Tenant SaaS Models (Tenant, SubscriptionPlan, Subscription, SubscriptionEvent, Coupon, FeatureFlag)",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "database/models/Tenant.js",
+        "database/models/SubscriptionPlan.js",
+        "database/models/Subscription.js",
+        "database/models/SubscriptionEvent.js",
+        "database/models/Coupon.js",
+        "database/models/FeatureFlag.js"
+      ],
+      "tests": [
+        "tests/unit/phase10Saas.test.js PASS (5/5)"
+      ],
+      "remainingWork": [],
+      "notes": "Unique indexes verified.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P10-002",
+      "phase": 10,
+      "name": "Entitlements Service & Coupon Validation",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "api/subscriptions/entitlementService.js",
+        "api/billing/couponService.js"
+      ],
+      "tests": [
+        "tests/unit/phase10Saas.test.js PASS"
+      ],
+      "remainingWork": [],
+      "notes": "Integer minor-unit discount math, expiration, plan eligibility.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P10-003",
+      "phase": 10,
+      "name": "Webhook Signature Verification & Event Idempotency",
+      "status": "partially_implemented",
+      "automatedStatus": "partially_implemented",
+      "manualReviewStatus": "pending_review",
+      "priority": "critical",
+      "evidence": [
+        "api/payments/webhookValidator.js",
+        "api/routes/saas.routes.js"
+      ],
+      "tests": [
+        "Forged webhook returns 401 in tests/unit/phase10Saas.test.js"
+      ],
+      "remainingWork": [
+        "Add webhook event handlers to transition Subscription status (active/past_due/canceled) on verified events"
+      ],
+      "notes": "Persists SubscriptionEvent idempotently, invalidates cache, but does not yet update Subscription documents.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P10-004",
+      "phase": 10,
+      "name": "Live Payment Provider Integration (Stripe Checkout/Portal/Refunds)",
+      "status": "not_started",
+      "automatedStatus": "not_started",
+      "manualReviewStatus": "pending_review",
+      "priority": "critical",
+      "evidence": [
+        "api/payments/paymentProvider.js"
+      ],
+      "tests": [],
+      "remainingWork": [
+        "Implement concrete StripeProvider adapter, checkout/portal/cancel/refund endpoints, and sandbox verification"
+      ],
+      "notes": "Currently returns DisabledPaymentProvider by design until credentials are configured.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P10-005",
+      "phase": 10,
+      "name": "Missing Billing Models (Payment, Invoice, Refund, UsageRecord, PlatformAdmin)",
+      "status": "not_started",
+      "automatedStatus": "not_started",
+      "manualReviewStatus": "pending_review",
+      "priority": "medium",
+      "evidence": [],
+      "tests": [],
+      "remainingWork": [
+        "Create database/models/{Payment,Invoice,Refund,UsageRecord,PlatformAdmin}.js"
+      ],
+      "notes": "Requested in Phase 10 spec.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P10-006",
+      "phase": 10,
+      "name": "Platform Admin API & Pricing Page UI",
+      "status": "implemented",
+      "automatedStatus": "implemented",
+      "manualReviewStatus": "pending_review",
+      "priority": "medium",
+      "evidence": [
+        "api/middleware/requirePlatformAdmin.js",
+        "api/routes/saas.routes.js",
+        "dashboard/src/pages/PricingPage.jsx"
+      ],
+      "tests": [
+        "tests/unit/phase10Saas.test.js PASS",
+        "dashboard vite build PASS"
+      ],
+      "remainingWork": [
+        "Build dedicated SaaS Admin Dashboard & Revenue Analytics UI pages"
+      ],
+      "notes": "",
+      "lastVerified": "2026-12-29"
+    }
+  ]
+}

@@ -1,0 +1,1699 @@
+{
+  "generatedAt": "2026-12-29",
+  "repository": "RAVIX",
+  "testSummary": {
+    "runner": "Vitest v5.1.2",
+    "testFiles": 19,
+    "passed": 105,
+    "failed": 0,
+    "durationSeconds": 1.54,
+    "exitCode": 0
+  },
+  "securityAudit": {
+    "root": {
+      "exitCode": 1,
+      "critical": 3,
+      "high": 0,
+      "moderate": 0,
+      "packages": [
+        "mongoose",
+        "mongodb",
+        "connect-mongo"
+      ]
+    },
+    "dashboard": {
+      "exitCode": 1,
+      "critical": 0,
+      "high": 1,
+      "moderate": 1,
+      "packages": [
+        "react-router"
+      ]
+    }
+  },
+  "phases": {
+    "1": {
+      "phase": 1,
+      "title": "Phase 1 — Bot Foundation & Dynamic Prefix",
+      "counts": {
+        "total": 13,
+        "verified_complete": 12,
+        "implemented": 0,
+        "integrated": 0,
+        "partially_implemented": 1,
+        "not_started": 0,
+        "broken": 0,
+        "unverified": 0
+      },
+      "metrics": {
+        "implementationCoveragePercent": 92.3,
+        "verifiedCompletionPercent": 92.3
+      },
+      "features": [
+        {
+          "id": "P1-001",
+          "phase": 1,
+          "name": "Discord Client Initialization & Gateway",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "bot/core/client.js",
+            "bot/index.js",
+            "bot/events/ready.js"
+          ],
+          "tests": [
+            "tests/unit/eventLoader.test.js PASS"
+          ],
+          "remainingWork": [],
+          "notes": "Singleton client, least-privilege intents, clientReady event.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P1-002",
+          "phase": 1,
+          "name": "Dynamic Slash Command Loader",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "bot/core/commandLoader.js",
+            "scripts/deploy-commands.js"
+          ],
+          "tests": [
+            "tests/unit/commandLoader.test.js PASS (4/4)",
+            "tests/unit/commands.test.js PASS (5/5)"
+          ],
+          "remainingWork": [],
+          "notes": "61 command files discovered with zero duplicates.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P1-003",
+          "phase": 1,
+          "name": "Dynamic Event Handler Loader",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "bot/core/eventLoader.js",
+            "bot/events/*.js"
+          ],
+          "tests": [
+            "tests/unit/eventLoader.test.js PASS (2/2)"
+          ],
+          "remainingWork": [],
+          "notes": "13 event modules including error & voiceStateUpdate.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P1-004",
+          "phase": 1,
+          "name": "Interaction Handler & Routing",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "bot/core/interactionHandler.js",
+            "bot/events/interactionCreate.js"
+          ],
+          "tests": [
+            "tests/unit/commands.test.js PASS"
+          ],
+          "remainingWork": [],
+          "notes": "Handles slash commands, buttons, select menus, errors.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P1-005",
+          "phase": 1,
+          "name": "Permission Framework",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "bot/handlers/permissionHandler.js",
+            "bot/utils/permissions.js",
+            "shared/constants/permissions.js"
+          ],
+          "tests": [
+            "tests/unit/permissions.test.js PASS (5/5)"
+          ],
+          "remainingWork": [],
+          "notes": "Role hierarchy and Discord permission validation.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P1-006",
+          "phase": 1,
+          "name": "Command Cooldown System",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "medium",
+          "evidence": [
+            "bot/handlers/cooldownHandler.js"
+          ],
+          "tests": [
+            "tests/unit/cooldowns.test.js PASS (4/4)"
+          ],
+          "remainingWork": [],
+          "notes": "Per-user/command cooldown with periodic cleanup.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P1-007",
+          "phase": 1,
+          "name": "MongoDB Connection & Guild Models",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "database/connect.js",
+            "database/models/Guild.js",
+            "database/models/GuildSettings.js"
+          ],
+          "tests": [
+            "tests/integration/database.test.js PASS (5/5)"
+          ],
+          "remainingWork": [],
+          "notes": "Verified live Atlas connection on bot startup.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P1-008",
+          "phase": 1,
+          "name": "Environment Validation (Zod)",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "shared/validators/environment.js",
+            ".env.example"
+          ],
+          "tests": [
+            "tests/unit/environment.test.js PASS (2/2)"
+          ],
+          "remainingWork": [],
+          "notes": "Never logs secret values.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P1-009",
+          "phase": 1,
+          "name": "Structured Logging (Pino) & Error Handling",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "bot/utils/logger.js",
+            "bot/events/error.js"
+          ],
+          "tests": [
+            "tests/unit/errorHandling.test.js PASS (4/4)"
+          ],
+          "remainingWork": [],
+          "notes": "Note: package.json also retains unused/legacy winston.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P1-010",
+          "phase": 1,
+          "name": "Graceful Shutdown & Health Endpoint",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "medium",
+          "evidence": [
+            "bot/core/shutdown.js",
+            "bot/index.js"
+          ],
+          "tests": [
+            "Manual startup/health design review"
+          ],
+          "remainingWork": [
+            "Add automated shutdown integration test"
+          ],
+          "notes": "Optional HEALTH_PORT HTTP endpoint.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P1-011",
+          "phase": 1,
+          "name": "Utility Commands (/ping, /help, /botinfo, /serverinfo, /userinfo, /reload, /setup)",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "bot/commands/utility/*.js",
+            "bot/commands/owner/reload.js"
+          ],
+          "tests": [
+            "tests/unit/commands.test.js PASS"
+          ],
+          "remainingWork": [],
+          "notes": "All 7 utility/owner commands load cleanly.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P1-012",
+          "phase": 1,
+          "name": "Dynamic Per-Server Prefix System",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "bot/services/prefixService.js",
+            "bot/handlers/prefixHandler.js",
+            "bot/commands/utility/prefix.js"
+          ],
+          "tests": [
+            "tests/unit/prefixSystem.test.js PASS (6/6)"
+          ],
+          "remainingWork": [
+            "Requires ENABLE_PREFIX_COMMANDS + MessageContent intent enabled in Discord Developer Portal"
+          ],
+          "notes": "Guild-isolated prefix cache with owner/Admin-only set/reset.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P1-013",
+          "phase": 1,
+          "name": "Legacy Bot File Cleanup",
+          "status": "partially_implemented",
+          "automatedStatus": "partially_implemented",
+          "manualReviewStatus": "pending_review",
+          "priority": "low",
+          "evidence": [
+            "bot/deploy-commands.js",
+            "bot/utils/commandLoader.js",
+            "bot/services/database.js"
+          ],
+          "tests": [],
+          "remainingWork": [
+            "Remove or deprecate duplicate legacy files"
+          ],
+          "notes": "Duplicates of scripts/deploy-commands.js, bot/core/commandLoader.js, database/connect.js.",
+          "lastVerified": "2026-12-29"
+        }
+      ]
+    },
+    "2": {
+      "phase": 2,
+      "title": "Phase 2 — Gaming Engine, XP & Economy",
+      "counts": {
+        "total": 7,
+        "verified_complete": 5,
+        "implemented": 2,
+        "integrated": 0,
+        "partially_implemented": 0,
+        "not_started": 0,
+        "broken": 0,
+        "unverified": 0
+      },
+      "metrics": {
+        "implementationCoveragePercent": 100,
+        "verifiedCompletionPercent": 71.4
+      },
+      "features": [
+        {
+          "id": "P2-001",
+          "phase": 2,
+          "name": "Mini-Games (RPS, Tic-Tac-Toe, Quiz, Guess, Dice, Coinflip)",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "bot/games/engines/*.js",
+            "bot/commands/gaming/*.js"
+          ],
+          "tests": [
+            "tests/unit/phase2Games.test.js PASS (5/5)",
+            "tests/unit/gameLogic.test.js PASS (20/20)"
+          ],
+          "remainingWork": [],
+          "notes": "Separate pure game engines from Discord commands.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P2-002",
+          "phase": 2,
+          "name": "Multiplayer Session & Turn Manager",
+          "status": "implemented",
+          "automatedStatus": "implemented",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "bot/games/managers/gameManager.js",
+            "bot/games/managers/sessionManager.js",
+            "bot/games/managers/turnManager.js",
+            "bot/games/managers/challengeManager.js",
+            "database/models/GameSession.js"
+          ],
+          "tests": [
+            "tests/unit/phase2Systems.test.js PASS (5/5)"
+          ],
+          "remainingWork": [
+            "Add end-to-end Discord multiplayer restart recovery test"
+          ],
+          "notes": "Persisted in MongoDB GameSession.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P2-003",
+          "phase": 2,
+          "name": "XP, Leveling & Reward Service",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "bot/games/services/xpService.js",
+            "bot/games/services/rewardService.js",
+            "database/models/Player.js"
+          ],
+          "tests": [
+            "tests/unit/phase2Systems.test.js PASS"
+          ],
+          "remainingWork": [],
+          "notes": "Deterministic level curves and duplicate reward guard.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P2-004",
+          "phase": 2,
+          "name": "Economy Engine (Balance, Daily, Weekly, Work, Pay, Transfer, Transactions)",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "bot/games/services/economyService.js",
+            "bot/commands/economy/*.js",
+            "database/models/Economy.js",
+            "database/models/Transaction.js"
+          ],
+          "tests": [
+            "tests/unit/phase2Systems.test.js PASS"
+          ],
+          "remainingWork": [
+            "Consolidate duplicate bot/services/economyService.js"
+          ],
+          "notes": "Full virtual currency command suite.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P2-005",
+          "phase": 2,
+          "name": "Shop & Inventory Commands",
+          "status": "implemented",
+          "automatedStatus": "implemented",
+          "manualReviewStatus": "pending_review",
+          "priority": "medium",
+          "evidence": [
+            "bot/commands/economy/shop.js",
+            "bot/commands/economy/inventory.js"
+          ],
+          "tests": [
+            "Command loader test PASS"
+          ],
+          "remainingWork": [
+            "Add dedicated unit tests for purchase atomicity"
+          ],
+          "notes": "",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P2-006",
+          "phase": 2,
+          "name": "Achievements & Daily Challenges",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "medium",
+          "evidence": [
+            "bot/games/services/achievementService.js",
+            "bot/commands/gaming/achievements.js",
+            "bot/commands/gaming/challenge.js",
+            "database/models/Achievement.js",
+            "database/models/PlayerAchievement.js",
+            "database/models/DailyChallenge.js"
+          ],
+          "tests": [
+            "tests/unit/phase2Systems.test.js PASS"
+          ],
+          "remainingWork": [],
+          "notes": "",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P2-007",
+          "phase": 2,
+          "name": "Leaderboards & Stats (/leaderboard, /profile, /stats, /richest, /games)",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "medium",
+          "evidence": [
+            "bot/games/services/leaderboardService.js",
+            "bot/commands/gaming/leaderboard.js",
+            "bot/commands/gaming/profile.js",
+            "bot/commands/gaming/stats.js",
+            "bot/commands/economy/richest.js"
+          ],
+          "tests": [
+            "tests/unit/phase2Systems.test.js PASS"
+          ],
+          "remainingWork": [],
+          "notes": "",
+          "lastVerified": "2026-12-29"
+        }
+      ]
+    },
+    "3": {
+      "phase": 3,
+      "title": "Phase 3 — Server Management & Community",
+      "counts": {
+        "total": 9,
+        "verified_complete": 4,
+        "implemented": 5,
+        "integrated": 0,
+        "partially_implemented": 0,
+        "not_started": 0,
+        "broken": 0,
+        "unverified": 0
+      },
+      "metrics": {
+        "implementationCoveragePercent": 100,
+        "verifiedCompletionPercent": 44.4
+      },
+      "features": [
+        {
+          "id": "P3-001",
+          "phase": 3,
+          "name": "Core Moderation Commands (ban, unban, kick, timeout, untimeout, clear, purge, lock, unlock, slowmode)",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "bot/commands/moderation/*.js"
+          ],
+          "tests": [
+            "tests/unit/phase3Moderation.test.js PASS (4/4)"
+          ],
+          "remainingWork": [],
+          "notes": "Role hierarchy and permission validation enforced.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P3-002",
+          "phase": 3,
+          "name": "Persistent Warning & Escalation System",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "bot/services/moderation/warningService.js",
+            "bot/commands/moderation/warn.js",
+            "bot/commands/moderation/warnings.js",
+            "database/models/Warning.js"
+          ],
+          "tests": [
+            "tests/unit/phase3Moderation.test.js PASS"
+          ],
+          "remainingWork": [],
+          "notes": "",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P3-003",
+          "phase": 3,
+          "name": "Automod, Filters, Anti-Raid & Lockdown",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "bot/services/moderation/automodService.js",
+            "bot/services/moderation/antiRaidService.js",
+            "bot/services/moderation/lockdownService.js",
+            "bot/commands/automod/*.js",
+            "database/models/AutomodConfig.js"
+          ],
+          "tests": [
+            "tests/unit/phase3Moderation.test.js PASS"
+          ],
+          "remainingWork": [
+            "Remove duplicate legacy bot/services/automodService.js"
+          ],
+          "notes": "",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P3-004",
+          "phase": 3,
+          "name": "Welcome, Goodbye & Auto-Roles",
+          "status": "implemented",
+          "automatedStatus": "implemented",
+          "manualReviewStatus": "pending_review",
+          "priority": "medium",
+          "evidence": [
+            "bot/services/community/welcomeService.js",
+            "bot/services/roleService.js",
+            "bot/events/guildMemberAdd.js",
+            "bot/events/guildMemberRemove.js",
+            "bot/commands/community/welcome.js",
+            "bot/commands/community/goodbye.js",
+            "bot/commands/community/role.js"
+          ],
+          "tests": [
+            "tests/unit/phase3Community.test.js PASS (3/3)"
+          ],
+          "remainingWork": [
+            "Add live guildMemberAdd/Remove integration tests"
+          ],
+          "notes": "",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P3-005",
+          "phase": 3,
+          "name": "Ticket System",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "bot/services/ticketService.js",
+            "bot/commands/community/ticket.js",
+            "database/models/Ticket.js"
+          ],
+          "tests": [
+            "tests/unit/phase3Community.test.js PASS"
+          ],
+          "remainingWork": [],
+          "notes": "Includes transcript & claim permission checks.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P3-006",
+          "phase": 3,
+          "name": "Giveaway System & Scheduler",
+          "status": "implemented",
+          "automatedStatus": "implemented",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "bot/services/giveawayService.js",
+            "bot/services/jobs/schedulerService.js",
+            "bot/commands/community/giveaway.js",
+            "database/models/Giveaway.js",
+            "database/models/GiveawayEntry.js",
+            "database/models/ScheduledJob.js"
+          ],
+          "tests": [
+            "tests/unit/phase3Community.test.js PASS"
+          ],
+          "remainingWork": [
+            "Add scheduled giveaway end recovery test"
+          ],
+          "notes": "",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P3-007",
+          "phase": 3,
+          "name": "Polls, Suggestions & Server Events",
+          "status": "implemented",
+          "automatedStatus": "implemented",
+          "manualReviewStatus": "pending_review",
+          "priority": "medium",
+          "evidence": [
+            "bot/commands/community/poll.js",
+            "bot/commands/community/suggest.js",
+            "bot/commands/community/event.js",
+            "bot/services/community/eventService.js",
+            "database/models/Poll.js",
+            "database/models/Suggestion.js",
+            "database/models/ServerEvent.js"
+          ],
+          "tests": [
+            "tests/unit/phase3Community.test.js PASS"
+          ],
+          "remainingWork": [
+            "Add interaction-level tests for poll voting & suggestion status"
+          ],
+          "notes": "",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P3-008",
+          "phase": 3,
+          "name": "Temporary Voice Channels & Voice Info",
+          "status": "implemented",
+          "automatedStatus": "implemented",
+          "manualReviewStatus": "pending_review",
+          "priority": "medium",
+          "evidence": [
+            "bot/services/voice/temporaryVoiceService.js",
+            "bot/events/voiceStateUpdate.js",
+            "bot/commands/voice/*.js",
+            "database/models/TemporaryVoiceChannel.js"
+          ],
+          "tests": [
+            "Command/event loader tests PASS"
+          ],
+          "remainingWork": [
+            "Add voiceStateUpdate unit tests"
+          ],
+          "notes": "",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P3-009",
+          "phase": 3,
+          "name": "Audit & Server Event Logging",
+          "status": "implemented",
+          "automatedStatus": "implemented",
+          "manualReviewStatus": "pending_review",
+          "priority": "medium",
+          "evidence": [
+            "bot/services/logging/auditLogService.js",
+            "bot/commands/community/serverlog.js",
+            "bot/events/channelCreate.js",
+            "bot/events/channelDelete.js",
+            "bot/events/roleCreate.js",
+            "bot/events/roleDelete.js",
+            "database/models/ActivityLog.js"
+          ],
+          "tests": [
+            "tests/unit/phase3Community.test.js PASS"
+          ],
+          "remainingWork": [
+            "Add messageDelete/messageUpdate/guildMemberUpdate event handlers if required"
+          ],
+          "notes": "",
+          "lastVerified": "2026-12-29"
+        }
+      ]
+    },
+    "4": {
+      "phase": 4,
+      "title": "Phase 4 — Backend API & Discord OAuth2",
+      "counts": {
+        "total": 6,
+        "verified_complete": 3,
+        "implemented": 1,
+        "integrated": 1,
+        "partially_implemented": 1,
+        "not_started": 0,
+        "broken": 0,
+        "unverified": 0
+      },
+      "metrics": {
+        "implementationCoveragePercent": 83.3,
+        "verifiedCompletionPercent": 50
+      },
+      "features": [
+        {
+          "id": "P4-001",
+          "phase": 4,
+          "name": "Express API Factory, Helmet, CORS, Rate Limiting & Health/Ready Probes",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "api/index.js",
+            "api/server.js",
+            "api/config/cors.js",
+            "api/middleware/rateLimiter.js",
+            "api/middleware/errorHandler.js"
+          ],
+          "tests": [
+            "tests/integration/api.test.js PASS (11/11)"
+          ],
+          "remainingWork": [],
+          "notes": "",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P4-002",
+          "phase": 4,
+          "name": "Discord OAuth2 Authentication & MongoDB Sessions",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "api/config/passport.js",
+            "api/config/session.js",
+            "api/routes/auth.routes.js",
+            "database/models/User.js"
+          ],
+          "tests": [
+            "tests/integration/api.test.js PASS"
+          ],
+          "remainingWork": [
+            "Remove legacy api/routes/auth.js & api/middleware/passport.js"
+          ],
+          "notes": "Least-privilege identify + guilds scopes.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P4-003",
+          "phase": 4,
+          "name": "Guild Selection, Authorization & RBAC Middleware",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "api/middleware/authenticate.js",
+            "api/middleware/requireGuildAccess.js",
+            "api/middleware/requireGuildAdmin.js",
+            "api/routes/phase4.routes.js"
+          ],
+          "tests": [
+            "tests/integration/api.test.js PASS"
+          ],
+          "remainingWork": [
+            "Consolidate legacy api/middleware/auth.js"
+          ],
+          "notes": "",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P4-004",
+          "phase": 4,
+          "name": "CSRF Protection Across All Mutating Routes",
+          "status": "partially_implemented",
+          "automatedStatus": "partially_implemented",
+          "manualReviewStatus": "pending_review",
+          "priority": "critical",
+          "evidence": [
+            "api/middleware/csrf.js",
+            "api/routes/phase6.routes.js",
+            "api/routes/ai.routes.js",
+            "api/routes/saas.routes.js"
+          ],
+          "tests": [
+            "Partial API test coverage"
+          ],
+          "remainingWork": [
+            "Add csrfProtection to legacy mutating routes: guilds.js, gaming.js, moderation.js, economy.js, tickets.js, giveaways.js"
+          ],
+          "notes": "SECURITY FINDING: 6 legacy route files omit csrfProtection on PATCH/POST.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P4-005",
+          "phase": 4,
+          "name": "Core REST Endpoints (Overview, Gaming, Moderation, Economy, Tickets, Giveaways, Community, Settings)",
+          "status": "integrated",
+          "automatedStatus": "integrated",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "api/routes/guilds.js",
+            "api/routes/gaming.js",
+            "api/routes/moderation.js",
+            "api/routes/economy.js",
+            "api/routes/tickets.js",
+            "api/routes/giveaways.js",
+            "api/routes/phase4.routes.js"
+          ],
+          "tests": [
+            "tests/integration/api.test.js PASS"
+          ],
+          "remainingWork": [
+            "Add Zod validateRequest schemas to legacy route files"
+          ],
+          "notes": "",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P4-006",
+          "phase": 4,
+          "name": "OpenAPI Specification & Pagination Utilities",
+          "status": "implemented",
+          "automatedStatus": "implemented",
+          "manualReviewStatus": "pending_review",
+          "priority": "medium",
+          "evidence": [
+            "docs/openapi.json",
+            "api/utils/pagination.js",
+            "api/utils/apiResponse.js"
+          ],
+          "tests": [],
+          "remainingWork": [
+            "Update OpenAPI spec with Phases 6, 8, 9, and 10 endpoints"
+          ],
+          "notes": "",
+          "lastVerified": "2026-12-29"
+        }
+      ]
+    },
+    "5": {
+      "phase": 5,
+      "title": "Phase 5 — React Web Dashboard",
+      "counts": {
+        "total": 6,
+        "verified_complete": 2,
+        "implemented": 0,
+        "integrated": 3,
+        "partially_implemented": 0,
+        "not_started": 0,
+        "broken": 0,
+        "unverified": 1
+      },
+      "metrics": {
+        "implementationCoveragePercent": 83.3,
+        "verifiedCompletionPercent": 33.3
+      },
+      "features": [
+        {
+          "id": "P5-001",
+          "phase": 5,
+          "name": "React + Vite + Tailwind + TanStack Query App Shell",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "dashboard/package.json",
+            "dashboard/src/App.jsx",
+            "dashboard/src/layouts/DashboardLayout.jsx",
+            "dashboard/src/services/api.js"
+          ],
+          "tests": [
+            "dashboard vite build PASS (1.54s)"
+          ],
+          "remainingWork": [],
+          "notes": "22 page components with lazy loading.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P5-002",
+          "phase": 5,
+          "name": "Landing, Login, Server Select & Error Pages",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "dashboard/src/pages/LandingPage.jsx",
+            "dashboard/src/pages/LoginPage.jsx",
+            "dashboard/src/pages/ServerSelectPage.jsx",
+            "dashboard/src/pages/UnauthorizedPage.jsx",
+            "dashboard/src/pages/NotFoundPage.jsx",
+            "vercel.json",
+            "dashboard/vercel.json"
+          ],
+          "tests": [
+            "dashboard vite build PASS"
+          ],
+          "remainingWork": [
+            "Run Playwright E2E once Chrome/live API URL is configured"
+          ],
+          "notes": "SPA rewrites configured for Vercel.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P5-003",
+          "phase": 5,
+          "name": "Overview, Gaming, Players, Leaderboard & Achievements Pages",
+          "status": "integrated",
+          "automatedStatus": "integrated",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "dashboard/src/pages/OverviewPage.jsx",
+            "dashboard/src/pages/GamingPage.jsx",
+            "dashboard/src/pages/PlayerManagementPage.jsx",
+            "dashboard/src/pages/LeaderboardPage.jsx",
+            "dashboard/src/pages/AchievementsPage.jsx"
+          ],
+          "tests": [
+            "dashboard vite build PASS"
+          ],
+          "remainingWork": [
+            "Add React Testing Library / Playwright E2E tests"
+          ],
+          "notes": "",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P5-004",
+          "phase": 5,
+          "name": "Moderation, AutoMod, Economy, Tickets, Giveaways & Community Hub Pages",
+          "status": "integrated",
+          "automatedStatus": "integrated",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "dashboard/src/pages/ModerationPage.jsx",
+            "dashboard/src/pages/AutoModPage.jsx",
+            "dashboard/src/pages/EconomyPage.jsx",
+            "dashboard/src/pages/TicketsPage.jsx",
+            "dashboard/src/pages/GiveawaysPage.jsx",
+            "dashboard/src/pages/CommunityHubPage.jsx"
+          ],
+          "tests": [
+            "dashboard vite build PASS"
+          ],
+          "remainingWork": [
+            "Add Playwright E2E mutation verification against staging API"
+          ],
+          "notes": "",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P5-005",
+          "phase": 5,
+          "name": "Settings, Server Logs & Analytics Pages",
+          "status": "integrated",
+          "automatedStatus": "integrated",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "dashboard/src/pages/SettingsPage.jsx",
+            "dashboard/src/pages/ServerLogsPage.jsx",
+            "dashboard/src/pages/AnalyticsPage.jsx"
+          ],
+          "tests": [
+            "dashboard vite build PASS"
+          ],
+          "remainingWork": [
+            "Verify live form save behavior with authenticated staging session"
+          ],
+          "notes": "",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P5-006",
+          "phase": 5,
+          "name": "Live Vercel / Production API End-to-End Verification",
+          "status": "unverified",
+          "automatedStatus": "unverified",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "vercel.json",
+            "dashboard/vercel.json"
+          ],
+          "tests": [],
+          "remainingWork": [
+            "Verify deployed frontend talks to deployed HTTPS backend with live Discord OAuth2 callback"
+          ],
+          "notes": "Dashboard builds cleanly; live OAuth flow requires deployed API backend.",
+          "lastVerified": "2026-12-29"
+        }
+      ]
+    },
+    "6": {
+      "phase": 6,
+      "title": "Phase 6 — Real-Time Systems & Live Analytics",
+      "counts": {
+        "total": 5,
+        "verified_complete": 3,
+        "implemented": 0,
+        "integrated": 1,
+        "partially_implemented": 0,
+        "not_started": 1,
+        "broken": 0,
+        "unverified": 0
+      },
+      "metrics": {
+        "implementationCoveragePercent": 80,
+        "verifiedCompletionPercent": 60
+      },
+      "features": [
+        {
+          "id": "P6-001",
+          "phase": 6,
+          "name": "Socket.IO Server, Auth & Guild Room Isolation",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "api/realtime/socketServer.js",
+            "api/realtime/socketAuth.js",
+            "api/realtime/roomManager.js",
+            "api/realtime/rateLimiter.js"
+          ],
+          "tests": [
+            "tests/unit/phase6Realtime.test.js PASS (5/5)"
+          ],
+          "remainingWork": [
+            "Remove legacy api/sockets/index.js"
+          ],
+          "notes": "Session-authenticated room joins with Zod validation.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P6-002",
+          "phase": 6,
+          "name": "Event Schemas & Transactional Outbox Publisher",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "api/realtime/eventSchemas.js",
+            "api/realtime/eventPublisher.js",
+            "database/models/OutboxEvent.js",
+            "api/server.js"
+          ],
+          "tests": [
+            "tests/unit/phase6Realtime.test.js PASS"
+          ],
+          "remainingWork": [],
+          "notes": "5-second outbox delivery loop in api/server.js.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P6-003",
+          "phase": 6,
+          "name": "Notifications, Analytics Snapshots & Operator Health API",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "api/routes/phase6.routes.js",
+            "database/models/Notification.js",
+            "database/models/AnalyticsSnapshot.js"
+          ],
+          "tests": [
+            "tests/unit/phase6Realtime.test.js PASS"
+          ],
+          "remainingWork": [],
+          "notes": "Operator-only /api/system/health.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P6-004",
+          "phase": 6,
+          "name": "React Socket.IO Client & Query Invalidation Hook",
+          "status": "integrated",
+          "automatedStatus": "integrated",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "dashboard/src/realtime/socketClient.js",
+            "dashboard/src/realtime/socketEvents.js",
+            "dashboard/src/realtime/useRealtimeGuild.js"
+          ],
+          "tests": [
+            "dashboard vite build PASS"
+          ],
+          "remainingWork": [
+            "Add multi-client Socket.IO E2E reconnection test"
+          ],
+          "notes": "",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P6-005",
+          "phase": 6,
+          "name": "Multi-Instance Redis Adapter",
+          "status": "not_started",
+          "automatedStatus": "not_started",
+          "manualReviewStatus": "pending_review",
+          "priority": "low",
+          "evidence": [],
+          "tests": [],
+          "remainingWork": [
+            "Add @socket.io/redis-adapter if scaling beyond single API instance"
+          ],
+          "notes": "Single-instance PM2 deployment currently configured.",
+          "lastVerified": "2026-12-29"
+        }
+      ]
+    },
+    "7": {
+      "phase": 7,
+      "title": "Phase 7 — Security, QA & Production Deployment",
+      "counts": {
+        "total": 5,
+        "verified_complete": 2,
+        "implemented": 1,
+        "integrated": 0,
+        "partially_implemented": 0,
+        "not_started": 1,
+        "broken": 1,
+        "unverified": 0
+      },
+      "metrics": {
+        "implementationCoveragePercent": 60,
+        "verifiedCompletionPercent": 40
+      },
+      "features": [
+        {
+          "id": "P7-001",
+          "phase": 7,
+          "name": "Secret Management & .gitignore Protection",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "critical",
+          "evidence": [
+            ".gitignore",
+            ".env.example",
+            "shared/validators/environment.js"
+          ],
+          "tests": [
+            "Verified .env excluded from git commits"
+          ],
+          "remainingWork": [
+            "Rotate MongoDB Atlas password shared in earlier chat session"
+          ],
+          "notes": "",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P7-002",
+          "phase": 7,
+          "name": "PM2, Nginx, CI/CD & Backup/Restore/Health Scripts",
+          "status": "implemented",
+          "automatedStatus": "implemented",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "ecosystem.config.cjs",
+            "deploy/nginx/ravix.conf",
+            ".github/workflows/ci.yml",
+            "scripts/backup/backup-mongo.sh",
+            "scripts/restore/restore-mongo.sh",
+            "scripts/health/check-health.sh"
+          ],
+          "tests": [
+            "Scripts present & executable"
+          ],
+          "remainingWork": [
+            "Execute live staging deployment, TLS setup, and restore drill"
+          ],
+          "notes": "Configured in repo; not verified on a live VPS.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P7-003",
+          "phase": 7,
+          "name": "Automated Unit & Integration Tests (Vitest)",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "tests/unit/*.test.js",
+            "tests/integration/*.test.js"
+          ],
+          "tests": [
+            "19/19 test files, 105/105 tests PASS (1.54s)"
+          ],
+          "remainingWork": [
+            "Remove unused jest devDependency from package.json"
+          ],
+          "notes": "",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P7-004",
+          "phase": 7,
+          "name": "E2E (Playwright) & Load Testing",
+          "status": "not_started",
+          "automatedStatus": "not_started",
+          "manualReviewStatus": "pending_review",
+          "priority": "medium",
+          "evidence": [],
+          "tests": [],
+          "remainingWork": [
+            "Add Playwright E2E suite and k6/autocannon load tests"
+          ],
+          "notes": "",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P7-005",
+          "phase": 7,
+          "name": "Dependency Vulnerability Remediation",
+          "status": "broken",
+          "automatedStatus": "broken",
+          "manualReviewStatus": "pending_review",
+          "priority": "critical",
+          "evidence": [
+            "package.json",
+            "dashboard/package.json"
+          ],
+          "tests": [
+            "Root npm audit exit 1: 3 critical (mongoose, mongodb, connect-mongo)",
+            "Dashboard npm audit exit 1: 1 high (react-router), 1 moderate"
+          ],
+          "remainingWork": [
+            "Plan breaking upgrade path to mongoose@9, connect-mongo@6, react-router-dom@7"
+          ],
+          "notes": "Documented open advisories; not force-upgraded.",
+          "lastVerified": "2026-12-29"
+        }
+      ]
+    },
+    "8": {
+      "phase": 8,
+      "title": "Phase 8 — RAVIX Arena & Competitive Ecosystem",
+      "counts": {
+        "total": 6,
+        "verified_complete": 2,
+        "implemented": 1,
+        "integrated": 1,
+        "partially_implemented": 1,
+        "not_started": 1,
+        "broken": 0,
+        "unverified": 0
+      },
+      "metrics": {
+        "implementationCoveragePercent": 66.7,
+        "verifiedCompletionPercent": 33.3
+      },
+      "features": [
+        {
+          "id": "P8-001",
+          "phase": 8,
+          "name": "Competitive Engines (Elo Rating, Brackets, Matchmaking, Trade)",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "bot/games/competitive/ratingEngine.js",
+            "bot/games/competitive/bracketEngine.js",
+            "bot/games/competitive/matchmakingEngine.js",
+            "bot/games/competitive/tradeEngine.js"
+          ],
+          "tests": [
+            "tests/unit/phase8Arena.test.js PASS (5/5)"
+          ],
+          "remainingWork": [],
+          "notes": "Covers single/double elimination & round robin math.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P8-002",
+          "phase": 8,
+          "name": "Arena Models (Tournament, PlayerRating, Clan, Season, BattlePassProgress, Trade)",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "database/models/Tournament.js",
+            "database/models/PlayerRating.js",
+            "database/models/Clan.js",
+            "database/models/Season.js",
+            "database/models/BattlePassProgress.js",
+            "database/models/Trade.js"
+          ],
+          "tests": [
+            "tests/unit/phase8Arena.test.js PASS"
+          ],
+          "remainingWork": [],
+          "notes": "",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P8-003",
+          "phase": 8,
+          "name": "Core Arena Commands (/tournament, /ranked, /clan, /battlepass)",
+          "status": "implemented",
+          "automatedStatus": "implemented",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "bot/commands/arena/tournament.js",
+            "bot/commands/arena/ranked.js",
+            "bot/commands/arena/clan.js",
+            "bot/commands/arena/battlepass.js"
+          ],
+          "tests": [
+            "Command loader test PASS"
+          ],
+          "remainingWork": [
+            "Add end-to-end tournament dispute & match-result workflow tests"
+          ],
+          "notes": "",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P8-004",
+          "phase": 8,
+          "name": "Extended Arena Commands (/team, /room, /season, /missions, /cosmetics, /trade)",
+          "status": "not_started",
+          "automatedStatus": "not_started",
+          "manualReviewStatus": "pending_review",
+          "priority": "medium",
+          "evidence": [],
+          "tests": [],
+          "remainingWork": [
+            "Create bot/commands/arena/{team,room,season,missions,cosmetics,trade}.js and backing models (Mission, Cosmetic)"
+          ],
+          "notes": "Requested in Phase 8 spec; not yet created.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P8-005",
+          "phase": 8,
+          "name": "Arena API Routes (Read-Only vs Mutations)",
+          "status": "partially_implemented",
+          "automatedStatus": "partially_implemented",
+          "manualReviewStatus": "pending_review",
+          "priority": "medium",
+          "evidence": [
+            "api/routes/arena.routes.js"
+          ],
+          "tests": [
+            "GET routes mounted"
+          ],
+          "remainingWork": [
+            "Add POST/PATCH/DELETE mutations with CSRF + Zod validation for tournaments, clans, trades"
+          ],
+          "notes": "Currently exposes 5 read-only GET endpoints.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P8-006",
+          "phase": 8,
+          "name": "Arena Dashboard Page",
+          "status": "integrated",
+          "automatedStatus": "integrated",
+          "manualReviewStatus": "pending_review",
+          "priority": "medium",
+          "evidence": [
+            "dashboard/src/pages/ArenaPage.jsx"
+          ],
+          "tests": [
+            "dashboard vite build PASS"
+          ],
+          "remainingWork": [
+            "Add tournament creation/management UI once API mutations exist"
+          ],
+          "notes": "",
+          "lastVerified": "2026-12-29"
+        }
+      ]
+    },
+    "9": {
+      "phase": 9,
+      "title": "Phase 9 — RAVIX AI Assistant & Smart Automation",
+      "counts": {
+        "total": 5,
+        "verified_complete": 2,
+        "implemented": 1,
+        "integrated": 1,
+        "partially_implemented": 0,
+        "not_started": 1,
+        "broken": 0,
+        "unverified": 0
+      },
+      "metrics": {
+        "implementationCoveragePercent": 80,
+        "verifiedCompletionPercent": 40
+      },
+      "features": [
+        {
+          "id": "P9-001",
+          "phase": 9,
+          "name": "AI Models (Config, KnowledgeDocument, Conversation, Usage)",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "database/models/AIConfiguration.js",
+            "database/models/AIKnowledgeDocument.js",
+            "database/models/AIConversation.js",
+            "database/models/AIUsage.js"
+          ],
+          "tests": [
+            "tests/unit/phase9AI.test.js PASS (5/5)"
+          ],
+          "remainingWork": [],
+          "notes": "",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P9-002",
+          "phase": 9,
+          "name": "AI Guardrails, Prompt Injection Protection & Cost Calculator",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "bot/ai/safety/promptInjectionProtection.js",
+            "bot/ai/safety/aiGuardrails.js",
+            "bot/ai/utils/costCalculator.js"
+          ],
+          "tests": [
+            "tests/unit/phase9AI.test.js PASS"
+          ],
+          "remainingWork": [],
+          "notes": "",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P9-003",
+          "phase": 9,
+          "name": "AI Services (Assistant, Knowledge Base, Moderation Advisory, Memory)",
+          "status": "implemented",
+          "automatedStatus": "implemented",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "bot/ai/services/assistantService.js",
+            "bot/ai/services/knowledgeService.js",
+            "bot/ai/services/moderationAssistant.js",
+            "bot/ai/memory/conversationMemory.js"
+          ],
+          "tests": [
+            "tests/unit/phase9AI.test.js PASS"
+          ],
+          "remainingWork": [
+            "Add embedding/vector search backend for large knowledge bases"
+          ],
+          "notes": "",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P9-004",
+          "phase": 9,
+          "name": "Concrete Live LLM Provider Adapter",
+          "status": "not_started",
+          "automatedStatus": "not_started",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "bot/ai/providers/aiProvider.js",
+            "bot/ai/providers/providerFactory.js"
+          ],
+          "tests": [],
+          "remainingWork": [
+            "Implement concrete HTTP LLM adapter (OpenAI/Gemini/Anthropic) in providerFactory.js"
+          ],
+          "notes": "providerFactory.js currently returns DisabledAIProvider even when env keys are set.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P9-005",
+          "phase": 9,
+          "name": "AI Bot Command (/ai) & Dashboard AI Page",
+          "status": "integrated",
+          "automatedStatus": "integrated",
+          "manualReviewStatus": "pending_review",
+          "priority": "medium",
+          "evidence": [
+            "bot/commands/ai/ai.js",
+            "api/routes/ai.routes.js",
+            "dashboard/src/pages/AIPage.jsx"
+          ],
+          "tests": [
+            "tests/unit/phase9AI.test.js PASS",
+            "dashboard vite build PASS"
+          ],
+          "remainingWork": [
+            "Verify live chat UX once live LLM provider adapter is wired"
+          ],
+          "notes": "",
+          "lastVerified": "2026-12-29"
+        }
+      ]
+    },
+    "10": {
+      "phase": 10,
+      "title": "Phase 10 — Commercial SaaS Platform & Monetization",
+      "counts": {
+        "total": 6,
+        "verified_complete": 2,
+        "implemented": 1,
+        "integrated": 0,
+        "partially_implemented": 1,
+        "not_started": 2,
+        "broken": 0,
+        "unverified": 0
+      },
+      "metrics": {
+        "implementationCoveragePercent": 50,
+        "verifiedCompletionPercent": 33.3
+      },
+      "features": [
+        {
+          "id": "P10-001",
+          "phase": 10,
+          "name": "Multi-Tenant SaaS Models (Tenant, SubscriptionPlan, Subscription, SubscriptionEvent, Coupon, FeatureFlag)",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "database/models/Tenant.js",
+            "database/models/SubscriptionPlan.js",
+            "database/models/Subscription.js",
+            "database/models/SubscriptionEvent.js",
+            "database/models/Coupon.js",
+            "database/models/FeatureFlag.js"
+          ],
+          "tests": [
+            "tests/unit/phase10Saas.test.js PASS (5/5)"
+          ],
+          "remainingWork": [],
+          "notes": "Unique indexes verified.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P10-002",
+          "phase": 10,
+          "name": "Entitlements Service & Coupon Validation",
+          "status": "verified_complete",
+          "automatedStatus": "verified_complete",
+          "manualReviewStatus": "pending_review",
+          "priority": "high",
+          "evidence": [
+            "api/subscriptions/entitlementService.js",
+            "api/billing/couponService.js"
+          ],
+          "tests": [
+            "tests/unit/phase10Saas.test.js PASS"
+          ],
+          "remainingWork": [],
+          "notes": "Integer minor-unit discount math, expiration, plan eligibility.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P10-003",
+          "phase": 10,
+          "name": "Webhook Signature Verification & Event Idempotency",
+          "status": "partially_implemented",
+          "automatedStatus": "partially_implemented",
+          "manualReviewStatus": "pending_review",
+          "priority": "critical",
+          "evidence": [
+            "api/payments/webhookValidator.js",
+            "api/routes/saas.routes.js"
+          ],
+          "tests": [
+            "Forged webhook returns 401 in tests/unit/phase10Saas.test.js"
+          ],
+          "remainingWork": [
+            "Add webhook event handlers to transition Subscription status (active/past_due/canceled) on verified events"
+          ],
+          "notes": "Persists SubscriptionEvent idempotently, invalidates cache, but does not yet update Subscription documents.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P10-004",
+          "phase": 10,
+          "name": "Live Payment Provider Integration (Stripe Checkout/Portal/Refunds)",
+          "status": "not_started",
+          "automatedStatus": "not_started",
+          "manualReviewStatus": "pending_review",
+          "priority": "critical",
+          "evidence": [
+            "api/payments/paymentProvider.js"
+          ],
+          "tests": [],
+          "remainingWork": [
+            "Implement concrete StripeProvider adapter, checkout/portal/cancel/refund endpoints, and sandbox verification"
+          ],
+          "notes": "Currently returns DisabledPaymentProvider by design until credentials are configured.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P10-005",
+          "phase": 10,
+          "name": "Missing Billing Models (Payment, Invoice, Refund, UsageRecord, PlatformAdmin)",
+          "status": "not_started",
+          "automatedStatus": "not_started",
+          "manualReviewStatus": "pending_review",
+          "priority": "medium",
+          "evidence": [],
+          "tests": [],
+          "remainingWork": [
+            "Create database/models/{Payment,Invoice,Refund,UsageRecord,PlatformAdmin}.js"
+          ],
+          "notes": "Requested in Phase 10 spec.",
+          "lastVerified": "2026-12-29"
+        },
+        {
+          "id": "P10-006",
+          "phase": 10,
+          "name": "Platform Admin API & Pricing Page UI",
+          "status": "implemented",
+          "automatedStatus": "implemented",
+          "manualReviewStatus": "pending_review",
+          "priority": "medium",
+          "evidence": [
+            "api/middleware/requirePlatformAdmin.js",
+            "api/routes/saas.routes.js",
+            "dashboard/src/pages/PricingPage.jsx"
+          ],
+          "tests": [
+            "tests/unit/phase10Saas.test.js PASS",
+            "dashboard vite build PASS"
+          ],
+          "remainingWork": [
+            "Build dedicated SaaS Admin Dashboard & Revenue Analytics UI pages"
+          ],
+          "notes": "",
+          "lastVerified": "2026-12-29"
+        }
+      ]
+    }
+  },
+  "totals": {
+    "totalFeatures": 68,
+    "verified_complete": 37,
+    "implemented": 12,
+    "integrated": 7,
+    "partially_implemented": 4,
+    "not_started": 6,
+    "broken": 1,
+    "unverified": 1
+  },
+  "metrics": {
+    "implementationCoveragePercent": 82.4,
+    "verifiedCompletionPercent": 54.4
+  }
+}

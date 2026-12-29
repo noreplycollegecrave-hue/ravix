@@ -1,0 +1,157 @@
+{
+  "phase": 5,
+  "title": "Phase 5 — React Web Dashboard",
+  "counts": {
+    "total": 6,
+    "verified_complete": 2,
+    "implemented": 0,
+    "integrated": 3,
+    "partially_implemented": 0,
+    "not_started": 0,
+    "broken": 0,
+    "unverified": 1
+  },
+  "metrics": {
+    "implementationCoveragePercent": 83.3,
+    "verifiedCompletionPercent": 33.3
+  },
+  "features": [
+    {
+      "id": "P5-001",
+      "phase": 5,
+      "name": "React + Vite + Tailwind + TanStack Query App Shell",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "dashboard/package.json",
+        "dashboard/src/App.jsx",
+        "dashboard/src/layouts/DashboardLayout.jsx",
+        "dashboard/src/services/api.js"
+      ],
+      "tests": [
+        "dashboard vite build PASS (1.54s)"
+      ],
+      "remainingWork": [],
+      "notes": "22 page components with lazy loading.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P5-002",
+      "phase": 5,
+      "name": "Landing, Login, Server Select & Error Pages",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "dashboard/src/pages/LandingPage.jsx",
+        "dashboard/src/pages/LoginPage.jsx",
+        "dashboard/src/pages/ServerSelectPage.jsx",
+        "dashboard/src/pages/UnauthorizedPage.jsx",
+        "dashboard/src/pages/NotFoundPage.jsx",
+        "vercel.json",
+        "dashboard/vercel.json"
+      ],
+      "tests": [
+        "dashboard vite build PASS"
+      ],
+      "remainingWork": [
+        "Run Playwright E2E once Chrome/live API URL is configured"
+      ],
+      "notes": "SPA rewrites configured for Vercel.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P5-003",
+      "phase": 5,
+      "name": "Overview, Gaming, Players, Leaderboard & Achievements Pages",
+      "status": "integrated",
+      "automatedStatus": "integrated",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "dashboard/src/pages/OverviewPage.jsx",
+        "dashboard/src/pages/GamingPage.jsx",
+        "dashboard/src/pages/PlayerManagementPage.jsx",
+        "dashboard/src/pages/LeaderboardPage.jsx",
+        "dashboard/src/pages/AchievementsPage.jsx"
+      ],
+      "tests": [
+        "dashboard vite build PASS"
+      ],
+      "remainingWork": [
+        "Add React Testing Library / Playwright E2E tests"
+      ],
+      "notes": "",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P5-004",
+      "phase": 5,
+      "name": "Moderation, AutoMod, Economy, Tickets, Giveaways & Community Hub Pages",
+      "status": "integrated",
+      "automatedStatus": "integrated",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "dashboard/src/pages/ModerationPage.jsx",
+        "dashboard/src/pages/AutoModPage.jsx",
+        "dashboard/src/pages/EconomyPage.jsx",
+        "dashboard/src/pages/TicketsPage.jsx",
+        "dashboard/src/pages/GiveawaysPage.jsx",
+        "dashboard/src/pages/CommunityHubPage.jsx"
+      ],
+      "tests": [
+        "dashboard vite build PASS"
+      ],
+      "remainingWork": [
+        "Add Playwright E2E mutation verification against staging API"
+      ],
+      "notes": "",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P5-005",
+      "phase": 5,
+      "name": "Settings, Server Logs & Analytics Pages",
+      "status": "integrated",
+      "automatedStatus": "integrated",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "dashboard/src/pages/SettingsPage.jsx",
+        "dashboard/src/pages/ServerLogsPage.jsx",
+        "dashboard/src/pages/AnalyticsPage.jsx"
+      ],
+      "tests": [
+        "dashboard vite build PASS"
+      ],
+      "remainingWork": [
+        "Verify live form save behavior with authenticated staging session"
+      ],
+      "notes": "",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P5-006",
+      "phase": 5,
+      "name": "Live Vercel / Production API End-to-End Verification",
+      "status": "unverified",
+      "automatedStatus": "unverified",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "vercel.json",
+        "dashboard/vercel.json"
+      ],
+      "tests": [],
+      "remainingWork": [
+        "Verify deployed frontend talks to deployed HTTPS backend with live Discord OAuth2 callback"
+      ],
+      "notes": "Dashboard builds cleanly; live OAuth flow requires deployed API backend.",
+      "lastVerified": "2026-12-29"
+    }
+  ]
+}

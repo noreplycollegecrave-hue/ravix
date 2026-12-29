@@ -1,0 +1,276 @@
+{
+  "phase": 1,
+  "title": "Phase 1 — Bot Foundation & Dynamic Prefix",
+  "counts": {
+    "total": 13,
+    "verified_complete": 12,
+    "implemented": 0,
+    "integrated": 0,
+    "partially_implemented": 1,
+    "not_started": 0,
+    "broken": 0,
+    "unverified": 0
+  },
+  "metrics": {
+    "implementationCoveragePercent": 92.3,
+    "verifiedCompletionPercent": 92.3
+  },
+  "features": [
+    {
+      "id": "P1-001",
+      "phase": 1,
+      "name": "Discord Client Initialization & Gateway",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "bot/core/client.js",
+        "bot/index.js",
+        "bot/events/ready.js"
+      ],
+      "tests": [
+        "tests/unit/eventLoader.test.js PASS"
+      ],
+      "remainingWork": [],
+      "notes": "Singleton client, least-privilege intents, clientReady event.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P1-002",
+      "phase": 1,
+      "name": "Dynamic Slash Command Loader",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "bot/core/commandLoader.js",
+        "scripts/deploy-commands.js"
+      ],
+      "tests": [
+        "tests/unit/commandLoader.test.js PASS (4/4)",
+        "tests/unit/commands.test.js PASS (5/5)"
+      ],
+      "remainingWork": [],
+      "notes": "61 command files discovered with zero duplicates.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P1-003",
+      "phase": 1,
+      "name": "Dynamic Event Handler Loader",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "bot/core/eventLoader.js",
+        "bot/events/*.js"
+      ],
+      "tests": [
+        "tests/unit/eventLoader.test.js PASS (2/2)"
+      ],
+      "remainingWork": [],
+      "notes": "13 event modules including error & voiceStateUpdate.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P1-004",
+      "phase": 1,
+      "name": "Interaction Handler & Routing",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "bot/core/interactionHandler.js",
+        "bot/events/interactionCreate.js"
+      ],
+      "tests": [
+        "tests/unit/commands.test.js PASS"
+      ],
+      "remainingWork": [],
+      "notes": "Handles slash commands, buttons, select menus, errors.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P1-005",
+      "phase": 1,
+      "name": "Permission Framework",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "bot/handlers/permissionHandler.js",
+        "bot/utils/permissions.js",
+        "shared/constants/permissions.js"
+      ],
+      "tests": [
+        "tests/unit/permissions.test.js PASS (5/5)"
+      ],
+      "remainingWork": [],
+      "notes": "Role hierarchy and Discord permission validation.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P1-006",
+      "phase": 1,
+      "name": "Command Cooldown System",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "medium",
+      "evidence": [
+        "bot/handlers/cooldownHandler.js"
+      ],
+      "tests": [
+        "tests/unit/cooldowns.test.js PASS (4/4)"
+      ],
+      "remainingWork": [],
+      "notes": "Per-user/command cooldown with periodic cleanup.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P1-007",
+      "phase": 1,
+      "name": "MongoDB Connection & Guild Models",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "database/connect.js",
+        "database/models/Guild.js",
+        "database/models/GuildSettings.js"
+      ],
+      "tests": [
+        "tests/integration/database.test.js PASS (5/5)"
+      ],
+      "remainingWork": [],
+      "notes": "Verified live Atlas connection on bot startup.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P1-008",
+      "phase": 1,
+      "name": "Environment Validation (Zod)",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "shared/validators/environment.js",
+        ".env.example"
+      ],
+      "tests": [
+        "tests/unit/environment.test.js PASS (2/2)"
+      ],
+      "remainingWork": [],
+      "notes": "Never logs secret values.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P1-009",
+      "phase": 1,
+      "name": "Structured Logging (Pino) & Error Handling",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "bot/utils/logger.js",
+        "bot/events/error.js"
+      ],
+      "tests": [
+        "tests/unit/errorHandling.test.js PASS (4/4)"
+      ],
+      "remainingWork": [],
+      "notes": "Note: package.json also retains unused/legacy winston.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P1-010",
+      "phase": 1,
+      "name": "Graceful Shutdown & Health Endpoint",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "medium",
+      "evidence": [
+        "bot/core/shutdown.js",
+        "bot/index.js"
+      ],
+      "tests": [
+        "Manual startup/health design review"
+      ],
+      "remainingWork": [
+        "Add automated shutdown integration test"
+      ],
+      "notes": "Optional HEALTH_PORT HTTP endpoint.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P1-011",
+      "phase": 1,
+      "name": "Utility Commands (/ping, /help, /botinfo, /serverinfo, /userinfo, /reload, /setup)",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "bot/commands/utility/*.js",
+        "bot/commands/owner/reload.js"
+      ],
+      "tests": [
+        "tests/unit/commands.test.js PASS"
+      ],
+      "remainingWork": [],
+      "notes": "All 7 utility/owner commands load cleanly.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P1-012",
+      "phase": 1,
+      "name": "Dynamic Per-Server Prefix System",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "bot/services/prefixService.js",
+        "bot/handlers/prefixHandler.js",
+        "bot/commands/utility/prefix.js"
+      ],
+      "tests": [
+        "tests/unit/prefixSystem.test.js PASS (6/6)"
+      ],
+      "remainingWork": [
+        "Requires ENABLE_PREFIX_COMMANDS + MessageContent intent enabled in Discord Developer Portal"
+      ],
+      "notes": "Guild-isolated prefix cache with owner/Admin-only set/reset.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P1-013",
+      "phase": 1,
+      "name": "Legacy Bot File Cleanup",
+      "status": "partially_implemented",
+      "automatedStatus": "partially_implemented",
+      "manualReviewStatus": "pending_review",
+      "priority": "low",
+      "evidence": [
+        "bot/deploy-commands.js",
+        "bot/utils/commandLoader.js",
+        "bot/services/database.js"
+      ],
+      "tests": [],
+      "remainingWork": [
+        "Remove or deprecate duplicate legacy files"
+      ],
+      "notes": "Duplicates of scripts/deploy-commands.js, bot/core/commandLoader.js, database/connect.js.",
+      "lastVerified": "2026-12-29"
+    }
+  ]
+}

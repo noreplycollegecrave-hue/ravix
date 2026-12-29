@@ -1,0 +1,126 @@
+{
+  "phase": 9,
+  "title": "Phase 9 — RAVIX AI Assistant & Smart Automation",
+  "counts": {
+    "total": 5,
+    "verified_complete": 2,
+    "implemented": 1,
+    "integrated": 1,
+    "partially_implemented": 0,
+    "not_started": 1,
+    "broken": 0,
+    "unverified": 0
+  },
+  "metrics": {
+    "implementationCoveragePercent": 80,
+    "verifiedCompletionPercent": 40
+  },
+  "features": [
+    {
+      "id": "P9-001",
+      "phase": 9,
+      "name": "AI Models (Config, KnowledgeDocument, Conversation, Usage)",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "database/models/AIConfiguration.js",
+        "database/models/AIKnowledgeDocument.js",
+        "database/models/AIConversation.js",
+        "database/models/AIUsage.js"
+      ],
+      "tests": [
+        "tests/unit/phase9AI.test.js PASS (5/5)"
+      ],
+      "remainingWork": [],
+      "notes": "",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P9-002",
+      "phase": 9,
+      "name": "AI Guardrails, Prompt Injection Protection & Cost Calculator",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "bot/ai/safety/promptInjectionProtection.js",
+        "bot/ai/safety/aiGuardrails.js",
+        "bot/ai/utils/costCalculator.js"
+      ],
+      "tests": [
+        "tests/unit/phase9AI.test.js PASS"
+      ],
+      "remainingWork": [],
+      "notes": "",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P9-003",
+      "phase": 9,
+      "name": "AI Services (Assistant, Knowledge Base, Moderation Advisory, Memory)",
+      "status": "implemented",
+      "automatedStatus": "implemented",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "bot/ai/services/assistantService.js",
+        "bot/ai/services/knowledgeService.js",
+        "bot/ai/services/moderationAssistant.js",
+        "bot/ai/memory/conversationMemory.js"
+      ],
+      "tests": [
+        "tests/unit/phase9AI.test.js PASS"
+      ],
+      "remainingWork": [
+        "Add embedding/vector search backend for large knowledge bases"
+      ],
+      "notes": "",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P9-004",
+      "phase": 9,
+      "name": "Concrete Live LLM Provider Adapter",
+      "status": "not_started",
+      "automatedStatus": "not_started",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "bot/ai/providers/aiProvider.js",
+        "bot/ai/providers/providerFactory.js"
+      ],
+      "tests": [],
+      "remainingWork": [
+        "Implement concrete HTTP LLM adapter (OpenAI/Gemini/Anthropic) in providerFactory.js"
+      ],
+      "notes": "providerFactory.js currently returns DisabledAIProvider even when env keys are set.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P9-005",
+      "phase": 9,
+      "name": "AI Bot Command (/ai) & Dashboard AI Page",
+      "status": "integrated",
+      "automatedStatus": "integrated",
+      "manualReviewStatus": "pending_review",
+      "priority": "medium",
+      "evidence": [
+        "bot/commands/ai/ai.js",
+        "api/routes/ai.routes.js",
+        "dashboard/src/pages/AIPage.jsx"
+      ],
+      "tests": [
+        "tests/unit/phase9AI.test.js PASS",
+        "dashboard vite build PASS"
+      ],
+      "remainingWork": [
+        "Verify live chat UX once live LLM provider adapter is wired"
+      ],
+      "notes": "",
+      "lastVerified": "2026-12-29"
+    }
+  ]
+}

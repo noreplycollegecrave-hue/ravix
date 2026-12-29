@@ -1,0 +1,157 @@
+{
+  "phase": 4,
+  "title": "Phase 4 — Backend API & Discord OAuth2",
+  "counts": {
+    "total": 6,
+    "verified_complete": 3,
+    "implemented": 1,
+    "integrated": 1,
+    "partially_implemented": 1,
+    "not_started": 0,
+    "broken": 0,
+    "unverified": 0
+  },
+  "metrics": {
+    "implementationCoveragePercent": 83.3,
+    "verifiedCompletionPercent": 50
+  },
+  "features": [
+    {
+      "id": "P4-001",
+      "phase": 4,
+      "name": "Express API Factory, Helmet, CORS, Rate Limiting & Health/Ready Probes",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "api/index.js",
+        "api/server.js",
+        "api/config/cors.js",
+        "api/middleware/rateLimiter.js",
+        "api/middleware/errorHandler.js"
+      ],
+      "tests": [
+        "tests/integration/api.test.js PASS (11/11)"
+      ],
+      "remainingWork": [],
+      "notes": "",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P4-002",
+      "phase": 4,
+      "name": "Discord OAuth2 Authentication & MongoDB Sessions",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "api/config/passport.js",
+        "api/config/session.js",
+        "api/routes/auth.routes.js",
+        "database/models/User.js"
+      ],
+      "tests": [
+        "tests/integration/api.test.js PASS"
+      ],
+      "remainingWork": [
+        "Remove legacy api/routes/auth.js & api/middleware/passport.js"
+      ],
+      "notes": "Least-privilege identify + guilds scopes.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P4-003",
+      "phase": 4,
+      "name": "Guild Selection, Authorization & RBAC Middleware",
+      "status": "verified_complete",
+      "automatedStatus": "verified_complete",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "api/middleware/authenticate.js",
+        "api/middleware/requireGuildAccess.js",
+        "api/middleware/requireGuildAdmin.js",
+        "api/routes/phase4.routes.js"
+      ],
+      "tests": [
+        "tests/integration/api.test.js PASS"
+      ],
+      "remainingWork": [
+        "Consolidate legacy api/middleware/auth.js"
+      ],
+      "notes": "",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P4-004",
+      "phase": 4,
+      "name": "CSRF Protection Across All Mutating Routes",
+      "status": "partially_implemented",
+      "automatedStatus": "partially_implemented",
+      "manualReviewStatus": "pending_review",
+      "priority": "critical",
+      "evidence": [
+        "api/middleware/csrf.js",
+        "api/routes/phase6.routes.js",
+        "api/routes/ai.routes.js",
+        "api/routes/saas.routes.js"
+      ],
+      "tests": [
+        "Partial API test coverage"
+      ],
+      "remainingWork": [
+        "Add csrfProtection to legacy mutating routes: guilds.js, gaming.js, moderation.js, economy.js, tickets.js, giveaways.js"
+      ],
+      "notes": "SECURITY FINDING: 6 legacy route files omit csrfProtection on PATCH/POST.",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P4-005",
+      "phase": 4,
+      "name": "Core REST Endpoints (Overview, Gaming, Moderation, Economy, Tickets, Giveaways, Community, Settings)",
+      "status": "integrated",
+      "automatedStatus": "integrated",
+      "manualReviewStatus": "pending_review",
+      "priority": "high",
+      "evidence": [
+        "api/routes/guilds.js",
+        "api/routes/gaming.js",
+        "api/routes/moderation.js",
+        "api/routes/economy.js",
+        "api/routes/tickets.js",
+        "api/routes/giveaways.js",
+        "api/routes/phase4.routes.js"
+      ],
+      "tests": [
+        "tests/integration/api.test.js PASS"
+      ],
+      "remainingWork": [
+        "Add Zod validateRequest schemas to legacy route files"
+      ],
+      "notes": "",
+      "lastVerified": "2026-12-29"
+    },
+    {
+      "id": "P4-006",
+      "phase": 4,
+      "name": "OpenAPI Specification & Pagination Utilities",
+      "status": "implemented",
+      "automatedStatus": "implemented",
+      "manualReviewStatus": "pending_review",
+      "priority": "medium",
+      "evidence": [
+        "docs/openapi.json",
+        "api/utils/pagination.js",
+        "api/utils/apiResponse.js"
+      ],
+      "tests": [],
+      "remainingWork": [
+        "Update OpenAPI spec with Phases 6, 8, 9, and 10 endpoints"
+      ],
+      "notes": "",
+      "lastVerified": "2026-12-29"
+    }
+  ]
+}
