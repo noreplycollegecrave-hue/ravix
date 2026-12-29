@@ -39,6 +39,13 @@ export default {
     const reason = interaction.options.getString('reason') ?? 'No reason provided';
     const { member: moderator, guild } = interaction;
 
+    if (!target || !durationMs) {
+      return interaction.reply({
+        embeds: [errorEmbed('Missing Arguments', 'Usage: `/timeout user:@member duration:<time> [reason]`')],
+        ephemeral: true,
+      });
+    }
+
     await interaction.deferReply({ ephemeral: true });
 
     const targetMember = guild.members.cache.get(target.id);

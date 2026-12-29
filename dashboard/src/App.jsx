@@ -10,6 +10,7 @@ import ServerSelectPage from './pages/ServerSelectPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import ToastContainer from './components/ui/ToastContainer.jsx';
 import LoadingScreen from './components/ui/LoadingScreen.jsx';
+import ErrorBoundary from './components/ui/ErrorBoundary.jsx';
 
 const OverviewPage = lazy(() => import('./pages/OverviewPage.jsx'));
 const GamingPage = lazy(() => import('./pages/GamingPage.jsx'));
@@ -60,10 +61,11 @@ function GuildRoute({ children }) {
 export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        <AuthProvider>
-          <ToastProvider>
-            <Routes>
+      <ErrorBoundary>
+        <BrowserRouter>
+          <AuthProvider>
+            <ToastProvider>
+              <Routes>
               <Route path="/" element={<LandingPage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route
@@ -98,9 +100,10 @@ export default function App() {
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
             <ToastContainer />
-          </ToastProvider>
-        </AuthProvider>
-      </BrowserRouter>
+            </ToastProvider>
+          </AuthProvider>
+        </BrowserRouter>
+      </ErrorBoundary>
     </QueryClientProvider>
   );
 }

@@ -28,6 +28,13 @@ export default {
     const deleteDays = interaction.options.getInteger('delete_days') ?? 0;
     const { member: moderator, guild } = interaction;
 
+    if (!target) {
+      return interaction.reply({
+        embeds: [errorEmbed('Missing Target', 'Usage: `/ban user:@member [reason]`')],
+        ephemeral: true,
+      });
+    }
+
     await interaction.deferReply({ ephemeral: true });
 
     const targetMember = guild.members.cache.get(target.id);
