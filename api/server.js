@@ -7,7 +7,9 @@ import { createServer } from 'http';
 import { Server as SocketServer } from 'socket.io';
 import { connectDatabase, disconnectDatabase } from '../database/connect.js';
 import { createApiApp } from './index.js';
-import { setupSockets } from './sockets/index.js';
+import { attachRealtimeServer } from './realtime/socketServer.js';
+import { deliverOutboxEvents } from './realtime/eventPublisher.js';
+import { createSessionMiddleware } from './config/session.js';
 import logger from './utils/logger.js';
 
 const app = createApiApp({ env: process.env });
@@ -25,8 +27,16 @@ const io = new SocketServer(httpServer, {
   transports: ['websocket', 'polling'],
 });
 
-setupSockets(io);
+const sessionMiddleware = createSessionMiddleware(process.env);
+attachRealtimeServer(io, { sessionMiddleware });
 app.set('io', io);
+
+const outboxTimer = setInterval(() => {
+  deliverOutboxEvents(io).catch((err) =>
+    logger.error({ err: err.message }, 'Outbox delivery loop failed')
+  );
+}, 5_000);
+if (typeof outboxTimer.unref === 'function') outboxTimer.unref();
 
 async function start() {
   const required = [

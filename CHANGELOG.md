@@ -1,5 +1,14 @@
 # Changelog
 
+## [6.0.0] - 2026-12-29 (Phase 6: Real-Time Systems, Socket.IO & Live Analytics)
+### Added
+- Models: `Notification`, `AnalyticsSnapshot`, `OutboxEvent`
+- Real-time server (`api/realtime/`): `eventSchemas`, `roomManager`, `rateLimiter`, `socketAuth`, `eventPublisher` (outbox pattern), `socketServer`
+- Routes (`api/routes/phase6.routes.js`): notifications (list/read/read-all), analytics snapshots, operator-only `/api/system/health`
+- Dashboard Socket.IO client & `useRealtimeGuild` hook (`dashboard/src/realtime/`)
+- `tests/unit/phase6Realtime.test.js` (`89/89` tests passing)
+- `docs/REALTIME_ARCHITECTURE.md`, `docs/PHASE_6_TEST_REPORT.md`
+
 ## [5.0.0] - 2026-12-29 (Phase 5: React Web Dashboard)
 ### Added
 - TanStack Query provider, lazy-loaded route code splitting, and `NotFoundPage` in `dashboard/src/App.jsx`
