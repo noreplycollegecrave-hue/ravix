@@ -2,17 +2,33 @@ import axios from 'axios';
 import logger from '../../bot/utils/logger.js';
 
 const guildsCache = new Map();
-const CACHE_TTL_MS = 60_000;
+const inFlightRequests = new Map();
+const CACHE_TTL_MS = 5 * 60_000;
 
 async function fetchUserGuildsCached(cacheKey, accessToken) {
   const cached = guildsCache.get(cacheKey);
   if (cached && Date.now() < cached.expiresAt) return cached.data;
-  const response = await axios.get('https://discord.com/api/users/@me/guilds', {
-    headers: { Authorization: `Bearer ${accessToken}` },
-    timeout: 10_000,
-  });
-  guildsCache.set(cacheKey, { data: response.data, expiresAt: Date.now() + CACHE_TTL_MS });
-  return response.data;
+
+  // Deduplicate simultaneous parallel requests so React StrictMode never triggers 429
+  if (inFlightRequests.has(cacheKey)) {
+    return inFlightRequests.get(cacheKey);
+  }
+
+  const promise = axios
+    .get('https://discord.com/api/users/@me/guilds', {
+      headers: { Authorization: `Bearer ${accessToken}` },
+      timeout: 10_000,
+    })
+    .then((res) => {
+      guildsCache.set(cacheKey, { data: res.data, expiresAt: Date.now() + CACHE_TTL_MS });
+      return res.data;
+    })
+    .finally(() => {
+      inFlightRequests.delete(cacheKey);
+    });
+
+  inFlightRequests.set(cacheKey, promise);
+  return promise;
 }
 
 /**
