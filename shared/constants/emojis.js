@@ -12,17 +12,17 @@ export const EMOJIS = {
   SUCCESS: '✦',
   ERROR: '✖',
   WARNING: '⚠',
-  REFRESH: '🔄',
+  REFRESH: '<a:ravix_refresh:1587671592568356944>',
   ONLINE: '<a:ravix_online:1587670339960316084>',
-  MODERATE: '🟡',
-  HIGH: '🔴',
+  MODERATE: '<a:ravix_moderate:1587671328117358778>',
+  HIGH: '<a:ravix_high:1587671484745121816>',
   UNKNOWN: '⚪',
   HEART_GREEN: '💚',
 
   // Utility & System
   PING: '🏓',
-  SIGNAL: '📡',
-  BOLT: '⚡',
+  SIGNAL: '<a:ravix_signal:1587672088540479518>',
+  BOLT: '<a:ravix_bolt:1587671863058767935>',
   CLOCK: '⏱️',
   TIMER: '🕒',
   MEMORY: '💾',
@@ -33,7 +33,7 @@ export const EMOJIS = {
   DOCS: '📚',
   GEAR: '⚙️',
   SERVER: '🏰',
-  CROWN: '👑',
+  CROWN: '<a:ravix_crown:1587671977915842732>',
   CALENDAR: '📅',
   USERS: '👥',
   CHAT: '💬',
@@ -58,12 +58,12 @@ export const EMOJIS = {
 
   // Tic-Tac-Toe Board
   TTT_EMPTY: '⬜',
-  TTT_X: '<a:scrimscross:1497983636769865808>',
+  TTT_X: '❌',
   TTT_O: '<a:ravix_ttt_o:1587670474316324998>',
 
   // Economy
   GEM: '<a:ravix_gem:1587669912162271265>',
-  COIN: '🪙',
+  COIN: '<a:ravix_coin:1587671755508424806>',
   MONEY: '💰',
   BANK: '🏦',
 
