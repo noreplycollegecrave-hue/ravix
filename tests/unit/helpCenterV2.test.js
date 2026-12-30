@@ -27,19 +27,24 @@ function mockClient() {
   };
 }
 
-describe('RAVIX — Premium Help Center V2', () => {
-  it('computes dynamic command counts & status on Home embed and hides owner from regular users', () => {
+describe('RAVIX — Minimal Premium Help Center', () => {
+  it('renders minimalist 2-column home embed with dynamic stats and owner gating', () => {
     const client = mockClient();
     const regularHome = buildHelpHomeEmbed(client, '123456789');
     const json = regularHome.toJSON();
-    expect(json.title).toContain('Help Center');
-    expect(json.fields.find((f) => f.name.includes('Commands')).value).toContain('7 active');
-    expect(json.fields.find((f) => f.name.includes('Categories')).value).toContain('7');
-    expect(json.fields.find((f) => f.name.includes('Status')).value).toContain('42ms');
+    expect(json.title).toBe('Welcome to RAVIX');
+    expect(json.author.name).toBe('RAVIX · HELP CENTER');
+    expect(json.description).toContain('Your gaming and server companion.');
+    expect(json.description).toContain('7 commands');
+    expect(json.description).toContain('7 categories');
+    expect(json.description).toContain('42ms');
+    expect(json.footer.text).toBe('RAVIX • Play Together. Level Up Together.');
+    expect(json.fields).toHaveLength(3); // left col + right col + subtle creator line
     expect(getVisibleCategories('123456789').some((c) => c.key === 'owner')).toBe(false);
 
     const ownerHome = buildHelpHomeEmbed(client, BOT_CREATOR_ID);
-    expect(ownerHome.toJSON().fields.find((f) => f.name.includes('Commands')).value).toContain('8 active');
+    expect(ownerHome.toJSON().description).toContain('8 commands');
+    expect(ownerHome.toJSON().description).toContain('8 categories');
     expect(getVisibleCategories(BOT_CREATOR_ID)).toHaveLength(8);
   });
 
@@ -48,26 +53,25 @@ describe('RAVIX — Premium Help Center V2', () => {
     const modEmbed = buildCategoryEmbed('moderation', client, '123456789');
     expect(modEmbed).not.toBeNull();
     expect(modEmbed.toJSON().description).toContain('/ban');
-    expect(modEmbed.toJSON().description).toContain('5s cd');
+    expect(modEmbed.toJSON().description).toContain('5s');
 
     expect(buildCategoryEmbed('owner', client, '123456789')).toBeNull();
     expect(buildCategoryEmbed('owner', client, BOT_CREATOR_ID)).not.toBeNull();
   });
 
-  it('renders Select Menu, Home(Primary)/Prev(Secondary)/Next(Primary), and 3 Link buttons', () => {
+  it('renders compact Select Menu + single 5-button row (Home, Prev, Next, Invite, Dashboard)', () => {
     const rows = buildHelpComponents('123456789', 'gaming');
-    expect(rows).toHaveLength(3);
-    const navButtons = rows[1].toJSON().components;
-    expect(navButtons[0].label).toBe('Home');
-    expect(navButtons[0].style).toBe(ButtonStyle.Primary);
-    expect(navButtons[1].label).toBe('Previous');
-    expect(navButtons[1].style).toBe(ButtonStyle.Secondary);
-    expect(navButtons[2].label).toBe('Next');
-    expect(navButtons[2].style).toBe(ButtonStyle.Primary);
+    expect(rows).toHaveLength(2);
+    expect(rows[0].toJSON().components[0].placeholder).toBe('Explore RAVIX commands...');
 
-    const links = rows[2].toJSON().components;
-    expect(links.map((b) => b.label)).toEqual(['Invite RAVIX', 'Dashboard', 'Support Server']);
-    expect(links.every((b) => b.style === ButtonStyle.Link)).toBe(true);
+    const buttons = rows[1].toJSON().components;
+    expect(buttons).toHaveLength(5);
+    expect(buttons.map((b) => b.label)).toEqual(['Home', 'Previous', 'Next', 'Invite RAVIX', 'Dashboard']);
+    expect(buttons[0].style).toBe(ButtonStyle.Primary);
+    expect(buttons[1].style).toBe(ButtonStyle.Secondary);
+    expect(buttons[2].style).toBe(ButtonStyle.Primary);
+    expect(buttons[3].style).toBe(ButtonStyle.Link);
+    expect(buttons[4].style).toBe(ButtonStyle.Link);
   });
 
   it('routes select menu and nav buttons via centralized handleHelpInteraction', async () => {

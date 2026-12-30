@@ -1,5 +1,5 @@
 // ============================================================
-// RAVIX — /help (Premium Help Center V2)
+// RAVIX — /help (Minimal Premium Help Center)
 // ============================================================
 
 import {
@@ -10,7 +10,7 @@ import {
 import {
   baseEmbed,
   BOT_CREATOR_ID,
-  BRAND_DIVIDER,
+  BOT_CREATOR_SERVER,
   errorEmbed,
   withBrandAuthor,
 } from '../../utils/embeds.js';
@@ -21,7 +21,6 @@ import {
   BOT_INVITE_URL,
   DASHBOARD_URL,
 } from '../../ui/components/buttons.js';
-import { BOT_CREATOR_SERVER } from '../../utils/embeds.js';
 import { COLORS } from '../../../shared/constants/colors.js';
 import { EMOJIS, getEmoji } from '../../../shared/constants/emojis.js';
 import { formatPermissionName } from '../../../shared/constants/permissions.js';
@@ -34,7 +33,7 @@ export const HELP_CATEGORIES = Object.freeze({
     emojiKey: 'GEAR',
     emoji: EMOJIS.GEAR,
     label: 'Utility',
-    description: 'Bot status, ping, prefix & server info',
+    description: 'Bot status, ping, prefix & info',
     color: COLORS.LAVENDER,
   },
   gaming: {
@@ -42,7 +41,7 @@ export const HELP_CATEGORIES = Object.freeze({
     emojiKey: 'GAME',
     emoji: EMOJIS.GAME,
     label: 'Gaming',
-    description: 'Mini-games, XP, profiles & leaderboards',
+    description: 'Mini-games, XP & leaderboards',
     color: COLORS.PRIMARY,
   },
   arena: {
@@ -50,7 +49,7 @@ export const HELP_CATEGORIES = Object.freeze({
     emojiKey: 'TROPHY',
     emoji: EMOJIS.TROPHY,
     label: 'Arena',
-    description: 'Tournaments, ranked Elo, clans & seasons',
+    description: 'Tournaments, Elo, clans & seasons',
     color: COLORS.CYAN,
   },
   economy: {
@@ -58,7 +57,7 @@ export const HELP_CATEGORIES = Object.freeze({
     emojiKey: 'GEM',
     emoji: EMOJIS.GEM,
     label: 'Economy',
-    description: 'Coins, daily/weekly rewards & shop',
+    description: 'Coins, rewards, shop & trades',
     color: COLORS.PINK,
   },
   moderation: {
@@ -82,7 +81,7 @@ export const HELP_CATEGORIES = Object.freeze({
     emojiKey: 'SPARKLES',
     emoji: EMOJIS.SPARKLES,
     label: 'AI Companion',
-    description: 'Smart assistant, chat & knowledge',
+    description: 'Smart chat, Q&A & knowledge',
     color: COLORS.LAVENDER,
   },
   owner: {
@@ -122,7 +121,10 @@ const COMMAND_EXAMPLES = Object.freeze({
  */
 export function isBotOwner(userId, env = process.env) {
   if (!userId) return false;
-  const configured = String(env.OWNER_ID || env.BOT_OWNER_ID || '').split(',').map((s) => s.trim()).filter(Boolean);
+  const configured = String(env.OWNER_ID || env.BOT_OWNER_ID || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
   return userId === BOT_CREATOR_ID || configured.includes(userId);
 }
 
@@ -159,25 +161,15 @@ export function buildDynamicCommandSummary(client, { includeOwner = false } = {}
 }
 
 /**
- * Resolves the best safe emoji string for a category (with fallback).
+ * Resolves a safe category emoji (custom animated emoji with Unicode fallback).
  */
 function catEmoji(cat) {
   return getEmoji(cat.emojiKey, cat.emoji || '•');
 }
 
 /**
- * Builds the Support/Links row (Link buttons stay grey per Discord API).
- */
-export function buildHelpLinksRow() {
-  return new ActionRowBuilder().addComponents(
-    linkButton({ label: 'Invite RAVIX', url: BOT_INVITE_URL, emoji: getEmoji('FOX', '🦊') }),
-    linkButton({ label: 'Dashboard', url: DASHBOARD_URL, emoji: getEmoji('GLOBE', '🌐') }),
-    linkButton({ label: 'Support Server', url: BOT_CREATOR_SERVER, emoji: getEmoji('SPARKLES', '✨') })
-  );
-}
-
-/**
- * Builds the interactive category select menu + navigation buttons.
+ * Builds the minimalist select menu + single 5-button action row:
+ * [Home] [Previous] [Next] [Invite RAVIX] [Dashboard]
  */
 export function buildHelpComponents(userId = null, currentCategory = null, env = process.env) {
   const visible = getVisibleCategories(userId, env);
@@ -193,7 +185,7 @@ export function buildHelpComponents(userId = null, currentCategory = null, env =
 
   const selectMenu = new StringSelectMenuBuilder()
     .setCustomId('help_category_select')
-    .setPlaceholder('Explore RAVIX command categories...')
+    .setPlaceholder('Explore RAVIX commands...')
     .addOptions(
       visible.map((cat) => ({
         label: cat.label,
@@ -204,30 +196,30 @@ export function buildHelpComponents(userId = null, currentCategory = null, env =
       }))
     );
 
-  const navRow = new ActionRowBuilder().addComponents(
+  const actionRow = new ActionRowBuilder().addComponents(
     primaryButton({
       customId: 'help_nav_home',
       label: 'Home',
-      emoji: getEmoji('FOX', '🦊'),
       disabled: !currentCategory,
     }),
     secondaryButton({
       customId: `help_nav_prev:${prevKey}`,
       label: 'Previous',
-      emoji: '◀️',
     }),
     primaryButton({
       customId: `help_nav_next:${nextKey}`,
       label: 'Next',
-      emoji: '▶️',
-    })
+    }),
+    linkButton({ label: 'Invite RAVIX', url: BOT_INVITE_URL }),
+    linkButton({ label: 'Dashboard', url: DASHBOARD_URL })
   );
 
-  return [new ActionRowBuilder().addComponents(selectMenu), navRow, buildHelpLinksRow()];
+  return [new ActionRowBuilder().addComponents(selectMenu), actionRow];
 }
 
 /**
- * Builds the Help Center Home overview embed with live dynamic command stats.
+ * Builds a minimalist, balanced two-column Help Center home embed
+ * with live dynamic command counts and bot status/latency.
  */
 export function buildHelpHomeEmbed(client, userId = null, env = process.env) {
   const owner = isBotOwner(userId, env);
@@ -236,27 +228,32 @@ export function buildHelpHomeEmbed(client, userId = null, env = process.env) {
   const totalCommands = [...grouped.values()].reduce((sum, list) => sum + list.length, 0);
   const rawPing = client?.ws?.ping;
   const statusText =
-    typeof rawPing === 'number' && rawPing >= 0 ? `Online • ${rawPing}ms` : 'Online';
+    typeof rawPing === 'number' && rawPing >= 0 ? `Online · ${rawPing}ms` : 'Online';
   const avatarUrl = client?.user?.displayAvatarURL?.({ size: 256 }) ?? null;
 
-  const embed = withBrandAuthor(baseEmbed(COLORS.PRIMARY), 'RAVIX • HELP CENTER', avatarUrl)
-    .setTitle(`${getEmoji('FOX', '🦊')} RAVIX Help Center`)
+  const formatCat = (cat) => {
+    const count = grouped.get(cat.key)?.length ?? 0;
+    return `${catEmoji(cat)} **${cat.label}** \`${count}\`\n-# ${cat.description}`;
+  };
+
+  const mid = Math.ceil(visible.length / 2);
+  const leftCol = visible.slice(0, mid).map(formatCat).join('\n');
+  const rightCol = visible.slice(mid).map(formatCat).join('\n');
+
+  const embed = withBrandAuthor(baseEmbed(COLORS.PRIMARY), 'RAVIX · HELP CENTER', avatarUrl)
+    .setTitle('Welcome to RAVIX')
     .setDescription(
-      `Welcome! Play together, level up, and manage your server.\n` +
-        `Select a category below to inspect commands, syntax & permissions.\n${BRAND_DIVIDER}`
+      `Your gaming and server companion.\n\n` +
+        `\`${totalCommands} commands\` · \`${visible.length} categories\` · ${getEmoji('ONLINE', '🟢')} \`${statusText}\``
     )
     .addFields(
-      { name: `${getEmoji('BOLT', '⚡')} Commands`, value: `\`${totalCommands} active\``, inline: true },
-      { name: `${getEmoji('DOCS', '📚')} Categories`, value: `\`${visible.length}\``, inline: true },
-      { name: `${getEmoji('ONLINE', '🟢')} Status`, value: `\`${statusText}\``, inline: true },
-      ...visible.map((cat) => {
-        const count = grouped.get(cat.key)?.length ?? 0;
-        return {
-          name: `${catEmoji(cat)} ${cat.label}`,
-          value: `${cat.description}\n\`${count} cmd${count === 1 ? '' : 's'}\``,
-          inline: true,
-        };
-      })
+      { name: '\u200b', value: leftCol || '\u200b', inline: true },
+      { name: '\u200b', value: rightCol || '\u200b', inline: true },
+      {
+        name: '\u200b',
+        value: `-# Crafted by <@${BOT_CREATOR_ID}> · [Support Server](${BOT_CREATOR_SERVER})`,
+        inline: false,
+      }
     );
 
   if (avatarUrl) embed.setThumbnail(avatarUrl);
@@ -264,7 +261,7 @@ export function buildHelpHomeEmbed(client, userId = null, env = process.env) {
 }
 
 /**
- * Builds a detailed embed for a single category from the live command registry.
+ * Builds a clean detail embed for a single category from the live command registry.
  */
 export function buildCategoryEmbed(category, client = null, userId = null, env = process.env) {
   const key = String(category || '').toLowerCase();
@@ -281,33 +278,33 @@ export function buildCategoryEmbed(category, client = null, userId = null, env =
   const lines = commands.length > 0
     ? commands.map((cmd) => {
         const name = cmd.data.name;
-        const desc = truncateText(cmd.data.description || 'No description', 90);
+        const desc = truncateText(cmd.data.description || 'No description', 85);
         const meta = [];
         if (cmd.ownerOnly) {
           meta.push('Bot Owner');
         } else if (Array.isArray(cmd.permissions) && cmd.permissions.length > 0) {
           meta.push(cmd.permissions.map(formatPermissionName).join(', '));
         }
-        if (cmd.cooldown) meta.push(`${cmd.cooldown}s cd`);
+        if (cmd.cooldown) meta.push(`${cmd.cooldown}s`);
         if (cmd.premium) meta.push('Premium');
         const ex = COMMAND_EXAMPLES[name];
-        const metaStr = meta.length ? ` • *${meta.join(' • ')}*` : '';
-        const exStr = ex ? `\n  ↳ \`${ex}\`` : '';
+        const metaStr = meta.length ? ` · *${meta.join(', ')}*` : '';
+        const exStr = ex ? `\n-# Example: \`${ex}\`` : '';
         return `**\`/${name}\`** — ${desc}${metaStr}${exStr}`;
       })
     : ['*No active commands registered in this category.*'];
 
   const description = truncateText(
-    `${cat.description}\n${BRAND_DIVIDER}\n${lines.join('\n')}`,
+    `${cat.description}\n\n${lines.join('\n')}`,
     4000
   );
 
   const embed = withBrandAuthor(
     baseEmbed(cat.color),
-    `RAVIX • ${cat.label.toUpperCase()}`,
+    `RAVIX · ${cat.label.toUpperCase()}`,
     avatarUrl
   )
-    .setTitle(`${catEmoji(cat)} ${cat.label} (${commands.length})`)
+    .setTitle(`${catEmoji(cat)} ${cat.label} · ${commands.length}`)
     .setDescription(description);
 
   if (avatarUrl) embed.setThumbnail(avatarUrl);
