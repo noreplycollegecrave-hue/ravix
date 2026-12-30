@@ -11,8 +11,8 @@ import { emojiService, formatEmoji } from '../../bot/emoji/services/emojiService
 import GuildEmoji from '../../database/models/GuildEmoji.js';
 
 describe('Phase 12 — Smart Emoji Engine & Automated Upload', () => {
-  it('verifies all 12 real generated GIF assets exist and pass Discord size/format limits', () => {
-    expect(EMOJI_ASSET_METADATA).toHaveLength(12);
+  it('verifies all 24 real generated GIF assets exist and pass Discord size/format limits', () => {
+    expect(EMOJI_ASSET_METADATA).toHaveLength(24);
     for (const meta of EMOJI_ASSET_METADATA) {
       const check = validateAssetPath(meta.file);
       expect(check.valid, `${meta.file}: ${check.reason}`).toBe(true);

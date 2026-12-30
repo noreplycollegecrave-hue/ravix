@@ -20,6 +20,19 @@ export const EMOJI_ASSET_METADATA = Object.freeze([
   { key: 'SHIELD', name: 'ravix_shield', file: 'assets/emojis/ravix_shield.gif', animated: true, fallback: EMOJIS.SHIELD },
   { key: 'CROWN', name: 'ravix_crown', file: 'assets/emojis/ravix_crown.gif', animated: true, fallback: EMOJIS.CROWN },
   { key: 'SIGNAL', name: 'ravix_signal', file: 'assets/emojis/ravix_signal.gif', animated: true, fallback: EMOJIS.SIGNAL },
+  // Batch 2
+  { key: 'FOX', name: 'ravix_fox', file: 'assets/emojis/ravix_fox.gif', animated: true, fallback: EMOJIS.FOX },
+  { key: 'STAR', name: 'ravix_star', file: 'assets/emojis/ravix_star.gif', animated: true, fallback: EMOJIS.STAR },
+  { key: 'SUCCESS', name: 'ravix_success', file: 'assets/emojis/ravix_success.gif', animated: true, fallback: EMOJIS.SUCCESS },
+  { key: 'ERROR', name: 'ravix_error', file: 'assets/emojis/ravix_error.gif', animated: true, fallback: EMOJIS.ERROR },
+  { key: 'TROPHY', name: 'ravix_trophy', file: 'assets/emojis/ravix_trophy.gif', animated: true, fallback: EMOJIS.TROPHY },
+  { key: 'FIRE', name: 'ravix_fire', file: 'assets/emojis/ravix_fire.gif', animated: true, fallback: EMOJIS.FIRE },
+  { key: 'GAME', name: 'ravix_game', file: 'assets/emojis/ravix_game.gif', animated: true, fallback: EMOJIS.GAME },
+  { key: 'CLOCK', name: 'ravix_clock', file: 'assets/emojis/ravix_clock.gif', animated: true, fallback: EMOJIS.CLOCK },
+  { key: 'GEAR', name: 'ravix_gear', file: 'assets/emojis/ravix_gear.gif', animated: true, fallback: EMOJIS.GEAR },
+  { key: 'HEART_GREEN', name: 'ravix_heart', file: 'assets/emojis/ravix_heart.gif', animated: true, fallback: EMOJIS.HEART_GREEN },
+  { key: 'GLOBE', name: 'ravix_globe', file: 'assets/emojis/ravix_globe.gif', animated: true, fallback: EMOJIS.GLOBE },
+  { key: 'LOCK', name: 'ravix_lock', file: 'assets/emojis/ravix_lock.gif', animated: true, fallback: EMOJIS.LOCK },
 ]);
 
 export function findAssetMetadata(nameOrKey) {
