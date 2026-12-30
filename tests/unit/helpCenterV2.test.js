@@ -39,7 +39,7 @@ describe('RAVIX — Minimal Premium Help Center', () => {
     expect(json.description).toContain('7 categories');
     expect(json.description).toContain('42ms');
     expect(json.footer.text).toBe('RAVIX • Play Together. Level Up Together.');
-    expect(json.fields).toHaveLength(3); // left col + right col + subtle creator line
+    expect(json.fields).toHaveLength(2); // left col + right col (creator credit auto-added by safeReply)
     expect(getVisibleCategories('123456789').some((c) => c.key === 'owner')).toBe(false);
 
     const ownerHome = buildHelpHomeEmbed(client, BOT_CREATOR_ID);

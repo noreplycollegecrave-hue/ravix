@@ -10,7 +10,6 @@ import {
 import {
   baseEmbed,
   BOT_CREATOR_ID,
-  BOT_CREATOR_SERVER,
   errorEmbed,
   withBrandAuthor,
 } from '../../utils/embeds.js';
@@ -244,12 +243,7 @@ export function buildHelpHomeEmbed(client, userId = null, env = process.env) {
     )
     .addFields(
       { name: '\u200b', value: leftCol || '\u200b', inline: true },
-      { name: '\u200b', value: rightCol || '\u200b', inline: true },
-      {
-        name: '\u200b',
-        value: `-# Crafted by <@${BOT_CREATOR_ID}> · [Support Server](${BOT_CREATOR_SERVER})`,
-        inline: false,
-      }
+      { name: '\u200b', value: rightCol || '\u200b', inline: true }
     );
 
   if (avatarUrl) embed.setThumbnail(avatarUrl);
