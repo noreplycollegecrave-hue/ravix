@@ -14,8 +14,6 @@ import { baseEmbed, BRAND_DIVIDER, errorEmbed, successEmbed, withBrandAuthor } f
 import { safeReply } from '../../utils/response.js';
 import { COLORS } from '../../../shared/constants/colors.js';
 
-const CHOICES = EMOJI_ASSET_METADATA.map((m) => ({ name: `${m.name} (${m.key})`, value: m.name }));
-
 export default {
   cooldown: 5,
   guildOnly: true,
@@ -24,6 +22,7 @@ export default {
     .setName('emoji')
     .setDescription('Manage RAVIX smart animated emojis (Admin only)')
     .setDefaultMemberPermissions(PermissionsBitField.Flags.Administrator)
+    .addSubcommand((sub) => sub.setName('list').setDescription('List all RAVIX registered emojis and upload status'))
     .addSubcommand((sub) => sub.setName('status').setDescription('Show guild emoji capacity and sync status'))
     .addSubcommand((sub) => sub.setName('missing').setDescription('List RAVIX animated GIFs not yet uploaded to this server'))
     .addSubcommand((sub) => sub.setName('sync').setDescription('Sync existing server emojis into RAVIX registry'))
@@ -31,14 +30,28 @@ export default {
       sub
         .setName('preview')
         .setDescription('Preview a generated animated emoji and optionally approve upload')
-        .addStringOption((opt) => opt.setName('name').setDescription('RAVIX emoji asset').setRequired(true).addChoices(...CHOICES))
+        .addStringOption((opt) =>
+          opt.setName('name').setDescription('RAVIX emoji asset name or key').setRequired(true).setAutocomplete(true)
+        )
     )
     .addSubcommand((sub) =>
       sub
         .setName('upload')
         .setDescription('Review and approve uploading a generated animated emoji')
-        .addStringOption((opt) => opt.setName('name').setDescription('RAVIX emoji asset').setRequired(true).addChoices(...CHOICES))
+        .addStringOption((opt) =>
+          opt.setName('name').setDescription('RAVIX emoji asset name or key').setRequired(true).setAutocomplete(true)
+        )
     ),
+
+  async autocomplete(interaction) {
+    const focused = String(interaction.options.getFocused() || '').toLowerCase();
+    const matches = EMOJI_ASSET_METADATA.filter(
+      (m) => m.name.toLowerCase().includes(focused) || m.key.toLowerCase().includes(focused)
+    )
+      .slice(0, 25)
+      .map((m) => ({ name: `${m.name} (${m.key})`, value: m.name }));
+    await interaction.respond(matches).catch(() => {});
+  },
 
   async execute(interaction) {
     if (!interaction.guild) {
@@ -52,6 +65,35 @@ export default {
     const guild = interaction.guild;
 
     await interaction.deferReply({ ephemeral: true });
+
+    if (sub === 'list') {
+      const fetched = await guild.emojis.fetch();
+      const byName = new Map([...fetched.values()].map((e) => [e.name.toLowerCase(), e]));
+      const lines = EMOJI_ASSET_METADATA.map((m) => {
+        const live = byName.get(m.name.toLowerCase());
+        if (live) {
+          const fmt = live.animated ? `<a:${live.name}:${live.id}>` : `<:${live.name}:${live.id}>`;
+          return `${fmt} \`${m.name}\` • \`${live.id}\` • ${live.animated ? 'Animated' : 'Static'} • ✅`;
+        }
+        return `${m.fallback} \`${m.name}\` • *not uploaded* • ⏳`;
+      });
+      const chunks = [];
+      let cur = '';
+      for (const line of lines) {
+        if ((cur + '\n' + line).length > 3800) {
+          chunks.push(cur);
+          cur = line;
+        } else {
+          cur = cur ? `${cur}\n${line}` : line;
+        }
+      }
+      if (cur) chunks.push(cur);
+      const uploadedCount = EMOJI_ASSET_METADATA.filter((m) => byName.has(m.name.toLowerCase())).length;
+      const embed = withBrandAuthor(baseEmbed(COLORS.PRIMARY), 'RAVIX • EMOJI LIST')
+        .setTitle(`🎨 RAVIX Emoji Registry (${uploadedCount}/${EMOJI_ASSET_METADATA.length} live)`)
+        .setDescription(`${BRAND_DIVIDER}\n${chunks[0] || 'No emojis registered.'}`);
+      return interaction.editReply({ embeds: [embed] });
+    }
 
     if (sub === 'status') {
       const fetched = await guild.emojis.fetch();
@@ -73,7 +115,7 @@ export default {
       const missing = await emojiService.findMissing(guild);
       if (missing.length === 0) {
         return interaction.editReply({
-          embeds: [successEmbed('All Synced', 'All 12 generated RAVIX animated emojis are already uploaded to this server!')],
+          embeds: [successEmbed('All Synced', `All ${EMOJI_ASSET_METADATA.length} generated RAVIX animated emojis are already uploaded to this server!`)],
         });
       }
       const lines = missing.map((m) => `• \`${m.name}\` *(key: \`${m.key}\`)* — fallback: ${m.fallback}`);
@@ -81,7 +123,7 @@ export default {
         embeds: [
           withBrandAuthor(baseEmbed(COLORS.WARNING), 'RAVIX • MISSING EMOJIS')
             .setTitle(`🧩 Missing RAVIX Emojis (${missing.length})`)
-            .setDescription(`Use \`/emoji upload name:<asset>\` to preview & approve upload.\n${BRAND_DIVIDER}\n${lines.join('\n')}`),
+            .setDescription(`Use \`/emoji upload name:<asset>\` to preview & approve upload.\n${BRAND_DIVIDER}\n${lines.join('\n').slice(0, 3600)}`),
         ],
       });
     }

@@ -6,18 +6,40 @@ import {
   getGuildEmojiCapacity,
 } from '../../bot/emoji/manager/emojiValidator.js';
 import { uploadGuildEmoji } from '../../bot/emoji/manager/emojiUploader.js';
-import { EMOJI_ASSET_METADATA } from '../../bot/emoji/registry/emojiMetadata.js';
+import { EMOJI_ASSET_METADATA, EMOJI_CORE_12, EMOJI_PACK_46 } from '../../bot/emoji/registry/emojiMetadata.js';
 import { emojiService, formatEmoji } from '../../bot/emoji/services/emojiService.js';
+import {
+  EMOJI_REGISTRY,
+  getEmoji,
+  getEmojiId,
+  getEmojiFormat,
+  getEmojiAsset,
+  isEmojiAvailable,
+} from '../../bot/ui/theme/emojis.js';
 import GuildEmoji from '../../database/models/GuildEmoji.js';
 
-describe('Phase 12 — Smart Emoji Engine & Automated Upload', () => {
-  it('verifies all 24 real generated GIF assets exist and pass Discord size/format limits', () => {
-    expect(EMOJI_ASSET_METADATA).toHaveLength(24);
+describe('Phase 12 — Smart Emoji Engine & Complete 46-Emoji Pack', () => {
+  it('verifies all 46 pack GIFs + 12 core GIFs exist and pass Discord size/format limits', () => {
+    expect(EMOJI_CORE_12).toHaveLength(12);
+    expect(EMOJI_PACK_46).toHaveLength(46);
+    expect(EMOJI_ASSET_METADATA).toHaveLength(58);
     for (const meta of EMOJI_ASSET_METADATA) {
       const check = validateAssetPath(meta.file);
       expect(check.valid, `${meta.file}: ${check.reason}`).toBe(true);
       expect(check.animated).toBe(true);
     }
+  });
+
+  it('exposes structured EMOJI_REGISTRY helpers with real uploaded IDs and safe fallbacks', () => {
+    expect(isEmojiAvailable('FOX')).toBe(true);
+    expect(getEmojiId('FOX')).toBe('1587674020172660952');
+    expect(getEmojiFormat('FOX')).toBe('<a:ravix_fox:1587674020172660952>');
+    expect(getEmoji('FOX')).toBe('<a:ravix_fox:1587674020172660952>');
+    expect(getEmojiAsset('FOX')).toBe('bot/emoji/assets/animated/fox.gif');
+    // Blocked due to Tier 0 cap -> falls back safely to Unicode
+    expect(isEmojiAvailable('HOURGLASS')).toBe(false);
+    expect(getEmoji('HOURGLASS')).toBe('⏳');
+    expect(Object.keys(EMOJI_REGISTRY).length).toBeGreaterThanOrEqual(50);
   });
 
   it('rejects path traversal, invalid extensions, and invalid emoji names', () => {

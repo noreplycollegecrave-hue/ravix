@@ -24,16 +24,21 @@ export function validateEmojiName(name) {
   return { valid: true };
 }
 
-export function validateAssetPath(filePath, allowedRoot = path.resolve(process.cwd(), 'assets/emojis')) {
+export const APPROVED_ASSET_ROOTS = [
+  path.resolve(process.cwd(), 'assets/emojis'),
+  path.resolve(process.cwd(), 'bot/emoji/assets'),
+];
+
+export function validateAssetPath(filePath, allowedRoot = null) {
   if (typeof filePath !== 'string' || !filePath.trim()) {
     return { valid: false, reason: 'Asset path is required.' };
   }
 
-  const resolvedRoot = path.resolve(allowedRoot);
+  const roots = allowedRoot ? [path.resolve(allowedRoot)] : APPROVED_ASSET_ROOTS;
   const resolvedPath = path.resolve(process.cwd(), filePath);
 
-  if (!resolvedPath.startsWith(resolvedRoot + path.sep)) {
-    return { valid: false, reason: 'Asset path is outside the approved assets/emojis directory.' };
+  if (!roots.some((root) => resolvedPath.startsWith(root + path.sep))) {
+    return { valid: false, reason: 'Asset path is outside the approved emoji asset directories.' };
   }
 
   const ext = path.extname(resolvedPath).toLowerCase();
