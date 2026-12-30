@@ -136,8 +136,8 @@ async function handleButton(interaction, client) {
   const { customId } = interaction;
 
   try {
-    // Centralized Help Center V2 navigation buttons
-    if (customId.startsWith('help_nav_')) {
+    // Centralized Help Center V2 navigation & quick-category buttons
+    if (customId.startsWith('help_nav_') || customId.startsWith('help_quick_')) {
       const { handleHelpInteraction } = await import('../commands/utility/help.js');
       await handleHelpInteraction(interaction, client);
       return;

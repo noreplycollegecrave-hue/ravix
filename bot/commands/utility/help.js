@@ -15,6 +15,8 @@ import {
 } from '../../utils/embeds.js';
 import {
   primaryButton,
+  successButton,
+  dangerButton,
   secondaryButton,
   brandLinksRow,
 } from '../../ui/components/buttons.js';
@@ -167,20 +169,11 @@ function catEmoji(cat) {
 /**
  * Builds the Help Center interactive rows:
  * 1) Category Select Menu
- * 2) Navigation Buttons: [Home] [Previous] [Next]
+ * 2) Quick Colored Buttons: [Gaming] [Economy] [Moderation] [Utility] (+ [Home] inside a category)
  * 3) Brand Link Buttons: [Invite RAVIX] [Dashboard] [Owner's Server]
  */
 export function buildHelpComponents(userId = null, currentCategory = null, env = process.env) {
   const visible = getVisibleCategories(userId, env);
-  const currentIdx = currentCategory ? visible.findIndex((c) => c.key === currentCategory) : -1;
-  const prevKey =
-    currentIdx > 0
-      ? visible[currentIdx - 1].key
-      : visible[visible.length - 1]?.key ?? 'utility';
-  const nextKey =
-    currentIdx >= 0 && currentIdx < visible.length - 1
-      ? visible[currentIdx + 1].key
-      : visible[0]?.key ?? 'utility';
 
   const selectMenu = new StringSelectMenuBuilder()
     .setCustomId('help_category_select')
@@ -195,26 +188,40 @@ export function buildHelpComponents(userId = null, currentCategory = null, env =
       }))
     );
 
-  const navRow = new ActionRowBuilder().addComponents(
+  const quickRow = new ActionRowBuilder().addComponents(
     primaryButton({
-      customId: 'help_nav_home',
-      label: 'Home',
-      emoji: getEmoji('FOX', '🦊'),
-      disabled: !currentCategory,
+      customId: 'help_quick_gaming',
+      label: 'Gaming',
+      emoji: getEmoji('GAME', '🎮'),
+    }),
+    successButton({
+      customId: 'help_quick_economy',
+      label: 'Economy',
+      emoji: getEmoji('GEM', '💎'),
+    }),
+    dangerButton({
+      customId: 'help_quick_moderation',
+      label: 'Moderation',
+      emoji: getEmoji('SHIELD', '🛡️'),
     }),
     secondaryButton({
-      customId: `help_nav_prev:${prevKey}`,
-      label: 'Previous',
-      emoji: '◀️',
-    }),
-    primaryButton({
-      customId: `help_nav_next:${nextKey}`,
-      label: 'Next',
-      emoji: '▶️',
+      customId: 'help_quick_utility',
+      label: 'Utility',
+      emoji: getEmoji('GEAR', '⚙️'),
     })
   );
 
-  return [new ActionRowBuilder().addComponents(selectMenu), navRow, brandLinksRow()];
+  if (currentCategory) {
+    quickRow.addComponents(
+      secondaryButton({
+        customId: 'help_nav_home',
+        label: 'Home',
+        emoji: getEmoji('FOX', '🦊'),
+      })
+    );
+  }
+
+  return [new ActionRowBuilder().addComponents(selectMenu), quickRow, brandLinksRow()];
 }
 
 /**
@@ -324,6 +331,21 @@ export async function handleHelpInteraction(interaction, client) {
     return interaction.update({
       embeds: [embed],
       components: buildHelpComponents(userId, selected),
+    }).catch(() => {});
+  }
+
+  if (interaction.isButton?.() && interaction.customId.startsWith('help_quick_')) {
+    const target = interaction.customId.replace('help_quick_', '');
+    const embed = buildCategoryEmbed(target, client, userId);
+    if (!embed) {
+      return interaction.reply({
+        embeds: [errorEmbed('Access Restricted', 'That category is unavailable or restricted.')],
+        ephemeral: true,
+      }).catch(() => {});
+    }
+    return interaction.update({
+      embeds: [embed],
+      components: buildHelpComponents(userId, target),
     }).catch(() => {});
   }
 

@@ -59,18 +59,22 @@ describe('RAVIX — Minimal Premium Help Center', () => {
     expect(buildCategoryEmbed('owner', client, BOT_CREATOR_ID)).not.toBeNull();
   });
 
-  it('renders Select Menu, Nav row (Home/Prev/Next), and Brand Links row (Invite/Dashboard/Owner)', () => {
-    const rows = buildHelpComponents('123456789', 'gaming');
-    expect(rows).toHaveLength(3);
-    expect(rows[0].toJSON().components[0].placeholder).toBe('Explore RAVIX commands...');
+  it('renders Select Menu, Quick Colored row (Gaming/Economy/Moderation/Utility + Home), and Brand Links row', () => {
+    const homeRows = buildHelpComponents('123456789', null);
+    expect(homeRows).toHaveLength(3);
+    expect(homeRows[0].toJSON().components[0].placeholder).toBe('Explore RAVIX commands...');
 
-    const nav = rows[1].toJSON().components;
-    expect(nav.map((b) => b.label)).toEqual(['Home', 'Previous', 'Next']);
-    expect(nav[0].style).toBe(ButtonStyle.Primary);
-    expect(nav[1].style).toBe(ButtonStyle.Secondary);
-    expect(nav[2].style).toBe(ButtonStyle.Primary);
+    const homeQuick = homeRows[1].toJSON().components;
+    expect(homeQuick.map((b) => b.label)).toEqual(['Gaming', 'Economy', 'Moderation', 'Utility']);
+    expect(homeQuick[0].style).toBe(ButtonStyle.Primary);
+    expect(homeQuick[1].style).toBe(ButtonStyle.Success);
+    expect(homeQuick[2].style).toBe(ButtonStyle.Danger);
+    expect(homeQuick[3].style).toBe(ButtonStyle.Secondary);
 
-    const links = rows[2].toJSON().components;
+    const catRows = buildHelpComponents('123456789', 'gaming');
+    expect(catRows[1].toJSON().components.map((b) => b.label)).toEqual(['Gaming', 'Economy', 'Moderation', 'Utility', 'Home']);
+
+    const links = homeRows[2].toJSON().components;
     expect(links.map((b) => b.label)).toEqual(['Invite RAVIX', 'Dashboard', "Owner's Server"]);
     expect(links.every((b) => b.style === ButtonStyle.Link)).toBe(true);
     expect(links[1].url).toBe('https://ravix-dashboard.vercel.app/');
