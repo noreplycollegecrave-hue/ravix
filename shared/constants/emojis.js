@@ -28,7 +28,7 @@ export const EMOJIS = {
   MEMORY: '💾',
   GLOBE: '🌐',
   BOT: '🤖',
-  ID: '🆔',
+  ID: '<a:vibrator:1505949879485075640>',
   TAG: '🏷️',
   DOCS: '📚',
   GEAR: '⚙️',
@@ -58,7 +58,7 @@ export const EMOJIS = {
 
   // Tic-Tac-Toe Board
   TTT_EMPTY: '⬜',
-  TTT_X: '❌',
+  TTT_X: '<a:scrimscross:1497983636769865808>',
   TTT_O: '⭕',
 
   // Economy
