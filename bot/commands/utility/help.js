@@ -17,9 +17,7 @@ import {
 import {
   primaryButton,
   secondaryButton,
-  linkButton,
-  BOT_INVITE_URL,
-  DASHBOARD_URL,
+  brandLinksRow,
 } from '../../ui/components/buttons.js';
 import { COLORS } from '../../../shared/constants/colors.js';
 import { EMOJIS, getEmoji } from '../../../shared/constants/emojis.js';
@@ -196,7 +194,7 @@ export function buildHelpComponents(userId = null, currentCategory = null, env =
       }))
     );
 
-  const actionRow = new ActionRowBuilder().addComponents(
+  const navRow = new ActionRowBuilder().addComponents(
     primaryButton({
       customId: 'help_nav_home',
       label: 'Home',
@@ -209,12 +207,10 @@ export function buildHelpComponents(userId = null, currentCategory = null, env =
     primaryButton({
       customId: `help_nav_next:${nextKey}`,
       label: 'Next',
-    }),
-    linkButton({ label: 'Invite RAVIX', url: BOT_INVITE_URL }),
-    linkButton({ label: 'Dashboard', url: DASHBOARD_URL })
+    })
   );
 
-  return [new ActionRowBuilder().addComponents(selectMenu), actionRow];
+  return [new ActionRowBuilder().addComponents(selectMenu), navRow, brandLinksRow()];
 }
 
 /**

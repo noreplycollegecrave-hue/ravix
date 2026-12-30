@@ -8,7 +8,7 @@ import { EMOJIS } from '../../shared/constants/emojis.js';
 
 export const BOT_INVITE_URL =
   'https://discord.com/api/oauth2/authorize?client_id=1587481707974758575&permissions=8&scope=bot%20applications.commands';
-export const DASHBOARD_URL = 'https://ravix-dashboard.vercel.app';
+export const DASHBOARD_URL = 'https://ravix-dashboard.vercel.app/';
 
 /**
  * Creates a styled interactive button (Primary/Success/Danger/Secondary).
