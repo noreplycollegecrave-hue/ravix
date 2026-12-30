@@ -23,6 +23,7 @@ const COMMAND_DETAILS = {
   utility: [
     '`/help` — Explore available commands',
     '`/ping` — Check WebSocket and API latency',
+    '`/uptime` — Check how long RAVIX has been online',
     '`/prefix` — View or customize server prefix *(Admin/Owner)*',
     '`/botinfo` — View bot statistics and versions',
     '`/serverinfo` — View current server card *(Server only)*',

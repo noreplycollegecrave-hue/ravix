@@ -4,6 +4,7 @@ import helpCommand from '../../bot/commands/utility/help.js';
 import botinfoCommand from '../../bot/commands/utility/botinfo.js';
 import serverinfoCommand from '../../bot/commands/utility/serverinfo.js';
 import userinfoCommand from '../../bot/commands/utility/userinfo.js';
+import uptimeCommand from '../../bot/commands/utility/uptime.js';
 import { createMockClient, createMockInteraction } from '../mocks/discord.js';
 
 describe('Utility Commands', () => {
@@ -60,5 +61,19 @@ describe('Utility Commands', () => {
     const embed = interaction.reply.mock.calls[0][0].embeds[0].toJSON();
     expect(embed.fields.some((f) => f.name.includes('User ID'))).toBe(true);
     expect(embed.fields.some((f) => f.name.includes('Roles'))).toBe(true);
+  });
+
+  it('/uptime executes and displays uptime, status, and memory fields', async () => {
+    const client = createMockClient();
+    const interaction = createMockInteraction({ commandName: 'uptime' });
+
+    await uptimeCommand.execute(interaction, client);
+
+    expect(interaction.reply).toHaveBeenCalledTimes(1);
+    const embed = interaction.reply.mock.calls[0][0].embeds[0].toJSON();
+    expect(embed.title).toContain('Uptime');
+    expect(embed.fields.some((f) => f.name.includes('Status'))).toBe(true);
+    expect(embed.fields.some((f) => f.name.includes('Started'))).toBe(true);
+    expect(embed.fields.some((f) => f.name.includes('Memory'))).toBe(true);
   });
 });
