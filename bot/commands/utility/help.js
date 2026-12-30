@@ -165,8 +165,10 @@ function catEmoji(cat) {
 }
 
 /**
- * Builds the minimalist select menu + single 5-button action row:
- * [Home] [Previous] [Next] [Invite RAVIX] [Dashboard]
+ * Builds the Help Center interactive rows:
+ * 1) Category Select Menu
+ * 2) Navigation Buttons: [Home] [Previous] [Next]
+ * 3) Brand Link Buttons: [Invite RAVIX] [Dashboard] [Owner's Server]
  */
 export function buildHelpComponents(userId = null, currentCategory = null, env = process.env) {
   const visible = getVisibleCategories(userId, env);
@@ -197,15 +199,18 @@ export function buildHelpComponents(userId = null, currentCategory = null, env =
     primaryButton({
       customId: 'help_nav_home',
       label: 'Home',
+      emoji: getEmoji('FOX', '🦊'),
       disabled: !currentCategory,
     }),
     secondaryButton({
       customId: `help_nav_prev:${prevKey}`,
       label: 'Previous',
+      emoji: '◀️',
     }),
     primaryButton({
       customId: `help_nav_next:${nextKey}`,
       label: 'Next',
+      emoji: '▶️',
     })
   );
 
