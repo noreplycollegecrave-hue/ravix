@@ -5,7 +5,7 @@
 import { ActionRowBuilder, ButtonBuilder, ButtonStyle, SlashCommandBuilder } from 'discord.js';
 import { getBotStatus } from '../../core/client.js';
 import { BAR_FRAMES, buildResponsiveBar, playEmbedAnimation } from '../../utils/animate.js';
-import { baseEmbed, BRAND_DIVIDER, withBrandAuthor } from '../../utils/embeds.js';
+import { baseEmbed, BRAND_DIVIDER, withBrandAuthor, withCreatorCredit } from '../../utils/embeds.js';
 import { discordTimestamp, formatDuration } from '../../utils/formatters.js';
 import { safeReply } from '../../utils/response.js';
 import { COLORS } from '../../../shared/constants/colors.js';
@@ -26,19 +26,21 @@ function buildUptimeEmbed(client) {
   const healthDot = status.bot.connected ? EMOJIS.ONLINE : EMOJIS.MODERATE;
   const color = status.bot.connected ? COLORS.SUCCESS : COLORS.WARNING;
 
-  return withBrandAuthor(baseEmbed(color), 'RAVIX • UPTIME', avatarUrl)
-    .setTitle(`${EMOJIS.CLOCK} Bot Uptime`)
-    .setDescription(
-      `${healthDot} Running smoothly for **${formatDuration(uptimeMs)}**\n` +
-        `\`${buildResponsiveBar(heapPct)}\` Heap **${heapPct}%**\n${BRAND_DIVIDER}`
-    )
-    .addFields(
-      { name: `${EMOJIS.ONLINE} Status`, value: status.bot.connected ? '`Online`' : `\`${status.bot.gatewayState}\``, inline: true },
-      { name: `${EMOJIS.SIGNAL} Gateway Ping`, value: `\`${pingText}\``, inline: true },
-      { name: `${EMOJIS.GLOBE} Servers`, value: `\`${status.bot.guildCount}\``, inline: true },
-      { name: `${EMOJIS.TIMER} Started`, value: `${discordTimestamp(startedAtMs, 'R')}\n${discordTimestamp(startedAtMs, 'f')}`, inline: true },
-      { name: `${EMOJIS.MEMORY} Memory (RSS)`, value: `\`${memMb} MB\``, inline: true }
-    );
+  return withCreatorCredit(
+    withBrandAuthor(baseEmbed(color), 'RAVIX • UPTIME', avatarUrl)
+      .setTitle(`${EMOJIS.CLOCK} Bot Uptime`)
+      .setDescription(
+        `${healthDot} Running smoothly for **${formatDuration(uptimeMs)}**\n` +
+          `\`${buildResponsiveBar(heapPct)}\` Heap **${heapPct}%**\n${BRAND_DIVIDER}`
+      )
+      .addFields(
+        { name: `${EMOJIS.ONLINE} Status`, value: status.bot.connected ? '`Online`' : `\`${status.bot.gatewayState}\``, inline: true },
+        { name: `${EMOJIS.SIGNAL} Gateway Ping`, value: `\`${pingText}\``, inline: true },
+        { name: `${EMOJIS.GLOBE} Servers`, value: `\`${status.bot.guildCount}\``, inline: true },
+        { name: `${EMOJIS.TIMER} Started`, value: `${discordTimestamp(startedAtMs, 'R')}\n${discordTimestamp(startedAtMs, 'f')}`, inline: true },
+        { name: `${EMOJIS.MEMORY} Memory (RSS)`, value: `\`${memMb} MB\``, inline: true }
+      )
+  );
 }
 
 function buildRefreshRow(disabled = false) {

@@ -5,7 +5,7 @@
 import { ActionRowBuilder, ButtonBuilder, ButtonStyle, SlashCommandBuilder } from 'discord.js';
 import { getBotStatus } from '../../core/client.js';
 import { BAR_FRAMES, buildResponsiveBar } from '../../utils/animate.js';
-import { baseEmbed, BRAND_DIVIDER, withBrandAuthor } from '../../utils/embeds.js';
+import { baseEmbed, BRAND_DIVIDER, withBrandAuthor, withCreatorCredit } from '../../utils/embeds.js';
 import { COLORS } from '../../../shared/constants/colors.js';
 import { EMOJIS } from '../../../shared/constants/emojis.js';
 import { safeReply } from '../../utils/response.js';
@@ -23,25 +23,27 @@ function buildPongEmbed(client, apiLatency) {
   const badge = getPingBadge(wsPing);
   const wsDisplay = wsPing !== null ? `${wsPing}ms` : 'Warming up…';
 
-  return withBrandAuthor(
-    baseEmbed(badge.color),
-    'RAVIX • NETWORK STATUS',
-    client?.user?.displayAvatarURL?.({ size: 64 }) ?? null
-  )
-    .setTitle(`${EMOJIS.PING} Pong!`)
-    .setDescription(
-      `${badge.dot} Connection: **${badge.label}**\n` +
-        `\`${buildResponsiveBar(badge.score)}\` Signal **${badge.score}%**\n${BRAND_DIVIDER}`
+  return withCreatorCredit(
+    withBrandAuthor(
+      baseEmbed(badge.color),
+      'RAVIX • NETWORK STATUS',
+      client?.user?.displayAvatarURL?.({ size: 64 }) ?? null
     )
-    .addFields(
-      { name: `${EMOJIS.SIGNAL} Gateway Ping`, value: `\`${wsDisplay}\``, inline: true },
-      { name: `${EMOJIS.BOLT} API Round-Trip`, value: `\`${apiLatency}ms\``, inline: true },
-      {
-        name: `${EMOJIS.HEART_GREEN} Status`,
-        value: status.bot.connected ? '`Online`' : `\`${status.bot.gatewayState}\``,
-        inline: true,
-      }
-    );
+      .setTitle(`${EMOJIS.PING} Pong!`)
+      .setDescription(
+        `${badge.dot} Connection: **${badge.label}**\n` +
+          `\`${buildResponsiveBar(badge.score)}\` Signal **${badge.score}%**\n${BRAND_DIVIDER}`
+      )
+      .addFields(
+        { name: `${EMOJIS.SIGNAL} Gateway Ping`, value: `\`${wsDisplay}\``, inline: true },
+        { name: `${EMOJIS.BOLT} API Round-Trip`, value: `\`${apiLatency}ms\``, inline: true },
+        {
+          name: `${EMOJIS.HEART_GREEN} Status`,
+          value: status.bot.connected ? '`Online`' : `\`${status.bot.gatewayState}\``,
+          inline: true,
+        }
+      )
+  );
 }
 
 function buildRefreshRow(disabled = false) {

@@ -7,10 +7,13 @@ import { COLORS } from '../../shared/constants/colors.js';
 import { EMOJIS } from '../../shared/constants/emojis.js';
 import { formatDuration } from './formatters.js';
 
+export const BOT_CREATOR_ID = '1193141979375210546';
 export const BRAND_FOOTER = 'RAVIX • Play Together. Level Up Together.';
 export const BRAND_AUTHOR = 'RAVIX';
 // Kept compact (20 chars) so dividers never wrap awkwardly on mobile Discord
 export const BRAND_DIVIDER = '━━━━━━━━━━━━━━━━━━━━';
+// Clickable creator mention (Discord does NOT render <@id> inside footer.text)
+export const CREATOR_CREDIT = `-# ${EMOJIS.FOX} Crafted by <@${BOT_CREATOR_ID}>`;
 
 /**
  * Helper to add a clean Cyber Fox author header when a client user is available.
@@ -21,7 +24,14 @@ export function withBrandAuthor(embed, label = BRAND_AUTHOR, iconURL = null) {
 }
 
 /**
- * Creates a standardized base RAVIX embed with unified branding.
+ * Appends a subtle clickable creator mention above the embed footer.
+ */
+export function withCreatorCredit(embed) {
+  return embed.addFields({ name: '\u200b', value: CREATOR_CREDIT, inline: false });
+}
+
+/**
+ * Creates a standardized base RAVIX embed with unified branding & creator credit.
  */
 export function baseEmbed(color = COLORS.INFO) {
   return new EmbedBuilder()

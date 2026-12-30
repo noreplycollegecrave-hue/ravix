@@ -3,11 +3,27 @@
 // ============================================================
 
 import { MessageFlags } from 'discord.js';
-import { errorEmbed, infoEmbed, successEmbed, warnEmbed } from './embeds.js';
+import { CREATOR_CREDIT, errorEmbed, infoEmbed, successEmbed, warnEmbed } from './embeds.js';
 import logger from './logger.js';
+
+function appendCreatorCredit(embeds) {
+  if (!Array.isArray(embeds) || embeds.length === 0) return embeds;
+  const last = embeds[embeds.length - 1];
+  if (!last?.data || typeof last.addFields !== 'function') return embeds;
+  const fields = last.data.fields ?? [];
+  const alreadyHas = fields.some((f) => typeof f.value === 'string' && f.value.includes(CREATOR_CREDIT));
+  if (!alreadyHas && fields.length < 25) {
+    last.addFields({ name: '\u200b', value: CREATOR_CREDIT, inline: false });
+  }
+  return embeds;
+}
 
 function normalizeOptions(payload, ephemeral = false) {
   const options = typeof payload === 'string' ? { content: payload } : { ...payload };
+
+  if (options.embeds) {
+    appendCreatorCredit(options.embeds);
+  }
 
   if (ephemeral) {
     options.flags = (options.flags ?? 0) | MessageFlags.Ephemeral;
