@@ -4,7 +4,7 @@ import {
   ButtonBuilder,
   ButtonStyle,
 } from 'discord.js';
-import { COLORS, GAMES } from '../../../shared/constants/index.js';
+import { COLORS, GAMES, EMOJIS, getStickerArray } from '../../../shared/constants/index.js';
 import { recordGameResult } from '../../services/playerService.js';
 import { awardCoins } from '../../services/economyService.js';
 import { getGuildSettings } from '../../services/guildService.js';
@@ -13,8 +13,8 @@ import { sendError } from '../../utils/response.js';
 import GameHistory from '../../../database/models/GameHistory.js';
 import GameSession from '../../../database/models/GameSession.js';
 
-const EMPTY = '⬜';
-const MARKS = { X: '❌', O: '⭕' };
+const EMPTY = EMOJIS.TTT_EMPTY;
+const MARKS = { X: EMOJIS.TTT_X, O: EMOJIS.TTT_O };
 const WIN_COMBOS = [
   [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
   [0, 3, 6], [1, 4, 7], [2, 5, 8], // cols
@@ -148,17 +148,20 @@ export default {
       const { win: coinWin = 25, draw: coinDraw = 10 } = settings.gaming?.coinRewards || {};
 
       const statusText = winnerMark === 'draw'
-        ? `🤝 **It's a Draw!** (+${coinDraw} coins)`
+        ? `${EMOJIS.HANDSHAKE} **It's a Draw!** (+${coinDraw} coins)`
         : winnerMark === 'X'
-          ? `🎉 <@${user.id}> (${MARKS.X}) **wins!** (+${coinWin} coins)`
+          ? `${EMOJIS.PARTY} <@${user.id}> (${MARKS.X}) **wins!** (+${coinWin} coins)`
           : vsBot
-            ? `🤖 **RAVIX Bot** (${MARKS.O}) **wins!** GG!`
-            : `🎉 <@${opponent.id}> (${MARKS.O}) **wins!** (+${coinWin} coins)`;
+            ? `${EMOJIS.BOT} **RAVIX Bot** (${MARKS.O}) **wins!** GG!`
+            : `${EMOJIS.PARTY} <@${opponent.id}> (${MARKS.O}) **wins!** (+${coinWin} coins)`;
+
+      const stickerIds = winnerMark === 'draw' ? getStickerArray('DRAW') : getStickerArray('VICTORY');
 
       // Update Discord UI IMMEDIATELY so we never exceed Discord's 3-second interaction timeout
       await btnInteraction.update({
         embeds: [getEmbed(null, statusText)],
         components: buildBoardWithId(board, true),
+        ...(stickerIds.length ? { stickers: stickerIds } : {}),
       });
 
       client.activeGames?.delete(sessionId);

@@ -97,3 +97,5 @@ export const AUTOMOD = {
   DUPLICATE_WINDOW_MS: 10_000,
   DUPLICATE_MAX: 3,
 };
+
+export { EMOJIS, MEDAL_EMOJIS, STICKERS, getEmoji, getStickerArray } from './emojis.js';

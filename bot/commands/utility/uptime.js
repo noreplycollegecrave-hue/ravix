@@ -9,6 +9,7 @@ import { baseEmbed, BRAND_DIVIDER, withBrandAuthor } from '../../utils/embeds.js
 import { discordTimestamp, formatDuration } from '../../utils/formatters.js';
 import { safeReply } from '../../utils/response.js';
 import { COLORS } from '../../../shared/constants/colors.js';
+import { EMOJIS } from '../../../shared/constants/emojis.js';
 
 function buildUptimeEmbed(client) {
   const status = getBotStatus(client);
@@ -22,21 +23,21 @@ function buildUptimeEmbed(client) {
   );
   const avatarUrl = client?.user?.displayAvatarURL?.({ size: 64 }) ?? null;
 
-  const healthDot = status.bot.connected ? '🟢' : '🟡';
+  const healthDot = status.bot.connected ? EMOJIS.ONLINE : EMOJIS.MODERATE;
   const color = status.bot.connected ? COLORS.SUCCESS : COLORS.WARNING;
 
   return withBrandAuthor(baseEmbed(color), 'RAVIX • UPTIME', avatarUrl)
-    .setTitle('⏱️ Bot Uptime')
+    .setTitle(`${EMOJIS.CLOCK} Bot Uptime`)
     .setDescription(
       `${healthDot} Running smoothly for **${formatDuration(uptimeMs)}**\n` +
         `\`${buildResponsiveBar(heapPct)}\` Heap **${heapPct}%**\n${BRAND_DIVIDER}`
     )
     .addFields(
-      { name: '🟢 Status', value: status.bot.connected ? '`Online`' : `\`${status.bot.gatewayState}\``, inline: true },
-      { name: '📡 Gateway Ping', value: `\`${pingText}\``, inline: true },
-      { name: '🌐 Servers', value: `\`${status.bot.guildCount}\``, inline: true },
-      { name: '🕒 Started', value: `${discordTimestamp(startedAtMs, 'R')}\n${discordTimestamp(startedAtMs, 'f')}`, inline: true },
-      { name: '💾 Memory (RSS)', value: `\`${memMb} MB\``, inline: true }
+      { name: `${EMOJIS.ONLINE} Status`, value: status.bot.connected ? '`Online`' : `\`${status.bot.gatewayState}\``, inline: true },
+      { name: `${EMOJIS.SIGNAL} Gateway Ping`, value: `\`${pingText}\``, inline: true },
+      { name: `${EMOJIS.GLOBE} Servers`, value: `\`${status.bot.guildCount}\``, inline: true },
+      { name: `${EMOJIS.TIMER} Started`, value: `${discordTimestamp(startedAtMs, 'R')}\n${discordTimestamp(startedAtMs, 'f')}`, inline: true },
+      { name: `${EMOJIS.MEMORY} Memory (RSS)`, value: `\`${memMb} MB\``, inline: true }
     );
 }
 
@@ -45,7 +46,7 @@ function buildRefreshRow(disabled = false) {
     new ButtonBuilder()
       .setCustomId('uptime_refresh')
       .setLabel('Refresh')
-      .setEmoji('🔄')
+      .setEmoji(EMOJIS.REFRESH)
       .setStyle(ButtonStyle.Secondary)
       .setDisabled(disabled)
   );

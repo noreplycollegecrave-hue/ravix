@@ -4,6 +4,7 @@
 
 import { EmbedBuilder } from 'discord.js';
 import { COLORS } from '../../shared/constants/colors.js';
+import { EMOJIS } from '../../shared/constants/emojis.js';
 import { formatDuration } from './formatters.js';
 
 export const BRAND_FOOTER = 'RAVIX • Play Together. Level Up Together.';
@@ -34,7 +35,7 @@ export function baseEmbed(color = COLORS.INFO) {
  */
 export function successEmbed(title, description) {
   const embed = withBrandAuthor(baseEmbed(COLORS.SUCCESS), 'RAVIX • SUCCESS')
-    .setTitle(`✦ ${title}`);
+    .setTitle(`${EMOJIS.SUCCESS} ${title}`);
   if (description) embed.setDescription(description);
   return embed;
 }
@@ -44,7 +45,7 @@ export function successEmbed(title, description) {
  */
 export function infoEmbed(title, description) {
   const embed = withBrandAuthor(baseEmbed(COLORS.INFO), 'RAVIX • INFO')
-    .setTitle(`🦊 ${title}`);
+    .setTitle(`${EMOJIS.FOX} ${title}`);
   if (description) embed.setDescription(description);
   return embed;
 }
@@ -54,7 +55,7 @@ export function infoEmbed(title, description) {
  */
 export function warnEmbed(title, description) {
   const embed = withBrandAuthor(baseEmbed(COLORS.WARNING), 'RAVIX • NOTICE')
-    .setTitle(`⚠ ${title}`);
+    .setTitle(`${EMOJIS.WARNING} ${title}`);
   if (description) embed.setDescription(description);
   return embed;
 }
@@ -64,7 +65,7 @@ export function warnEmbed(title, description) {
  */
 export function errorEmbed(title, description) {
   const embed = withBrandAuthor(baseEmbed(COLORS.ERROR), 'RAVIX • ERROR')
-    .setTitle(`✖ ${title}`);
+    .setTitle(`${EMOJIS.ERROR} ${title}`);
   if (description) embed.setDescription(description);
   return embed;
 }
@@ -74,7 +75,7 @@ export function errorEmbed(title, description) {
  */
 export function gameEmbed(title, description) {
   const embed = withBrandAuthor(baseEmbed(COLORS.PRIMARY), 'RAVIX • GAMING')
-    .setTitle(`🎮 ${title}`);
+    .setTitle(`${EMOJIS.GAME} ${title}`);
   if (description) embed.setDescription(description);
   return embed;
 }
@@ -84,7 +85,7 @@ export function gameEmbed(title, description) {
  */
 export function economyEmbed(title, description) {
   const embed = withBrandAuthor(baseEmbed(COLORS.PINK), 'RAVIX • ECONOMY')
-    .setTitle(`💎 ${title}`);
+    .setTitle(`${EMOJIS.GEM} ${title}`);
   if (description) embed.setDescription(description);
   return embed;
 }
@@ -94,7 +95,7 @@ export function economyEmbed(title, description) {
  */
 export function modEmbed(action, target, moderator, reason, duration = null) {
   const embed = withBrandAuthor(baseEmbed(COLORS.WARNING), 'RAVIX • MODERATION')
-    .setTitle(`🛡️ ${action}`)
+    .setTitle(`${EMOJIS.SHIELD} ${action}`)
     .setDescription(`**Case logged** in server moderation history.\n${BRAND_DIVIDER}`)
     .addFields(
       { name: 'Member', value: `<@${target.id}>\n\`${target.tag ?? target.id}\``, inline: true },
@@ -114,7 +115,7 @@ export function modEmbed(action, target, moderator, reason, duration = null) {
  */
 export function levelUpEmbed(user, newLevel, xp) {
   return withBrandAuthor(baseEmbed(COLORS.LAVENDER), 'RAVIX • LEVEL UP')
-    .setTitle('✨ Level Up!')
+    .setTitle(`${EMOJIS.SPARKLES} Level Up!`)
     .setDescription(
       `GG ${user}! You just reached **Level ${newLevel}**!\n${BRAND_DIVIDER}`
     )

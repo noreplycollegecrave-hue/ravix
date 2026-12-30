@@ -1,0 +1,110 @@
+// ============================================================
+// RAVIX — Centralized Emoji & Sticker Registry
+// ============================================================
+// Swap any emoji here with a Unicode emoji or a custom Discord
+// emoji (`<:name:id>` / `<a:name:id>`) to update it everywhere.
+
+export const EMOJIS = {
+  // Brand & Core
+  FOX: '🦊',
+  SPARKLES: '✨',
+  STAR: '⭐',
+  SUCCESS: '✦',
+  ERROR: '✖',
+  WARNING: '⚠',
+  REFRESH: '🔄',
+  ONLINE: '🟢',
+  MODERATE: '🟡',
+  HIGH: '🔴',
+  UNKNOWN: '⚪',
+  HEART_GREEN: '💚',
+
+  // Utility & System
+  PING: '🏓',
+  SIGNAL: '📡',
+  BOLT: '⚡',
+  CLOCK: '⏱️',
+  TIMER: '🕒',
+  MEMORY: '💾',
+  GLOBE: '🌐',
+  BOT: '🤖',
+  ID: '🆔',
+  TAG: '🏷️',
+  DOCS: '📚',
+  GEAR: '⚙️',
+  SERVER: '🏰',
+  CROWN: '👑',
+  CALENDAR: '📅',
+  USERS: '👥',
+  CHAT: '💬',
+  ROLES: '🎭',
+  USER: '👤',
+  JOIN: '📥',
+
+  // Gaming & Arena
+  GAME: '🎮',
+  TROPHY: '🏆',
+  MEDAL_1: '🥇',
+  MEDAL_2: '🥈',
+  MEDAL_3: '🥉',
+  MEDAL_HONOR: '🏅',
+  FIRE: '🔥',
+  CHART: '📊',
+  TREND_UP: '📈',
+  TREND_DOWN: '📉',
+  SWORDS: '⚔️',
+  HANDSHAKE: '🤝',
+  PARTY: '🎉',
+
+  // Tic-Tac-Toe Board
+  TTT_EMPTY: '⬜',
+  TTT_X: '❌',
+  TTT_O: '⭕',
+
+  // Economy
+  GEM: '💎',
+  COIN: '🪙',
+  MONEY: '💰',
+  BANK: '🏦',
+
+  // Moderation & Community
+  SHIELD: '🛡️',
+  LOCK: '🔐',
+  WAVE: '👋',
+  IDEA: '💡',
+  UPVOTE: '👍',
+  DOWNVOTE: '👎',
+  HOURGLASS: '⏳',
+};
+
+export const MEDAL_EMOJIS = [EMOJIS.MEDAL_1, EMOJIS.MEDAL_2, EMOJIS.MEDAL_3];
+
+/**
+ * Custom Discord Sticker IDs (optional).
+ * Upload stickers in your Discord server, paste their ID strings below,
+ * and pass `stickers: [STICKERS.WELCOME].filter(Boolean)` in messages.
+ */
+export const STICKERS = {
+  WELCOME: null,
+  GOODBYE: null,
+  LEVEL_UP: null,
+  VICTORY: null,
+  DRAW: null,
+  GIVEAWAY: null,
+  TICKET: null,
+};
+
+/**
+ * Returns an emoji by key with a safe fallback string.
+ */
+export function getEmoji(key, fallback = '') {
+  return EMOJIS[key] ?? fallback;
+}
+
+/**
+ * Returns an array containing the sticker ID if configured, otherwise [].
+ */
+export function getStickerArray(key) {
+  const id = STICKERS[key];
+  return id ? [String(id)] : [];
+}

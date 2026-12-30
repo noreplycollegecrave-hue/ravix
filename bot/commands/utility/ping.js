@@ -7,13 +7,14 @@ import { getBotStatus } from '../../core/client.js';
 import { BAR_FRAMES, buildResponsiveBar } from '../../utils/animate.js';
 import { baseEmbed, BRAND_DIVIDER, withBrandAuthor } from '../../utils/embeds.js';
 import { COLORS } from '../../../shared/constants/colors.js';
+import { EMOJIS } from '../../../shared/constants/emojis.js';
 import { safeReply } from '../../utils/response.js';
 
 function getPingBadge(ms) {
-  if (ms === null || ms === undefined) return { label: 'Warming up…', color: COLORS.WARNING, dot: '🟡', score: 50 };
-  if (ms <= 150) return { label: 'Optimal', color: COLORS.SUCCESS, dot: '🟢', score: 100 };
-  if (ms <= 300) return { label: 'Moderate', color: COLORS.WARNING, dot: '🟡', score: 65 };
-  return { label: 'High', color: COLORS.ERROR, dot: '🔴', score: 30 };
+  if (ms === null || ms === undefined) return { label: 'Warming up…', color: COLORS.WARNING, dot: EMOJIS.MODERATE, score: 50 };
+  if (ms <= 150) return { label: 'Optimal', color: COLORS.SUCCESS, dot: EMOJIS.ONLINE, score: 100 };
+  if (ms <= 300) return { label: 'Moderate', color: COLORS.WARNING, dot: EMOJIS.MODERATE, score: 65 };
+  return { label: 'High', color: COLORS.ERROR, dot: EMOJIS.HIGH, score: 30 };
 }
 
 function buildPongEmbed(client, apiLatency) {
@@ -27,16 +28,16 @@ function buildPongEmbed(client, apiLatency) {
     'RAVIX • NETWORK STATUS',
     client?.user?.displayAvatarURL?.({ size: 64 }) ?? null
   )
-    .setTitle('🏓 Pong!')
+    .setTitle(`${EMOJIS.PING} Pong!`)
     .setDescription(
       `${badge.dot} Connection: **${badge.label}**\n` +
         `\`${buildResponsiveBar(badge.score)}\` Signal **${badge.score}%**\n${BRAND_DIVIDER}`
     )
     .addFields(
-      { name: '📡 Gateway Ping', value: `\`${wsDisplay}\``, inline: true },
-      { name: '⚡ API Round-Trip', value: `\`${apiLatency}ms\``, inline: true },
+      { name: `${EMOJIS.SIGNAL} Gateway Ping`, value: `\`${wsDisplay}\``, inline: true },
+      { name: `${EMOJIS.BOLT} API Round-Trip`, value: `\`${apiLatency}ms\``, inline: true },
       {
-        name: '💚 Status',
+        name: `${EMOJIS.HEART_GREEN} Status`,
         value: status.bot.connected ? '`Online`' : `\`${status.bot.gatewayState}\``,
         inline: true,
       }
@@ -48,7 +49,7 @@ function buildRefreshRow(disabled = false) {
     new ButtonBuilder()
       .setCustomId('ping_refresh')
       .setLabel('Re-Ping')
-      .setEmoji('🔄')
+      .setEmoji(EMOJIS.REFRESH)
       .setStyle(ButtonStyle.Secondary)
       .setDisabled(disabled)
   );

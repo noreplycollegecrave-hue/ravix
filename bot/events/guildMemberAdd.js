@@ -1,5 +1,5 @@
 import { getGuildSettings } from '../services/guildService.js';
-import { COLORS } from '../../shared/constants/index.js';
+import { COLORS, EMOJIS, getStickerArray } from '../../shared/constants/index.js';
 import { baseEmbed, BRAND_DIVIDER, withBrandAuthor } from '../utils/embeds.js';
 import ActivityLog from '../../database/models/ActivityLog.js';
 import logger from '../utils/logger.js';
@@ -45,7 +45,7 @@ export default {
         if (settings.welcomeEmbed) {
           const avatarUrl = user.displayAvatarURL({ size: 256 });
           const embed = withBrandAuthor(baseEmbed(COLORS.PRIMARY), `WELCOME TO ${guild.name.toUpperCase()}`, guild.iconURL?.({ size: 64 }) ?? null)
-            .setTitle(`✨ Welcome, ${user.username}!`)
+            .setTitle(`${EMOJIS.SPARKLES} Welcome, ${user.username}!`)
             .setDescription(`${message}\n${BRAND_DIVIDER}`)
             .setThumbnail(avatarUrl)
             .addFields(
@@ -53,7 +53,8 @@ export default {
               { name: 'Account Created', value: `<t:${Math.floor(user.createdTimestamp / 1000)}:R>`, inline: true }
             );
 
-          await channel.send({ embeds: [embed] });
+          const stickers = getStickerArray('WELCOME');
+          await channel.send({ embeds: [embed], ...(stickers.length ? { stickers } : {}) });
         } else {
           await channel.send(message);
         }
