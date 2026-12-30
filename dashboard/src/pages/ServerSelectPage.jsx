@@ -32,7 +32,7 @@ export default function ServerSelectPage() {
         </div>
         {user && (
           <div className="flex items-center gap-3">
-            <img src={user.avatar} className="w-8 h-8 rounded-full" alt="" />
+            <img src={user.avatar} className="w-8 h-8 rounded-full object-cover" alt={`${user.username} avatar`} />
             <span className="text-sm text-text-primary hidden sm:block">{user.username}</span>
             <button onClick={logout} className="text-xs text-text-muted hover:text-error transition-colors">
               Sign Out
@@ -72,7 +72,7 @@ export default function ServerSelectPage() {
                   className="card-hover flex items-center gap-4 p-4 text-left"
                 >
                   {guild.icon ? (
-                    <img src={guild.icon} className="w-12 h-12 rounded-xl" alt="" />
+                    <img src={guild.icon} className="w-12 h-12 rounded-xl object-cover" alt={`${guild.name} server icon`} />
                   ) : (
                     <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-xl font-bold text-primary">
                       {guild.name[0]}
@@ -108,7 +108,7 @@ export default function ServerSelectPage() {
                   className="card flex items-center gap-4 p-4 opacity-60 hover:opacity-100 transition-opacity hover:border-primary/30"
                 >
                   {guild.icon ? (
-                    <img src={guild.icon} className="w-12 h-12 rounded-xl grayscale" alt="" />
+                    <img src={guild.icon} className="w-12 h-12 rounded-xl object-cover grayscale" alt={`${guild.name} server icon`} />
                   ) : (
                     <div className="w-12 h-12 rounded-xl bg-surface flex items-center justify-center text-xl font-bold text-text-muted">
                       {guild.name[0]}
