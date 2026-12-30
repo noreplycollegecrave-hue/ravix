@@ -8,12 +8,13 @@ import { EMOJIS } from '../../shared/constants/emojis.js';
 import { formatDuration } from './formatters.js';
 
 export const BOT_CREATOR_ID = '1193141979375210546';
+export const BOT_CREATOR_SERVER = 'https://discord.gg/7fVgDJy2FU';
 export const BRAND_FOOTER = 'RAVIX • Play Together. Level Up Together.';
 export const BRAND_AUTHOR = 'RAVIX';
 // Kept compact (20 chars) so dividers never wrap awkwardly on mobile Discord
 export const BRAND_DIVIDER = '━━━━━━━━━━━━━━━━━━━━';
-// Clickable creator mention (Discord does NOT render <@id> inside footer.text)
-export const CREATOR_CREDIT = `-# ${EMOJIS.FOX} Crafted by <@${BOT_CREATOR_ID}>`;
+// Clickable creator mention + owner server link (Discord does NOT render <@id> or links inside footer.text)
+export const CREATOR_CREDIT = `-# ${EMOJIS.FOX} Crafted by <@${BOT_CREATOR_ID}> • [Owner's Server](${BOT_CREATOR_SERVER})`;
 
 /**
  * Helper to add a clean Cyber Fox author header when a client user is available.
