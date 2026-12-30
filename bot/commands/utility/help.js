@@ -4,6 +4,7 @@
 
 import { SlashCommandBuilder, ActionRowBuilder, StringSelectMenuBuilder } from 'discord.js';
 import { baseEmbed, BRAND_DIVIDER, errorEmbed, withBrandAuthor } from '../../utils/embeds.js';
+import { brandLinksRow } from '../../utils/buttons.js';
 import { COLORS } from '../../../shared/constants/colors.js';
 import { formatPermissionName } from '../../../shared/constants/permissions.js';
 import { safeReply } from '../../utils/response.js';
@@ -187,6 +188,6 @@ export default {
       );
 
     const row = new ActionRowBuilder().addComponents(selectMenu);
-    await safeReply(interaction, { embeds: [mainEmbed], components: [row] }, { ephemeral: true });
+    await safeReply(interaction, { embeds: [mainEmbed], components: [row, brandLinksRow()] }, { ephemeral: true });
   },
 };

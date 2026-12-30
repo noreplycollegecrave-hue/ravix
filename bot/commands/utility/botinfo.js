@@ -5,6 +5,7 @@
 import { SlashCommandBuilder, version as djsVersion } from 'discord.js';
 import { getBotStatus } from '../../core/client.js';
 import { baseEmbed, BRAND_DIVIDER, withBrandAuthor } from '../../utils/embeds.js';
+import { brandLinksRow } from '../../utils/buttons.js';
 import { formatDuration } from '../../utils/formatters.js';
 import { safeReply } from '../../utils/response.js';
 import { COLORS } from '../../../shared/constants/colors.js';
@@ -40,6 +41,6 @@ export default {
         { name: '🏷️ RAVIX', value: `\`v${BOT_VERSION}\``, inline: true }
       );
 
-    await safeReply(interaction, { embeds: [embed] });
+    await safeReply(interaction, { embeds: [embed], components: [brandLinksRow()] });
   },
 };

@@ -2,10 +2,11 @@
 // RAVIX — /uptime (Animated + Live Interactive Refresh)
 // ============================================================
 
-import { ActionRowBuilder, ButtonBuilder, ButtonStyle, SlashCommandBuilder } from 'discord.js';
+import { ActionRowBuilder, ButtonStyle, SlashCommandBuilder } from 'discord.js';
 import { getBotStatus } from '../../core/client.js';
 import { BAR_FRAMES, buildResponsiveBar, playEmbedAnimation } from '../../utils/animate.js';
-import { baseEmbed, BRAND_DIVIDER, withBrandAuthor, withCreatorCredit } from '../../utils/embeds.js';
+import { actionButton, DASHBOARD_URL, linkButton } from '../../utils/buttons.js';
+import { baseEmbed, BOT_CREATOR_SERVER, BRAND_DIVIDER, withBrandAuthor, withCreatorCredit } from '../../utils/embeds.js';
 import { discordTimestamp, formatDuration } from '../../utils/formatters.js';
 import { safeReply } from '../../utils/response.js';
 import { COLORS } from '../../../shared/constants/colors.js';
@@ -45,12 +46,15 @@ function buildUptimeEmbed(client) {
 
 function buildRefreshRow(disabled = false) {
   return new ActionRowBuilder().addComponents(
-    new ButtonBuilder()
-      .setCustomId('uptime_refresh')
-      .setLabel('Refresh')
-      .setEmoji(EMOJIS.REFRESH)
-      .setStyle(ButtonStyle.Secondary)
-      .setDisabled(disabled)
+    actionButton({
+      customId: 'uptime_refresh',
+      label: 'Refresh',
+      style: ButtonStyle.Success,
+      emoji: EMOJIS.REFRESH,
+      disabled,
+    }),
+    linkButton({ label: 'Dashboard', url: DASHBOARD_URL, emoji: EMOJIS.GLOBE }),
+    linkButton({ label: "Owner's Server", url: BOT_CREATOR_SERVER, emoji: EMOJIS.FOX })
   );
 }
 

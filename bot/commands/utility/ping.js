@@ -2,10 +2,11 @@
 // RAVIX — /ping (Animated + Live Interactive Refresh)
 // ============================================================
 
-import { ActionRowBuilder, ButtonBuilder, ButtonStyle, SlashCommandBuilder } from 'discord.js';
+import { ActionRowBuilder, ButtonStyle, SlashCommandBuilder } from 'discord.js';
 import { getBotStatus } from '../../core/client.js';
 import { BAR_FRAMES, buildResponsiveBar } from '../../utils/animate.js';
-import { baseEmbed, BRAND_DIVIDER, withBrandAuthor, withCreatorCredit } from '../../utils/embeds.js';
+import { actionButton, DASHBOARD_URL, linkButton } from '../../utils/buttons.js';
+import { baseEmbed, BOT_CREATOR_SERVER, BRAND_DIVIDER, withBrandAuthor, withCreatorCredit } from '../../utils/embeds.js';
 import { COLORS } from '../../../shared/constants/colors.js';
 import { EMOJIS } from '../../../shared/constants/emojis.js';
 import { safeReply } from '../../utils/response.js';
@@ -48,12 +49,15 @@ function buildPongEmbed(client, apiLatency) {
 
 function buildRefreshRow(disabled = false) {
   return new ActionRowBuilder().addComponents(
-    new ButtonBuilder()
-      .setCustomId('ping_refresh')
-      .setLabel('Re-Ping')
-      .setEmoji(EMOJIS.REFRESH)
-      .setStyle(ButtonStyle.Secondary)
-      .setDisabled(disabled)
+    actionButton({
+      customId: 'ping_refresh',
+      label: 'Re-Ping',
+      style: ButtonStyle.Primary,
+      emoji: EMOJIS.REFRESH,
+      disabled,
+    }),
+    linkButton({ label: 'Dashboard', url: DASHBOARD_URL, emoji: EMOJIS.GLOBE }),
+    linkButton({ label: "Owner's Server", url: BOT_CREATOR_SERVER, emoji: EMOJIS.FOX })
   );
 }
 

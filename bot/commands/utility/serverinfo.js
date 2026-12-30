@@ -4,6 +4,7 @@
 
 import { SlashCommandBuilder } from 'discord.js';
 import { baseEmbed, BRAND_DIVIDER, errorEmbed, withBrandAuthor } from '../../utils/embeds.js';
+import { brandLinksRow } from '../../utils/buttons.js';
 import { discordTimestamp } from '../../utils/formatters.js';
 import { safeReply } from '../../utils/response.js';
 import { COLORS } from '../../../shared/constants/colors.js';
@@ -46,6 +47,6 @@ export default {
 
     if (bannerUrl) embed.setImage(bannerUrl);
 
-    await safeReply(interaction, { embeds: [embed] });
+    await safeReply(interaction, { embeds: [embed], components: [brandLinksRow()] });
   },
 };
