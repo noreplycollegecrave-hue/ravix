@@ -121,7 +121,7 @@ export async function createGiveaway(channel, hostId, giveawayData) {
     new ButtonBuilder()
       .setCustomId(`giveaway_enter_${giveaway._id}`)
       .setLabel('🎉 Enter Giveaway')
-      .setStyle(ButtonStyle.Primary)
+      .setStyle(ButtonStyle.Success)
   );
 
   const msg = await channel.send({ embeds: [embed], components: [row] });

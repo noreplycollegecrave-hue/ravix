@@ -2,9 +2,9 @@
 // RAVIX — /help
 // ============================================================
 
-import { SlashCommandBuilder, ActionRowBuilder, StringSelectMenuBuilder } from 'discord.js';
+import { SlashCommandBuilder, ActionRowBuilder, StringSelectMenuBuilder, ButtonStyle } from 'discord.js';
 import { baseEmbed, BRAND_DIVIDER, errorEmbed, withBrandAuthor } from '../../utils/embeds.js';
-import { brandLinksRow } from '../../utils/buttons.js';
+import { actionButton, brandLinksRow } from '../../utils/buttons.js';
 import { COLORS } from '../../../shared/constants/colors.js';
 import { formatPermissionName } from '../../../shared/constants/permissions.js';
 import { safeReply } from '../../utils/response.js';
@@ -187,7 +187,31 @@ export default {
         }))
       );
 
+    const quickRow = new ActionRowBuilder().addComponents(
+      actionButton({ customId: 'help_quick_gaming', label: 'Gaming', style: ButtonStyle.Primary, emoji: '🎮' }),
+      actionButton({ customId: 'help_quick_economy', label: 'Economy', style: ButtonStyle.Success, emoji: '💎' }),
+      actionButton({ customId: 'help_quick_moderation', label: 'Moderation', style: ButtonStyle.Danger, emoji: '🛡️' }),
+      actionButton({ customId: 'help_quick_utility', label: 'Utility', style: ButtonStyle.Secondary, emoji: '⚙️' })
+    );
+
     const row = new ActionRowBuilder().addComponents(selectMenu);
-    await safeReply(interaction, { embeds: [mainEmbed], components: [row, brandLinksRow()] }, { ephemeral: true });
+    const msg = await safeReply(
+      interaction,
+      { embeds: [mainEmbed], components: [row, quickRow, brandLinksRow()] },
+      { ephemeral: true }
+    );
+
+    if (msg && typeof msg.createMessageComponentCollector === 'function') {
+      const collector = msg.createMessageComponentCollector({
+        filter: (i) => i.customId.startsWith('help_quick_'),
+        time: 120_000,
+      });
+      collector.on('collect', async (btn) => {
+        const catKey = btn.customId.replace('help_quick_', '');
+        const catEmbed = buildCategoryEmbed(catKey);
+        if (!catEmbed) return;
+        await btn.update({ embeds: [catEmbed], components: [row, quickRow, brandLinksRow()] }).catch(() => {});
+      });
+    }
   },
 };

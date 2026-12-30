@@ -50,7 +50,7 @@ export default {
       ].map((v) => Math.floor(Math.random() * range) + 1); // randomise hints away from secret
 
       return new ActionRowBuilder().addComponents(
-        new ButtonBuilder().setCustomId(`guess_hint_${interaction.id}`).setLabel('💡 Hint').setStyle(ButtonStyle.Secondary).setDisabled(disabled),
+        new ButtonBuilder().setCustomId(`guess_hint_${interaction.id}`).setLabel('💡 Hint').setStyle(ButtonStyle.Primary).setDisabled(disabled),
         new ButtonBuilder().setCustomId(`guess_give_up_${interaction.id}`).setLabel('🏳️ Give Up').setStyle(ButtonStyle.Danger).setDisabled(disabled)
       );
     };

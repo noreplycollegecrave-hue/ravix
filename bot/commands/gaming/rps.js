@@ -42,9 +42,9 @@ export default {
     // VS Bot mode
     if (!opponent) {
       const row = new ActionRowBuilder().addComponents(
-        new ButtonBuilder().setCustomId('rps_bot_rock').setLabel('🪨 Rock').setStyle(ButtonStyle.Secondary),
-        new ButtonBuilder().setCustomId('rps_bot_paper').setLabel('📄 Paper').setStyle(ButtonStyle.Secondary),
-        new ButtonBuilder().setCustomId('rps_bot_scissors').setLabel('✂️ Scissors').setStyle(ButtonStyle.Secondary)
+        new ButtonBuilder().setCustomId('rps_bot_rock').setLabel('🪨 Rock').setStyle(ButtonStyle.Primary),
+        new ButtonBuilder().setCustomId('rps_bot_paper').setLabel('📄 Paper').setStyle(ButtonStyle.Success),
+        new ButtonBuilder().setCustomId('rps_bot_scissors').setLabel('✂️ Scissors').setStyle(ButtonStyle.Danger)
       );
 
       const embed = new EmbedBuilder()
@@ -138,9 +138,9 @@ export default {
       .setFooter({ text: 'You have 60 seconds to make a choice.' });
 
     const row = new ActionRowBuilder().addComponents(
-      new ButtonBuilder().setCustomId(`game_rps_rock_${session._id}`).setLabel('🪨 Rock').setStyle(ButtonStyle.Secondary),
-      new ButtonBuilder().setCustomId(`game_rps_paper_${session._id}`).setLabel('📄 Paper').setStyle(ButtonStyle.Secondary),
-      new ButtonBuilder().setCustomId(`game_rps_scissors_${session._id}`).setLabel('✂️ Scissors').setStyle(ButtonStyle.Secondary)
+      new ButtonBuilder().setCustomId(`game_rps_rock_${session._id}`).setLabel('🪨 Rock').setStyle(ButtonStyle.Primary),
+      new ButtonBuilder().setCustomId(`game_rps_paper_${session._id}`).setLabel('📄 Paper').setStyle(ButtonStyle.Success),
+      new ButtonBuilder().setCustomId(`game_rps_scissors_${session._id}`).setLabel('✂️ Scissors').setStyle(ButtonStyle.Danger)
     );
 
     await interaction.reply({ content: `<@${opponent.id}>`, embeds: [challengeEmbed], components: [row] });

@@ -27,7 +27,7 @@ describe('Utility Commands', () => {
     expect(interaction.reply).toHaveBeenCalledTimes(1);
     const payload = interaction.reply.mock.calls[0][0];
     expect(payload.embeds).toHaveLength(1);
-    expect(payload.components).toHaveLength(2);
+    expect(payload.components).toHaveLength(3);
   });
 
   it('/botinfo executes and includes versions and guild count', async () => {

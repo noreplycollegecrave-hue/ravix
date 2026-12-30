@@ -136,7 +136,7 @@ async function openTicket(interaction, guild, user, categoryId) {
 
   const row = new ActionRowBuilder().addComponents(
     new ButtonBuilder().setCustomId(`ticket_close_${ticket._id}`).setLabel('Close Ticket').setStyle(ButtonStyle.Danger).setEmoji('🔒'),
-    new ButtonBuilder().setCustomId(`ticket_claim_${ticket._id}`).setLabel('Claim Ticket').setStyle(ButtonStyle.Primary).setEmoji('✋')
+    new ButtonBuilder().setCustomId(`ticket_claim_${ticket._id}`).setLabel('Claim Ticket').setStyle(ButtonStyle.Success).setEmoji('✋')
   );
 
   const mentions = supportRoles.map((r) => `<@&${r}>`).join(' ');
