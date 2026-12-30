@@ -27,6 +27,11 @@ export function getSafeErrorMessage(err) {
  * Routes any incoming Discord interaction to the appropriate handler.
  */
 export async function routeInteraction(interaction, client, options = {}) {
+  if (interaction.isAutocomplete?.()) {
+    await handleAutocomplete(interaction, client);
+    return;
+  }
+
   if (interaction.isChatInputCommand?.()) {
     await handleSlashCommand(interaction, client, options);
     return;
@@ -117,10 +122,27 @@ export async function handleSlashCommand(
   }
 }
 
+async function handleAutocomplete(interaction, client) {
+  const command = client.commands?.get(interaction.commandName);
+  if (!command || typeof command.autocomplete !== 'function') return;
+  try {
+    await command.autocomplete(interaction, client);
+  } catch (err) {
+    logger.warn({ command: interaction.commandName, err: err.message }, 'Autocomplete error');
+  }
+}
+
 async function handleButton(interaction, client) {
   const { customId } = interaction;
 
   try {
+    // Centralized Help Center V2 navigation buttons
+    if (customId.startsWith('help_nav_')) {
+      const { handleHelpInteraction } = await import('../commands/utility/help.js');
+      await handleHelpInteraction(interaction, client);
+      return;
+    }
+
     // Multiplayer challenge accept / decline buttons
     if (customId.startsWith('challenge_accept_') || customId.startsWith('challenge_decline_')) {
       const { acceptChallenge, declineChallenge } = await import('../games/managers/challengeManager.js');
@@ -184,16 +206,13 @@ async function handleButton(interaction, client) {
   }
 }
 
-async function handleSelectMenu(interaction) {
+async function handleSelectMenu(interaction, client) {
   const { customId } = interaction;
 
   try {
     if (customId === 'help_category_select') {
-      const { buildCategoryEmbed } = await import('../commands/utility/help.js');
-      const embed = buildCategoryEmbed(interaction.values[0]);
-      if (embed) {
-        await interaction.update({ embeds: [embed] });
-      }
+      const { handleHelpInteraction } = await import('../commands/utility/help.js');
+      await handleHelpInteraction(interaction, client);
       return;
     }
 
