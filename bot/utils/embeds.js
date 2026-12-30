@@ -11,8 +11,8 @@ export const BOT_CREATOR_ID = '1193141979375210546';
 export const BOT_CREATOR_SERVER = 'https://discord.gg/7fVgDJy2FU';
 export const BRAND_FOOTER = 'RAVIX • Play Together. Level Up Together.';
 export const BRAND_AUTHOR = 'RAVIX';
-// Compact mobile-safe divider built solely from RAVIX's glowing purple sparkle emoji
-export const BRAND_DIVIDER = EMOJIS.SPARKLES.repeat(10);
+// Compact mobile-safe divider built solely from the uploaded purple sparkle emoji
+export const BRAND_DIVIDER = EMOJIS.DIVIDER.repeat(10);
 // Clickable creator mention + owner server link (Discord does NOT render <@id> or links inside footer.text)
 export const CREATOR_CREDIT = `-# ${EMOJIS.FOX} Crafted by <@${BOT_CREATOR_ID}> • [Owner's Server](${BOT_CREATOR_SERVER})`;
 

@@ -10,6 +10,7 @@ export const EMOJI_FALLBACKS = {
   // Brand & Core
   FOX: '🦊',
   SPARKLES: '✨',
+  DIVIDER: '✦',
   STAR: '⭐',
   SUCCESS: '✦',
   ERROR: '✖',
@@ -83,6 +84,7 @@ export const EMOJIS = {
   // Brand & Core (all uploaded & live)
   FOX: '<a:ravix_fox:1587674020172660952>',
   SPARKLES: '<a:ravix_sparkles:1587670192962412574>',
+  DIVIDER: '<:ravix_divider:1587681858412617860>',
   STAR: '<a:ravix_star:1587674027097329724>',
   SUCCESS: '<a:ravix_success:1587674034466717926>',
   ERROR: '<a:ravix_error:1587674041257558171>',
