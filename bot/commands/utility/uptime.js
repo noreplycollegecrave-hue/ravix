@@ -1,13 +1,55 @@
 // ============================================================
-// RAVIX — /uptime
+// RAVIX — /uptime (Animated + Live Interactive Refresh)
 // ============================================================
 
-import { SlashCommandBuilder } from 'discord.js';
+import { ActionRowBuilder, ButtonBuilder, ButtonStyle, SlashCommandBuilder } from 'discord.js';
 import { getBotStatus } from '../../core/client.js';
+import { BAR_FRAMES, buildResponsiveBar, playEmbedAnimation } from '../../utils/animate.js';
 import { baseEmbed, BRAND_DIVIDER, withBrandAuthor } from '../../utils/embeds.js';
 import { discordTimestamp, formatDuration } from '../../utils/formatters.js';
 import { safeReply } from '../../utils/response.js';
 import { COLORS } from '../../../shared/constants/colors.js';
+
+function buildUptimeEmbed(client) {
+  const status = getBotStatus(client);
+  const uptimeMs = status.bot.uptimeMs ?? Math.floor(process.uptime() * 1000);
+  const startedAtMs = Date.now() - uptimeMs;
+  const pingMs = status.bot.pingMs;
+  const pingText = pingMs !== null ? `${pingMs}ms` : 'Warming up…';
+  const memMb = (process.memoryUsage().rss / (1024 * 1024)).toFixed(1);
+  const heapPct = Math.round(
+    (process.memoryUsage().heapUsed / Math.max(1, process.memoryUsage().heapTotal)) * 100
+  );
+  const avatarUrl = client?.user?.displayAvatarURL?.({ size: 64 }) ?? null;
+
+  const healthDot = status.bot.connected ? '🟢' : '🟡';
+  const color = status.bot.connected ? COLORS.SUCCESS : COLORS.WARNING;
+
+  return withBrandAuthor(baseEmbed(color), 'RAVIX • UPTIME', avatarUrl)
+    .setTitle('⏱️ Bot Uptime')
+    .setDescription(
+      `${healthDot} Running smoothly for **${formatDuration(uptimeMs)}**\n` +
+        `\`${buildResponsiveBar(heapPct)}\` Heap **${heapPct}%**\n${BRAND_DIVIDER}`
+    )
+    .addFields(
+      { name: '🟢 Status', value: status.bot.connected ? '`Online`' : `\`${status.bot.gatewayState}\``, inline: true },
+      { name: '📡 Gateway Ping', value: `\`${pingText}\``, inline: true },
+      { name: '🌐 Servers', value: `\`${status.bot.guildCount}\``, inline: true },
+      { name: '🕒 Started', value: `${discordTimestamp(startedAtMs, 'R')}\n${discordTimestamp(startedAtMs, 'f')}`, inline: true },
+      { name: '💾 Memory (RSS)', value: `\`${memMb} MB\``, inline: true }
+    );
+}
+
+function buildRefreshRow(disabled = false) {
+  return new ActionRowBuilder().addComponents(
+    new ButtonBuilder()
+      .setCustomId('uptime_refresh')
+      .setLabel('Refresh')
+      .setEmoji('🔄')
+      .setStyle(ButtonStyle.Secondary)
+      .setDisabled(disabled)
+  );
+}
 
 export default {
   cooldown: 5,
@@ -18,26 +60,46 @@ export default {
     .setDescription('Check how long RAVIX has been online'),
 
   async execute(interaction, client) {
-    const status = getBotStatus(client);
-    const uptimeMs = status.bot.uptimeMs ?? Math.floor(process.uptime() * 1000);
-    const startedAtMs = Date.now() - uptimeMs;
-    const pingText = status.bot.pingMs !== null ? `${status.bot.pingMs}ms` : 'Unavailable';
-    const memMb = (process.memoryUsage().rss / (1024 * 1024)).toFixed(1);
     const avatarUrl = client?.user?.displayAvatarURL?.({ size: 64 }) ?? null;
+    const isInteractive = typeof interaction.createMessageComponentCollector === 'function';
 
-    const embed = withBrandAuthor(baseEmbed(COLORS.SUCCESS), 'RAVIX • UPTIME', avatarUrl)
-      .setTitle('⏱️ Bot Uptime')
-      .setDescription(
-        `RAVIX has been running for **${formatDuration(uptimeMs)}**.\n${BRAND_DIVIDER}`
-      )
-      .addFields(
-        { name: '🟢 Status', value: status.bot.connected ? '`Online`' : `\`${status.bot.gatewayState}\``, inline: true },
-        { name: '📡 Gateway Ping', value: `\`${pingText}\``, inline: true },
-        { name: '🌐 Servers', value: `\`${status.bot.guildCount}\``, inline: true },
-        { name: '🕒 Started', value: `${discordTimestamp(startedAtMs, 'R')}\n${discordTimestamp(startedAtMs, 'f')}`, inline: true },
-        { name: '💾 Memory (RSS)', value: `\`${memMb} MB\``, inline: true }
-      );
+    const loadingFrame = withBrandAuthor(baseEmbed(COLORS.LAVENDER), 'RAVIX • SYNCING', avatarUrl)
+      .setTitle('⏱️ Checking Bot Uptime…')
+      .setDescription(`\`${BAR_FRAMES[0]}\` Reading live telemetry…`);
 
-    await safeReply(interaction, { embeds: [embed] });
+    const msg = await safeReply(interaction, { embeds: [loadingFrame] });
+
+    // Play 1 quick intermediate pulse frame only when message editing is available (prefix or deferred)
+    if (typeof interaction.editReply === 'function') {
+      const midFrame = withBrandAuthor(baseEmbed(COLORS.CYAN), 'RAVIX • SYNCING', avatarUrl)
+        .setTitle('⏱️ Checking Bot Uptime…')
+        .setDescription(`\`${BAR_FRAMES[2]}\` Calculating uptime & memory…`);
+
+      await playEmbedAnimation(interaction, [midFrame], 350);
+
+      const row = buildRefreshRow(false);
+      await interaction.editReply({ embeds: [buildUptimeEmbed(client)], components: [row] }).catch(() => {});
+
+      const targetMsg = msg && typeof msg.createMessageComponentCollector === 'function' ? msg : null;
+      if (targetMsg) {
+        const collector = targetMsg.createMessageComponentCollector({
+          filter: (i) => i.customId === 'uptime_refresh',
+          time: 60_000,
+        });
+
+        collector.on('collect', async (btn) => {
+          await btn.update({ embeds: [buildUptimeEmbed(client)], components: [buildRefreshRow(false)] }).catch(() => {});
+        });
+
+        collector.on('end', () => {
+          targetMsg.edit({ components: [buildRefreshRow(true)] }).catch(() => {});
+        });
+      }
+      return;
+    }
+
+    if (!isInteractive) {
+      await safeReply(interaction, { embeds: [buildUptimeEmbed(client)] });
+    }
   },
 };

@@ -8,7 +8,8 @@ import { formatDuration } from './formatters.js';
 
 export const BRAND_FOOTER = 'RAVIX • Play Together. Level Up Together.';
 export const BRAND_AUTHOR = 'RAVIX';
-export const BRAND_DIVIDER = '━━━━━━━━━━━━━━━━━━━━━━━━━━━━';
+// Kept compact (20 chars) so dividers never wrap awkwardly on mobile Discord
+export const BRAND_DIVIDER = '━━━━━━━━━━━━━━━━━━━━';
 
 /**
  * Helper to add a clean Cyber Fox author header when a client user is available.

@@ -70,7 +70,9 @@ describe('Utility Commands', () => {
     await uptimeCommand.execute(interaction, client);
 
     expect(interaction.reply).toHaveBeenCalledTimes(1);
-    const embed = interaction.reply.mock.calls[0][0].embeds[0].toJSON();
+    expect(interaction.editReply).toHaveBeenCalled();
+    const lastCall = interaction.editReply.mock.calls.at(-1)[0];
+    const embed = lastCall.embeds[0].toJSON();
     expect(embed.title).toContain('Uptime');
     expect(embed.fields.some((f) => f.name.includes('Status'))).toBe(true);
     expect(embed.fields.some((f) => f.name.includes('Started'))).toBe(true);
