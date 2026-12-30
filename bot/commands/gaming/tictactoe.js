@@ -125,7 +125,7 @@ export default {
           row.addComponents(
             new ButtonBuilder()
               .setCustomId(`game_ttt_${idx}_${sessionId}`)
-              .setLabel(cell ? MARKS[cell] : EMPTY)
+              .setEmoji(cell ? MARKS[cell] : EMPTY)
               .setStyle(cell === 'X' ? ButtonStyle.Danger : cell === 'O' ? ButtonStyle.Primary : ButtonStyle.Secondary)
               .setDisabled(disabled || Boolean(cell))
           );

@@ -7,13 +7,13 @@
 export const EMOJIS = {
   // Brand & Core
   FOX: '🦊',
-  SPARKLES: '✨',
+  SPARKLES: '<a:ravix_sparkles:1587670192962412574>',
   STAR: '⭐',
   SUCCESS: '✦',
   ERROR: '✖',
   WARNING: '⚠',
   REFRESH: '🔄',
-  ONLINE: '🟢',
+  ONLINE: '<a:ravix_online:1587670339960316084>',
   MODERATE: '🟡',
   HIGH: '🔴',
   UNKNOWN: '⚪',
@@ -59,16 +59,16 @@ export const EMOJIS = {
   // Tic-Tac-Toe Board
   TTT_EMPTY: '⬜',
   TTT_X: '<a:scrimscross:1497983636769865808>',
-  TTT_O: '⭕',
+  TTT_O: '<a:ravix_ttt_o:1587670474316324998>',
 
   // Economy
-  GEM: '💎',
+  GEM: '<a:ravix_gem:1587669912162271265>',
   COIN: '🪙',
   MONEY: '💰',
   BANK: '🏦',
 
   // Moderation & Community
-  SHIELD: '🛡️',
+  SHIELD: '<a:ravix_shield:1587670049357959290>',
   LOCK: '🔐',
   WAVE: '👋',
   IDEA: '💡',

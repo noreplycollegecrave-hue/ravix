@@ -6,18 +6,19 @@ import { SlashCommandBuilder, ActionRowBuilder, StringSelectMenuBuilder, ButtonS
 import { baseEmbed, BRAND_DIVIDER, errorEmbed, withBrandAuthor } from '../../utils/embeds.js';
 import { actionButton, brandLinksRow } from '../../utils/buttons.js';
 import { COLORS } from '../../../shared/constants/colors.js';
+import { EMOJIS } from '../../../shared/constants/emojis.js';
 import { formatPermissionName } from '../../../shared/constants/permissions.js';
 import { safeReply } from '../../utils/response.js';
 
 const CATEGORIES = {
-  utility: { emoji: '⚙️', label: 'Utility', description: 'Bot info, ping, prefix, server & user info', color: COLORS.LAVENDER },
-  gaming: { emoji: '🎮', label: 'Gaming', description: 'Mini-games, XP, levels & leaderboards', color: COLORS.PRIMARY },
-  arena: { emoji: '🏆', label: 'Arena', description: 'Tournaments, ranked Elo, clans & battle pass', color: COLORS.CYAN },
-  economy: { emoji: '💎', label: 'Economy', description: 'Coins, daily/weekly rewards, shop & trading', color: COLORS.PINK },
-  moderation: { emoji: '🛡️', label: 'Moderation', description: 'Ban, kick, warn, timeout, automod & lockdown', color: COLORS.WARNING },
-  community: { emoji: '🌐', label: 'Community', description: 'Tickets, giveaways, polls, events & voice', color: COLORS.CYAN },
-  ai: { emoji: '✨', label: 'AI Companion', description: 'Smart assistant, chat, settings & knowledge', color: COLORS.LAVENDER },
-  owner: { emoji: '🔐', label: 'Owner', description: 'Bot administration commands', color: COLORS.INFO },
+  utility: { emoji: EMOJIS.GEAR, label: 'Utility', description: 'Bot info, ping, prefix, server & user info', color: COLORS.LAVENDER },
+  gaming: { emoji: EMOJIS.GAME, label: 'Gaming', description: 'Mini-games, XP, levels & leaderboards', color: COLORS.PRIMARY },
+  arena: { emoji: EMOJIS.TROPHY, label: 'Arena', description: 'Tournaments, ranked Elo, clans & battle pass', color: COLORS.CYAN },
+  economy: { emoji: EMOJIS.GEM, label: 'Economy', description: 'Coins, daily/weekly rewards, shop & trading', color: COLORS.PINK },
+  moderation: { emoji: EMOJIS.SHIELD, label: 'Moderation', description: 'Ban, kick, warn, timeout, automod & lockdown', color: COLORS.WARNING },
+  community: { emoji: EMOJIS.GLOBE, label: 'Community', description: 'Tickets, giveaways, polls, events & voice', color: COLORS.CYAN },
+  ai: { emoji: EMOJIS.SPARKLES, label: 'AI Companion', description: 'Smart assistant, chat, settings & knowledge', color: COLORS.LAVENDER },
+  owner: { emoji: EMOJIS.LOCK, label: 'Owner', description: 'Bot administration commands', color: COLORS.INFO },
 };
 
 const COMMAND_DETAILS = {
@@ -188,10 +189,10 @@ export default {
       );
 
     const quickRow = new ActionRowBuilder().addComponents(
-      actionButton({ customId: 'help_quick_gaming', label: 'Gaming', style: ButtonStyle.Primary, emoji: '🎮' }),
-      actionButton({ customId: 'help_quick_economy', label: 'Economy', style: ButtonStyle.Success, emoji: '💎' }),
-      actionButton({ customId: 'help_quick_moderation', label: 'Moderation', style: ButtonStyle.Danger, emoji: '🛡️' }),
-      actionButton({ customId: 'help_quick_utility', label: 'Utility', style: ButtonStyle.Secondary, emoji: '⚙️' })
+      actionButton({ customId: 'help_quick_gaming', label: 'Gaming', style: ButtonStyle.Primary, emoji: EMOJIS.GAME }),
+      actionButton({ customId: 'help_quick_economy', label: 'Economy', style: ButtonStyle.Success, emoji: EMOJIS.GEM }),
+      actionButton({ customId: 'help_quick_moderation', label: 'Moderation', style: ButtonStyle.Danger, emoji: EMOJIS.SHIELD }),
+      actionButton({ customId: 'help_quick_utility', label: 'Utility', style: ButtonStyle.Secondary, emoji: EMOJIS.GEAR })
     );
 
     const row = new ActionRowBuilder().addComponents(selectMenu);
